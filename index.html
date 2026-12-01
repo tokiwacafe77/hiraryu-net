@@ -1,0 +1,2718 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>平本龍之介 公式サイト見本（引っ越し先）</title>
+    <meta name="description" content="ろうの漫画家・平本龍之介の新しい公式サイト見本。旧公式サイト（hiraryu.net）のプロフィール、漫画、映画・アニメ、活動実績、講演依頼、お買い物、エココミ×コミカ、後援会と定期購読の内容を移して作成しています。" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --paper: #f6f1e6;
+        --paper-2: #fffdf4;
+        --ink: #262019;
+        --ink-soft: #5d5342;
+        --line: #ddd2ba;
+        --accent: #b23a2a;
+        --accent-ink: #ffffff;
+        --indigo: #2e4c7c;
+        --indigo-soft: #dbe4f2;
+        --gold: #a97b1e;
+        --shadow: 0 10px 30px rgba(38, 32, 25, 0.10);
+        --radius: 14px;
+        --kind-green-bg: #cdeac2;
+        --kind-green-border: #2f7d32;
+        --kind-green-ink: #17451a;
+        --kind-blue-bg: #c7dcf7;
+        --kind-blue-border: #2456a6;
+        --kind-blue-ink: #16325e;
+        --kind-red-bg: #f7cdc6;
+        --kind-red-border: #b23a2a;
+        --kind-red-ink: #6e1e12;
+        --kind-gray-bg: #e7e1d3;
+        --kind-gray-border: #7a6f5a;
+        --kind-gray-ink: #453e30;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --paper: #14161c;
+          --paper-2: #1d2029;
+          --ink: #ede6d6;
+          --ink-soft: #b3a98f;
+          --line: #343947;
+          --accent: #e0684c;
+          --accent-ink: #1c1210;
+          --indigo: #93b1de;
+          --indigo-soft: #26334d;
+          --gold: #d9ab4e;
+          --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+          --kind-green-bg: #1e3d24;
+          --kind-green-border: #7ac47f;
+          --kind-green-ink: #cdeac2;
+          --kind-blue-bg: #1e3358;
+          --kind-blue-border: #8ab0e8;
+          --kind-blue-ink: #c7dcf7;
+          --kind-red-bg: #4a211b;
+          --kind-red-border: #e08a7a;
+          --kind-red-ink: #f7cdc6;
+          --kind-gray-bg: #2f2c26;
+          --kind-gray-border: #9a8f78;
+          --kind-gray-ink: #d8d0bc;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", sans-serif;
+        font-size: 16.5px;
+        line-height: 1.85;
+        -webkit-font-smoothing: antialiased;
+      }
+      img { max-width: 100%; display: block; }
+      a { color: var(--indigo); }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.75rem; }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- sample strip ---------- */
+      .sample-strip {
+        background: var(--ink);
+        color: var(--paper);
+        font-size: 0.82rem;
+        letter-spacing: 0.04em;
+        text-align: center;
+        padding: 7px 16px;
+      }
+      @media (prefers-color-scheme: dark) {
+        .sample-strip { background: #000; color: #cfc6ae; }
+      }
+
+      /* ---------- header ---------- */
+      header.site {
+        position: sticky; top: 0; z-index: 40;
+        background: color-mix(in srgb, var(--paper) 92%, transparent);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--line);
+      }
+      header.site.scrolled { box-shadow: 0 4px 18px rgba(0,0,0,0.08); }
+      .header-in {
+        display: flex; align-items: center; justify-content: space-between;
+        gap: 12px; padding: 10px 0;
+      }
+      .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); min-height: 44px; }
+      .brand .seal-img {
+        width: 48px; height: 48px; flex: none;
+        display: block; object-fit: cover;
+        border-radius: 8px;
+      }
+      .brand .brand-name {
+        font-family: "Shippori Mincho B1", serif; font-weight: 800;
+        font-size: 1.06rem; line-height: 1.3; letter-spacing: 0.02em;
+      }
+      .brand .brand-name small { display: block; font-size: 0.72rem; font-family: "Zen Kaku Gothic New", sans-serif; font-weight: 500; color: var(--ink-soft); letter-spacing: 0.14em; }
+      nav.main { display: flex; gap: 2px; flex-wrap: wrap; justify-content: flex-end; }
+      nav.main a {
+        color: var(--ink); text-decoration: none; font-weight: 700; font-size: 0.88rem;
+        padding: 10px 8px; border-radius: 8px; display: inline-flex; align-items: center; min-height: 44px;
+      }
+      nav.main a:hover { background: var(--indigo-soft); }
+      .nav-toggle {
+        display: none; background: none; border: 1.5px solid var(--line); border-radius: 10px;
+        color: var(--ink); font: inherit; font-weight: 700; padding: 8px 14px; cursor: pointer; min-height: 44px;
+      }
+      @media (max-width: 960px) {
+        .nav-toggle { display: inline-flex; align-items: center; }
+        nav.main {
+          display: none; position: absolute; left: 0; right: 0; top: 100%;
+          flex-direction: column; background: var(--paper-2);
+          border-bottom: 1px solid var(--line); padding: 8px 16px 14px;
+          box-shadow: var(--shadow);
+        }
+        nav.main.open { display: flex; }
+        nav.main a { padding: 12px 10px; border-bottom: 1px dashed var(--line); border-radius: 0; }
+        nav.main a:last-child { border-bottom: none; }
+        header.site { position: sticky; }
+        .header-in { position: relative; }
+      }
+
+      /* ---------- hero ---------- */
+      .hero { padding: 44px 0 10px; }
+      .hero-grid { display: grid; grid-template-columns: 1.02fr 1fr; gap: 40px; align-items: center; }
+      @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; gap: 24px; } }
+      .hero .kicker {
+        display: inline-block; font-weight: 900; font-size: 0.85rem; letter-spacing: 0.18em;
+        color: var(--accent); border: 1.5px solid var(--accent); border-radius: 999px;
+        padding: 4px 14px; margin-bottom: 18px;
+        background: color-mix(in srgb, var(--accent) 14%, var(--paper-2));
+      }
+      .hero h1 {
+        font-family: "Shippori Mincho B1", serif; font-weight: 800;
+        font-size: clamp(2rem, 5.4vw, 3.1rem); line-height: 1.28; margin: 0 0 18px;
+        letter-spacing: 0.01em;
+      }
+      .hero h1 .accent { color: var(--accent); }
+      .hero p.lead { font-size: 1.06rem; color: var(--ink-soft); margin: 0 0 26px; }
+      .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        font-weight: 900; font-size: 0.98rem; text-decoration: none;
+        padding: 12px 22px; border-radius: 999px; min-height: 48px; cursor: pointer;
+        border: 2px solid var(--ink); font-family: inherit;
+      }
+      .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+      .btn.ghost { background: var(--paper-2); color: var(--ink); }
+      .btn:hover { filter: brightness(1.06); }
+      .hero-art {
+        margin: 0 auto; max-width: 460px; width: 100%;
+        border-radius: 18px; overflow: hidden; box-shadow: var(--shadow);
+        border: 1px solid var(--line); transform: rotate(0.6deg);
+        background: #101010;
+      }
+      .hero-art img { width: 100%; height: auto; }
+      .hero-art figcaption {
+        text-align: center; font-size: 0.85rem; font-weight: 700;
+        color: #cfc6ae; padding: 8px 12px 10px; letter-spacing: 0.08em;
+      }
+      .hero-art.round {
+        background: linear-gradient(155deg, color-mix(in srgb, var(--paper-2) 72%, transparent), color-mix(in srgb, var(--paper-2) 34%, transparent) 58%, color-mix(in srgb, var(--indigo-soft) 30%, transparent));
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+        border-color: color-mix(in srgb, var(--line) 55%, transparent);
+        box-shadow: 0 14px 34px rgba(38, 32, 25, 0.08);
+      }
+      .hero-art.round figcaption {
+        color: var(--ink-soft);
+        background: color-mix(in srgb, var(--paper-2) 48%, transparent);
+        border-top: 1px solid color-mix(in srgb, var(--line) 45%, transparent);
+      }
+      .hero-visual { display: grid; grid-template-columns: 0.92fr 1fr; gap: 16px; align-items: center; max-width: 520px; margin: 0 auto; width: 100%; }
+      .hero-visual .hero-art { max-width: none; margin: 0; width: auto; }
+      .hero-stack { display: grid; gap: 16px; }
+      .hero-art.gif-art { background: var(--paper-2); transform: rotate(-0.6deg); }
+      .hero-art.gif-art figcaption { color: var(--ink-soft); }
+      .profile-photo { margin: 28px auto 0; max-width: 760px; }
+      .profile-photo img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); }
+      .profile-photo figcaption { text-align: center; font-weight: 700; font-size: 0.85rem; margin-top: 8px; color: var(--ink-soft); }
+
+      /* ---------- sections ---------- */
+      section.block { padding: 58px 0 8px; }
+      .sec-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 8px; }
+      .sec-head .no {
+        font-family: "Shippori Mincho B1", serif; font-weight: 800; color: var(--accent);
+        font-size: 1rem; letter-spacing: 0.1em;
+      }
+      .sec-head h2 {
+        font-family: "Shippori Mincho B1", serif; font-weight: 800;
+        font-size: clamp(1.45rem, 3.4vw, 1.9rem); margin: 0; line-height: 1.35;
+      }
+      .sec-sub { color: var(--ink-soft); margin: 0 0 26px; max-width: 44em; }
+      .rule { height: 3px; background: var(--ink); border-radius: 2px; margin: 14px 0 30px; position: relative; }
+      .rule::after { content: ""; position: absolute; left: 0; top: 0; height: 3px; width: 92px; background: var(--accent); border-radius: 2px; }
+
+      /* ---------- profile / timeline ---------- */
+      .profile-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 34px; }
+      @media (max-width: 860px) { .profile-grid { grid-template-columns: 1fr; } }
+      .profile-box {
+        background: var(--paper-2); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 24px 26px; box-shadow: var(--shadow);
+      }
+      .profile-box .pname { font-family: "Shippori Mincho B1", serif; font-weight: 800; font-size: 1.4rem; margin: 0 0 2px; }
+      .profile-box .pyomi { color: var(--ink-soft); font-size: 0.88rem; margin: 0 0 14px; letter-spacing: 0.06em; }
+      .profile-box p { margin: 0 0 12px; }
+      .profile-box p:last-child { margin-bottom: 0; }
+      .roles { list-style: none; margin: 16px 0 0; padding: 14px 0 0; border-top: 1px dashed var(--line); display: grid; gap: 4px; font-size: 0.94rem; }
+      .roles .lbl { font-weight: 900; color: var(--accent); font-size: 0.8rem; letter-spacing: 0.12em; margin-bottom: 4px; }
+      .side-stack { display: grid; gap: 22px; align-content: start; }
+      .side-box {
+        background: var(--paper-2); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 20px 24px;
+      }
+      .side-box h3 { margin: 0 0 10px; font-size: 1.02rem; font-weight: 900; }
+      .side-box p { margin: 0; font-size: 0.95rem; color: var(--ink-soft); }
+      .side-box p b { color: var(--ink); }
+      .notice-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 0.95rem; }
+      .notice-list .nd { font-weight: 900; color: var(--indigo); margin-right: 10px; white-space: nowrap; }
+      .timeline { list-style: none; margin: 0; padding: 0; }
+      .timeline li { display: grid; grid-template-columns: 7.2em 1fr; gap: 4px 16px; padding: 11px 2px; border-bottom: 1px dashed var(--line); }
+      .timeline li:last-child { border-bottom: none; }
+      .timeline .yr { font-weight: 900; color: var(--indigo); font-size: 0.94rem; }
+      .timeline .ev { font-size: 0.97rem; }
+      @media (max-width: 560px) { .timeline li { grid-template-columns: 1fr; gap: 0; } }
+
+      /* ---------- works ---------- */
+      .works { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+      @media (max-width: 700px) { .works { grid-template-columns: 1fr; } }
+      .work {
+        border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper-2);
+        padding: 22px 24px; position: relative; overflow: hidden;
+      }
+      .work::before {
+        content: ""; position: absolute; inset: 0 auto 0 0; width: 6px; background: var(--indigo);
+      }
+      .work.red::before { background: var(--accent); }
+      .work .tag {
+        display: inline-block; font-size: 0.76rem; font-weight: 900; letter-spacing: 0.1em;
+        background: var(--indigo-soft); color: var(--indigo); border-radius: 999px; padding: 2px 11px; margin-bottom: 10px;
+      }
+      .work.red .tag { background: color-mix(in srgb, var(--accent) 14%, var(--paper-2)); color: var(--accent); }
+      .work h3 { font-family: "Shippori Mincho B1", serif; font-weight: 800; font-size: 1.28rem; margin: 0 0 8px; line-height: 1.45; }
+      .work p { margin: 0 0 8px; color: var(--ink-soft); font-size: 0.95rem; }
+      .work p:last-child { margin-bottom: 0; }
+      .work .meta { margin-top: 12px; font-size: 0.86rem; font-weight: 700; color: var(--ink); }
+      .work .links { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.9rem; font-weight: 700; }
+      .work-photos { display: grid; gap: 10px; margin: 14px 0 8px; }
+      .work-photos.two { grid-template-columns: 1fr 1fr; }
+      .work-photos.four { grid-template-columns: repeat(4, 1fr); }
+      .work-photos figure { margin: 0; min-width: 0; }
+      .work-photos .shop-photo-btn img { height: 220px; }
+      .work-photos.two .shop-photo-btn img { height: 240px; }
+      .work-photos.four .shop-photo-btn img { height: 150px; }
+      .work-photos figcaption { text-align: center; font-weight: 700; font-size: 0.85rem; margin-top: 6px; color: var(--ink-soft); }
+      @media (max-width: 560px) { .work-photos.four { grid-template-columns: repeat(2, 1fr); } }
+
+      /* ---------- activity ---------- */
+      .stat-band {
+        display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin: 0 0 34px;
+      }
+      @media (max-width: 960px) { .stat-band { grid-template-columns: repeat(3, 1fr); } }
+      @media (max-width: 700px) { .stat-band { grid-template-columns: repeat(2, 1fr); } }
+      .stat {
+        background: var(--paper-2); border: 1px solid var(--line); border-top: 4px solid var(--accent);
+        border-radius: 10px; padding: 16px 18px 14px; box-shadow: var(--shadow);
+      }
+      .stat .num {
+        font-family: "Shippori Mincho B1", serif; font-weight: 800;
+        font-size: clamp(1.7rem, 4vw, 2.3rem); line-height: 1.15; color: var(--accent);
+      }
+      .stat .num small { font-size: 0.55em; font-weight: 700; color: var(--ink); margin-left: 2px; }
+      .stat .cap { font-size: 0.88rem; color: var(--ink-soft); margin-top: 4px; line-height: 1.6; }
+      .award-box {
+        background: var(--paper-2); border: 1px solid var(--line); border-top: 4px solid var(--gold);
+        border-radius: var(--radius); box-shadow: var(--shadow); padding: 24px 28px; margin-bottom: 30px;
+      }
+      .award-box h3 { font-family: "Shippori Mincho B1", serif; font-weight: 800; font-size: 1.3rem; margin: 0 0 8px; line-height: 1.5; }
+      .award-box p { margin: 0 0 10px; color: var(--ink-soft); }
+      .award-box p:last-child { margin-bottom: 0; }
+      .award-box .coverage { color: var(--ink); font-weight: 700; }
+      .award-photo { margin: 16px 0 6px; max-width: 300px; }
+      .award-photo .shop-photo-btn img { height: auto; }
+      .award-photo figcaption { text-align: center; font-weight: 700; font-size: 0.85rem; margin-top: 6px; color: var(--ink-soft); }
+      .eco-main { max-width: 540px; margin: 0 0 14px; }
+      .panel-viewer { margin-top: 12px; }
+      .panel-stage { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #fff; }
+      .panel-stage img { width: 100%; height: auto; display: block; }
+      .panel-controls { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; }
+      .panel-btn {
+        border: 1.5px solid var(--ink); background: var(--paper); color: var(--ink);
+        font: inherit; font-weight: 700; font-size: 0.9rem; border-radius: 999px;
+        padding: 6px 16px; cursor: pointer; min-height: 44px;
+      }
+      .panel-btn:disabled { opacity: 0.35; cursor: default; }
+      .panel-count { font-weight: 900; font-size: 0.95rem; white-space: nowrap; }
+      .panel-progress { height: 6px; background: var(--line); border-radius: 3px; margin-top: 10px; overflow: hidden; }
+      .panel-progress span { display: block; height: 100%; background: var(--accent); width: 6.25%; transition: width 0.25s ease; }
+      @media (prefers-reduced-motion: reduce) { .panel-progress span { transition: none; } }
+      .eco-main .flyer-btn { aspect-ratio: 3 / 2; }
+      .act-group { margin-bottom: 30px; }
+      .act-group:last-child { margin-bottom: 0; }
+      .act-group > h3 {
+        display: flex; align-items: center; gap: 10px;
+        font-size: 1.08rem; font-weight: 900; margin: 0 0 6px;
+      }
+      .act-group > h3::before { content: ""; width: 10px; height: 10px; background: var(--accent); border-radius: 2px; flex: none; }
+      .activity-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+      .activity-list li {
+        display: grid; grid-template-columns: 9.5em 7.5em 1fr; gap: 4px 18px;
+        padding: 14px 4px; border-bottom: 1px solid var(--line); align-items: baseline;
+      }
+      .activity-list .when { font-weight: 900; color: var(--indigo); font-size: 0.94rem; }
+      .activity-list .kind {
+        font-size: 0.76rem; font-weight: 900; letter-spacing: 0.08em;
+        border: 1.5px solid var(--kind-gray-border); border-radius: 999px; padding: 2px 12px;
+        text-align: center; white-space: nowrap; justify-self: start;
+        background: var(--kind-gray-bg); color: var(--kind-gray-ink);
+      }
+      .activity-list .kind--lecture {
+        background: var(--kind-green-bg); border-color: var(--kind-green-border); color: var(--kind-green-ink);
+      }
+      .activity-list .kind--news {
+        background: var(--kind-blue-bg); border-color: var(--kind-blue-border); color: var(--kind-blue-ink);
+      }
+      .activity-list .kind--tv {
+        background: var(--kind-red-bg); border-color: var(--kind-red-border); color: var(--kind-red-ink);
+      }
+      .activity-list .kind--other {
+        background: var(--kind-gray-bg); border-color: var(--kind-gray-border); color: var(--kind-gray-ink);
+      }
+      .activity-list .what { font-size: 0.98rem; }
+      .activity-list .what b { font-weight: 900; }
+      @media (max-width: 640px) {
+        .activity-list li { grid-template-columns: 1fr; gap: 2px; }
+      }
+      details.year { border-top: 1px solid var(--line); }
+      details.year:last-of-type { border-bottom: 1px solid var(--line); }
+      details.year summary {
+        display: flex; align-items: center; gap: 10px; cursor: pointer;
+        font-size: 1.08rem; font-weight: 900; padding: 14px 4px; list-style: none;
+      }
+      details.year summary::-webkit-details-marker { display: none; }
+      details.year summary::before { content: ""; width: 10px; height: 10px; background: var(--indigo); border-radius: 2px; flex: none; }
+      details.year summary .open-hint { margin-left: auto; font-size: 0.8rem; font-weight: 700; color: var(--ink-soft); }
+      details.year .activity-list { border-top: 1px dashed var(--line); }
+      .act-note { margin-top: 18px; font-size: 0.92rem; color: var(--ink-soft); }
+
+      /* ---------- lecture ---------- */
+      .lecture-box {
+        background: var(--paper-2); border: 1px solid var(--line); border-top: 4px solid var(--indigo);
+        border-radius: var(--radius); box-shadow: var(--shadow); padding: 28px;
+      }
+      .lecture-lead { font-size: 1.14rem; font-weight: 900; margin: 0 0 10px; line-height: 1.6; }
+      .lecture-box > p { margin: 0 0 12px; color: var(--ink-soft); }
+      .lecture-box > p b { color: var(--ink); }
+      .lecture-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0 6px; }
+      @media (max-width: 860px) { .lecture-cols { grid-template-columns: 1fr; } }
+      .mini-box { border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; background: var(--paper); }
+      .mini-box h3 { margin: 0 0 8px; font-size: 1.02rem; font-weight: 900; }
+      .mini-box p, .mini-box li { font-size: 0.93rem; color: var(--ink-soft); }
+      .mini-box p { margin: 0 0 8px; }
+      .mini-box p:last-child { margin-bottom: 0; }
+      .mini-box ul { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }
+      .theme-new {
+        border: 1.5px solid var(--accent); border-radius: 10px; padding: 16px 18px; margin: 20px 0 16px;
+        background: color-mix(in srgb, var(--accent) 6%, var(--paper-2));
+      }
+      .theme-new .tn-tag { font-size: 0.76rem; font-weight: 900; letter-spacing: 0.1em; color: var(--accent); }
+      .theme-new h3 { margin: 4px 0 6px; font-size: 1.12rem; font-weight: 900; line-height: 1.55; }
+      .theme-new p { margin: 0; font-size: 0.93rem; color: var(--ink-soft); }
+      .theme-list { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 8px; }
+      .theme-list li { display: flex; gap: 10px; align-items: flex-start; font-size: 0.97rem; }
+      .theme-list .mark { color: var(--indigo); font-weight: 900; flex: none; }
+      .menu-list { list-style: none; margin: 22px 0 0; padding: 0; border-top: 1px solid var(--line); }
+      .menu-list li { display: grid; grid-template-columns: 3.2em 1fr; gap: 4px 16px; padding: 14px 2px; border-bottom: 1px solid var(--line); }
+      .menu-list .m-no { font-family: "Shippori Mincho B1", serif; font-weight: 800; color: var(--accent); font-size: 1.1rem; }
+      .menu-list h4 { margin: 0 0 4px; font-size: 1.04rem; font-weight: 900; line-height: 1.55; }
+      .menu-list p { margin: 0; font-size: 0.92rem; color: var(--ink-soft); }
+      .menu-list .m-time { font-weight: 700; color: var(--ink); font-size: 0.88rem; }
+      @media (max-width: 560px) { .menu-list li { grid-template-columns: 1fr; } }
+      .mail-tpl {
+        margin-top: 22px; background: var(--paper); border: 1px dashed var(--line);
+        border-radius: 10px; padding: 18px 22px;
+      }
+      .mail-tpl h3 { margin: 0 0 8px; font-size: 1rem; font-weight: 900; }
+      .mail-tpl ol { margin: 0; padding-left: 1.5em; display: grid; gap: 2px; font-size: 0.95rem; color: var(--ink-soft); }
+      .lecture-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+      .lecture-note { margin: 16px 0 0; font-size: 0.9rem; color: var(--ink-soft); }
+
+      /* ---------- lecture testimonials ---------- */
+      .voice {
+        margin: 14px 0 4px;
+        background: color-mix(in srgb, var(--indigo-soft) 42%, var(--paper-2));
+        border-left: 4px solid var(--indigo);
+        border-radius: 0 10px 10px 0;
+        padding: 14px 18px 16px;
+      }
+      .voice .voice-label {
+        margin: 0 0 8px; font-size: 0.78rem; font-weight: 900;
+        letter-spacing: 0.14em; color: var(--indigo);
+      }
+      .voice .voice-source {
+        margin: 0 0 10px; font-size: 0.85rem; font-weight: 700; color: var(--ink-soft);
+      }
+      .voice blockquote { margin: 0; }
+      .voice blockquote p {
+        margin: 0 0 10px; font-size: 0.94rem; line-height: 1.95; color: var(--ink);
+      }
+      .voice blockquote p:last-child { margin-bottom: 0; }
+      details.voice-more summary {
+        display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+        font: inherit; font-weight: 900; font-size: 0.9rem; color: var(--indigo);
+        background: var(--paper-2); border: 1.5px solid var(--indigo); border-radius: 999px;
+        padding: 6px 18px; list-style: none;
+      }
+      details.voice-more summary::-webkit-details-marker { display: none; }
+      details.voice-more summary::after {
+        content: ""; width: 8px; height: 8px; flex: none;
+        border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+        transform: rotate(45deg) translateY(-2px);
+      }
+      details.voice-more[open ] summary { margin-bottom: 12px; }
+      details.voice-more[open ] summary::after { transform: rotate(225deg) translateY(-1px); }
+
+      /* ---------- shop ---------- */
+      .shop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+      @media (max-width: 700px) { .shop-grid { grid-template-columns: 1fr; } }
+      .shop-item {
+        background: var(--paper-2); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 22px 24px; box-shadow: var(--shadow);
+      }
+      .shop-item .tag {
+        display: inline-block; font-size: 0.76rem; font-weight: 900; letter-spacing: 0.1em;
+        background: var(--indigo-soft); color: var(--indigo); border-radius: 999px; padding: 2px 11px; margin-bottom: 10px;
+      }
+      .shop-item h3 { font-family: "Shippori Mincho B1", serif; font-weight: 800; font-size: 1.24rem; margin: 0 0 8px; line-height: 1.45; }
+      .shop-item p { margin: 0 0 10px; color: var(--ink-soft); font-size: 0.95rem; }
+      .shop-item .price-line {
+        font-family: "Shippori Mincho B1", serif; font-weight: 800; font-size: 1.35rem;
+        color: var(--ink); margin: 10px 0 2px;
+      }
+      .shop-item .price-line small { font-size: 0.82rem; font-family: "Zen Kaku Gothic New", sans-serif; font-weight: 700; color: var(--ink-soft); }
+      .shop-item .direct { font-weight: 700; color: var(--accent); font-size: 0.93rem; margin: 0 0 10px; }
+      .shop-item .buy-links { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.9rem; font-weight: 700; margin-top: 8px; }
+      .shop-photos { display: grid; gap: 10px; margin: 0 0 14px; }
+      .shop-photos.two { grid-template-columns: 1fr 1fr; }
+      .shop-photos figure { margin: 0; min-width: 0; }
+      .shop-photo-btn {
+        display: block; width: 100%; padding: 0; cursor: zoom-in;
+        border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--paper);
+      }
+      .shop-photo-btn img { width: 100%; height: 280px; object-fit: contain; display: block; }
+      .shop-photos.two .shop-photo-btn img { height: 240px; }
+      .shop-photos figcaption { text-align: center; font-weight: 700; font-size: 0.85rem; margin-top: 6px; color: var(--ink-soft); }
+      .stamp-gallery { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+      .stamp-gallery img {
+        height: 104px; width: auto; background: #fff; padding: 5px;
+        border: 1px solid var(--line); border-radius: 8px;
+      }
+      .stamp-gallery-cap { font-size: 0.85rem; font-weight: 700; color: var(--ink-soft); margin-top: 10px; }
+      .shop-note {
+        margin-top: 18px; background: var(--paper-2); border: 1px dashed var(--line);
+        border-radius: var(--radius); padding: 18px 22px; font-size: 0.95rem; color: var(--ink-soft);
+      }
+      .shop-note b { color: var(--ink); }
+      .shop-note h3 { margin: 0 0 8px; font-size: 1.02rem; font-weight: 900; color: var(--ink); }
+      .stamp-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+      .stamp-list li { font-size: 0.95rem; }
+      .stamp-list b { color: var(--ink); }
+      .order-box {
+        margin-top: 18px; background: var(--paper-2); border: 1px solid var(--line);
+        border-top: 4px solid var(--accent); border-radius: var(--radius);
+        box-shadow: var(--shadow); padding: 22px 26px;
+        display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px;
+      }
+      .order-box .order-text { flex: 1 1 320px; }
+      .order-box .order-text b { display: block; font-size: 1.08rem; margin-bottom: 2px; }
+      .order-box .order-text span { font-size: 0.92rem; color: var(--ink-soft); }
+      .order-box .order-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+
+      /* ---------- eco ---------- */
+      .press-line { font-size: 0.9rem; color: var(--ink-soft); margin-top: 10px; }
+      .press-line b { color: var(--ink); }
+      .use-head { font-weight: 900; font-size: 0.95rem; margin: 14px 0 6px; color: var(--ink); }
+      .use-list { list-style: none; margin: 0 0 4px; padding: 0; display: grid; gap: 6px; font-size: 0.95rem; color: var(--ink-soft); }
+      .use-list li { display: flex; gap: 9px; align-items: flex-start; }
+      .use-list .n { color: var(--accent); font-weight: 900; flex: none; }
+
+      /* ---------- supporters / subscription ---------- */
+      .pillars { display: grid; gap: 0; border-top: 1px solid var(--line); }
+      .pillar {
+        display: grid; grid-template-columns: 64px 1fr; gap: 6px 20px;
+        padding: 22px 4px; border-bottom: 1px solid var(--line); align-items: start;
+      }
+      .pillar .num {
+        font-family: "Shippori Mincho B1", serif; font-weight: 800; font-size: 1.9rem;
+        color: var(--accent); line-height: 1; padding-top: 4px;
+      }
+      .pillar h3 { margin: 0 0 6px; font-size: 1.14rem; font-weight: 900; }
+      .pillar p { margin: 0; color: var(--ink-soft); max-width: 46em; }
+      @media (max-width: 560px) { .pillar { grid-template-columns: 44px 1fr; } .pillar .num { font-size: 1.5rem; } }
+
+      .sub-box {
+        background: var(--paper-2); border: 1px solid var(--line); border-radius: var(--radius);
+        box-shadow: var(--shadow); padding: 28px; margin-top: 30px;
+      }
+      .sub-box > h3 { font-family: "Shippori Mincho B1", serif; font-weight: 800; font-size: 1.3rem; margin: 0 0 6px; }
+      .sub-box > p.intro { margin: 0 0 20px; color: var(--ink-soft); }
+      .sub-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+      @media (max-width: 860px) { .sub-grid { grid-template-columns: 1fr; } }
+      .price { font-family: "Shippori Mincho B1", serif; font-weight: 800; font-size: 2rem; line-height: 1.2; margin: 0; }
+      .price small { font-size: 1rem; font-family: "Zen Kaku Gothic New", sans-serif; font-weight: 700; color: var(--ink-soft); }
+      .plan-toggle { display: inline-flex; border: 2px solid var(--ink); border-radius: 999px; overflow: hidden; margin: 16px 0 14px; }
+      .plan-toggle button {
+        border: none; background: transparent; color: var(--ink); font: inherit; font-weight: 900;
+        padding: 8px 22px; cursor: pointer; min-height: 44px;
+      }
+      .plan-toggle button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+      #plan-desc { margin: 0 0 6px; min-height: 3.4em; }
+      .sub-points { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 10px; }
+      .sub-points li { display: flex; gap: 10px; align-items: flex-start; }
+      .sub-points .mark { color: var(--accent); font-weight: 900; flex: none; }
+      .steps { list-style: none; counter-reset: st; margin: 0; padding: 0; display: grid; gap: 14px; }
+      .steps li { display: grid; grid-template-columns: 40px 1fr; gap: 14px; align-items: start; }
+      .steps .n {
+        width: 40px; height: 40px; border-radius: 50%; background: var(--accent); color: var(--accent-ink);
+        display: grid; place-items: center; font-weight: 900; font-size: 1.05rem;
+      }
+      .steps b { display: block; font-size: 1.02rem; }
+      .steps span { color: var(--ink-soft); font-size: 0.93rem; }
+      .sub-cta { margin-top: 22px; }
+
+      /* ---------- contact ---------- */
+      .contact-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+      @media (max-width: 860px) { .contact-grid { grid-template-columns: 1fr; } }
+      .contact-item {
+        background: var(--paper-2); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 20px 22px;
+      }
+      .contact-item .lbl { font-size: 0.8rem; font-weight: 900; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 6px; }
+      .contact-item .val { font-weight: 900; font-size: 1.08rem; word-break: break-all; line-height: 1.5; }
+      .contact-item .val a { color: var(--ink); }
+      .contact-item p { margin: 8px 0 12px; font-size: 0.9rem; color: var(--ink-soft); }
+      .copy-btn {
+        border: 1.5px solid var(--ink); background: var(--paper); color: var(--ink);
+        font: inherit; font-weight: 700; font-size: 0.88rem; border-radius: 999px;
+        padding: 6px 16px; cursor: pointer; min-height: 40px;
+      }
+      .copy-btn:hover { background: var(--indigo-soft); }
+
+      /* ---------- event record ---------- */
+      .event-card {
+        background: var(--paper-2); border: 1px solid var(--line); border-radius: var(--radius);
+        box-shadow: var(--shadow); overflow: hidden;
+      }
+      .event-card + .event-card { margin-top: 30px; }
+      .event-top {
+        background: linear-gradient(100deg, #1668b4 0 50%, #d92b20 50% 100%);
+        color: #fff; padding: 12px 22px; font-weight: 900; letter-spacing: 0.06em;
+        display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; font-size: 0.95rem;
+      }
+      .event-info { padding: 26px 28px 4px; }
+      .event-info h3 {
+        font-family: "Shippori Mincho B1", serif; font-weight: 800; font-size: 1.5rem;
+        margin: 0 0 4px; line-height: 1.4;
+      }
+      .done-badge {
+        display: inline-block; font-size: 0.76rem; font-weight: 900; letter-spacing: 0.1em;
+        background: var(--ink); color: var(--paper); border-radius: 999px; padding: 3px 13px;
+        vertical-align: middle; margin-left: 10px; font-family: "Zen Kaku Gothic New", sans-serif;
+      }
+      .event-info .who { color: var(--ink-soft); margin: 0 0 18px; font-size: 0.95rem; }
+      .flyers { padding: 10px 28px 28px; }
+      .flyers h4 { margin: 0 0 4px; font-size: 1.05rem; font-weight: 900; }
+      .flyer-note { margin: 0 0 12px; font-size: 0.88rem; color: var(--ink-soft); }
+      .flyer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; max-width: 540px; }
+      .flyer-item { margin: 0; min-width: 0; }
+      .flyer-btn {
+        display: block; width: 100%; aspect-ratio: 4 / 3; padding: 0;
+        border: 1px solid var(--line); border-radius: 10px; overflow: hidden;
+        background: var(--paper); cursor: zoom-in;
+      }
+      .flyer-btn img { width: 100%; height: 100%; object-fit: contain; display: block; }
+      .flyer-item figcaption { text-align: center; font-weight: 700; font-size: 0.88rem; margin-top: 8px; color: var(--ink-soft); }
+      /* movie flyers (inside work cards) */
+      .movie-flyers { margin-top: 18px; border-top: 1px dashed var(--line); padding-top: 16px; }
+      .movie-flyers h4 { margin: 0 0 4px; font-size: 1rem; font-weight: 900; }
+      .movie-flyers .flyer-grid { max-width: 470px; }
+      @media (max-width: 560px) {
+        .flyer-grid { gap: 10px; }
+        .event-info, .flyers { padding-left: 20px; padding-right: 20px; }
+      }
+      dl.facts { display: grid; grid-template-columns: 6.5em 1fr; gap: 8px 14px; margin: 0 0 20px; font-size: 0.98rem; }
+      dl.facts dt { font-weight: 900; color: var(--accent); }
+      dl.facts dd { margin: 0; }
+      .talks { display: grid; gap: 12px; margin: 0 0 20px; }
+      .talk {
+        border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px;
+        background: var(--paper);
+      }
+      .talk .t-no { font-size: 0.78rem; font-weight: 900; letter-spacing: 0.12em; color: var(--indigo); }
+      .talk h4 { margin: 2px 0 4px; font-size: 1.08rem; font-weight: 900; line-height: 1.5; }
+      .talk p { margin: 0; font-size: 0.92rem; color: var(--ink-soft); }
+      .speaker {
+        font-size: 0.94rem; color: var(--ink-soft); border-top: 1px dashed var(--line);
+        padding-top: 16px; margin-top: 4px;
+      }
+      .speaker b { color: var(--ink); }
+      .org-line { display: flex; flex-wrap: wrap; gap: 8px 26px; margin-top: 18px; font-weight: 700; font-size: 0.95rem; }
+      .org-line .lbl { color: var(--accent); font-weight: 900; margin-right: 6px; }
+
+      footer.site {
+        margin-top: 70px; border-top: 3px solid var(--ink);
+        padding: 30px 0 44px; font-size: 0.9rem; color: var(--ink-soft);
+      }
+      footer .f-brand { font-family: "Shippori Mincho B1", serif; font-weight: 800; font-size: 1.1rem; color: var(--ink); margin-bottom: 6px; }
+      footer .f-links { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 14px; }
+      footer .f-links a { display: inline-flex; align-items: center; min-height: 36px; }
+
+
+      /* ---------- koenkai (supporters' page) ---------- */
+      .koenkai-lead { max-width: 46em; }
+      .sns-list { list-style: none; margin: 0 0 8px; padding: 0; border-top: 1px solid var(--line); }
+      .sns-list li { display: grid; grid-template-columns: 8.5em 1fr auto; gap: 4px 16px; align-items: center; padding: 13px 4px; border-bottom: 1px solid var(--line); }
+      .sns-list .sns-name { font-weight: 900; color: var(--indigo); font-size: 0.95rem; }
+      .sns-list .sns-main { display: inline-block; font-size: 0.72rem; font-weight: 900; letter-spacing: 0.08em; background: var(--accent); color: var(--accent-ink); border-radius: 999px; padding: 1px 9px; margin-left: 8px; vertical-align: 2px; }
+      .sns-list .sns-val { font-weight: 700; word-break: break-all; }
+      .sns-list .sns-note { font-size: 0.86rem; color: var(--ink-soft); }
+      @media (max-width: 640px) { .sns-list li { grid-template-columns: 1fr; gap: 0; } }
+      .memory-head { margin: 38px 0 6px; font-family: "Shippori Mincho B1", serif; font-weight: 800; font-size: 1.35rem; }
+      .memory-note { margin: 0 0 18px; font-size: 0.9rem; color: var(--ink-soft); }
+      .memory-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px 14px; }
+      @media (max-width: 860px) { .memory-grid { grid-template-columns: repeat(3, 1fr); gap: 18px 12px; } }
+      @media (max-width: 560px) { .memory-grid { grid-template-columns: repeat(2, 1fr); gap: 16px 10px; } }
+      .memory-item { margin: 0; min-width: 0; }
+      .memory-btn { display: block; width: 100%; aspect-ratio: 3 / 4; padding: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #fff; cursor: zoom-in; box-shadow: var(--shadow); }
+      .memory-btn img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+      .memory-item figcaption { margin-top: 8px; font-size: 0.88rem; line-height: 1.6; color: var(--ink-soft); }
+      .memory-item figcaption .m-date { display: block; font-weight: 900; color: var(--indigo); font-size: 0.92rem; }
+      .memory-item figcaption .m-name { font-weight: 700; color: var(--ink); }
+      @media (max-width: 560px) { .memory-item figcaption { font-size: 0.8rem; } .memory-item figcaption .m-date { font-size: 0.84rem; } }
+
+      /* ---------- lightbox ---------- */
+      dialog.lightbox {
+        border: none; border-radius: 14px; padding: 14px; max-width: min(94vw, 720px);
+        max-height: 94vh; overflow: auto;
+        background: var(--paper-2); color: var(--ink); box-shadow: var(--shadow);
+      }
+      dialog.lightbox::backdrop { background: rgba(10, 8, 5, 0.72); }
+      dialog.lightbox img { width: 100%; height: auto; max-height: calc(94vh - 90px); object-fit: contain; border-radius: 8px; }
+      dialog.lightbox .close-row { display: flex; justify-content: flex-end; margin-top: 10px; }
+
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="sample-strip">新しい公式サイト（引っ越し先）の見本 ― 旧サイト（hiraryu.net）の内容を隅々まで移して作成中です</div>
+
+    <header class="site" id="site-header">
+      <div class="wrap header-in">
+        <a class="brand" href="#top" aria-label="平本龍之介 公式サイト トップへ">
+          <img class="seal-img" src="assets/a001.png" alt="平本龍之介のアイコン。緑色の判子風で、左に眼鏡をかけた顔の横顔、右に「平本」の文字" width="250" height="250" />
+          <span class="brand-name">平本龍之介 公式サイト<small>HIRAMOTO RYUNOSUKE OFFICIAL SITE</small></span>
+        </a>
+        <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="main-nav">メニュー</button>
+        <nav class="main" id="main-nav" aria-label="ページ内メニュー">
+          <a href="#profile">プロフィール</a>
+          <a href="#works">漫画</a>
+          <a href="#movie">映画・アニメ</a>
+          <a href="#activity">活動実績</a>
+          <a href="#lecture">講演のご依頼</a>
+          <a href="#shop">お買い物</a>
+          <a href="#eco">エココミ×コミカ</a>
+          <a href="#support">後援会・定期購読</a>
+          <a href="#koenkai">後援会</a>
+          <a href="#contact">お問い合わせ</a>
+          <a href="#record">イベントの記録</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- ===== Hero ===== -->
+      <div class="hero">
+        <div class="wrap hero-grid">
+          <div>
+            <span class="kicker">ろうの漫画家・平本龍之介</span>
+            <h1>聞こえない日常を、<br /><span class="accent">漫画</span>で描いています。</h1>
+            <p class="lead">
+              1980年5月7日、東京都杉並区生まれ。現在は福岡県久留米市を拠点に活動する、ろうの漫画家です。
+              ジャンルはエッセイ漫画。イラストレーターだった亡き父に絵を教わり、6歳で絵本を出版しました。
+              自分の経験をもとにした自伝漫画を中心に、作品紹介、活動実績、本の販売、講演のご依頼、後援会と定期購読のご案内を掲載しています。
+            </p>
+            <div class="hero-cta">
+              <a class="btn primary" href="#shop">本を購入する</a>
+              <a class="btn ghost" href="#lecture">講演のご依頼</a>
+              <a class="btn ghost" href="#activity">活動実績を見る</a>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <figure class="hero-art">
+              <img src="assets/a002.png" alt="ベレー帽にサングラス姿の、平本龍之介そっくりのフィギュアが、大きなペンを抱えて紙に自分の顔を描いている写真" width="914" height="2048" loading="lazy" />
+            </figure>
+            <div class="hero-stack">
+              <figure class="hero-art gif-art">
+                <img src="assets/a003.gif" alt="緑色のイラストで、眼鏡をかけた平本龍之介がペンを持ち、吹き出しにQRコード、下に「平本龍之介」の文字があるGIFアニメーション" width="396" height="400" loading="lazy" />
+              </figure>
+              <figure class="hero-art round">
+                <img src="assets/a004.png" alt="平本龍之介本人が描いた、丸くデフォルメされた自画像。緑のベレー帽に青い丸眼鏡、ウインクをして、大きなペンとタブレットを手に持った姿" width="560" height="538" loading="lazy" />
+                <figcaption>自画像（本人作）</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== Profile ===== -->
+      <section class="block" id="profile">
+        <div class="wrap">
+          <div class="sec-head"><span class="no">01</span><h2>プロフィール</h2></div>
+          <div class="rule"></div>
+          <div class="profile-grid">
+            <div class="profile-box">
+              <p class="pname">平本龍之介</p>
+              <p class="pyomi">ひらもと りゅうのすけ ／ Ryunosuke Hiramoto ／ 漫画家</p>
+              <p>
+                1980年5月7日、東京都杉並区生まれ。現在、福岡県久留米市在住。出生時より耳に障害を持ちます。
+                イラストレーターの亡き父から絵のノウハウを教わり、6歳の時に「どんなせんせいかな？」を出版しました。
+                現在、久留米市社会福祉協議会の広報誌に漫画を連載中です。久留米市ろうあ協会新聞の会報誌では、自伝漫画『思い出は夕日と共に』を連載中です。
+                代表作は「ひらもとの人生道」「僕は目で音を聴く」（いずれもデザインエッグ社）です。
+                2019年4月、「障害者差別解消への尽力」を理由に福岡県より表彰を受けました。
+              </p>
+              <p>
+                父はイラストレーター、母は雑誌編集者という家庭に生まれ、18歳で日本デザイナー学院漫画コースに入学（中退）。
+                保険会社に事務職として勤務しながら、2015年より川崎市ろう者協会の会報に、聴覚障害の経験を題材とした連載漫画を執筆し始め、35歳から本格的に漫画家活動を始めました。
+                ささやかな活動ですが、<a href="https://ja.wikipedia.org/wiki/%E5%B9%B3%E6%9C%AC%E9%BE%8D%E4%B9%8B%E4%BB%8B" target="_blank" rel="noopener">Wikipedia「平本龍之介」</a>にも紹介を掲載いただいています。
+              </p>
+              <ul class="roles">
+                <li class="lbl">学歴</li>
+                <li>杉並区立和泉小学校</li>
+                <li>杉並区立高井戸中学校</li>
+                <li>東京都立石神井ろう学校</li>
+                <li>日本デザイナー学院（18歳、中退）</li>
+                <li>国立神奈川障害者職業能力開発校（19歳）</li>
+              </ul>
+              <ul class="roles">
+                <li class="lbl">著書</li>
+                <li>『どんなせんせいかな』（佑学社）</li>
+                <li>『ひらもとの人生道』全4巻（デザインエッグ社、2017年〜2023年）</li>
+                <li>『僕は目で音を聴く』（デザインエッグ社、2019年）</li>
+                <li>『黙霖II』漫画参加（本文：松岡雅之、呉ろうあ協会、2025年）</li>
+                <li>『なにになろう？』（萬屋手話本舗ぷ〜＆み〜企画ことぷ〜さんとの共作絵本、2023年、全24ページ）※完売</li>
+              </ul>
+              <ul class="roles">
+                <li class="lbl">主な受賞</li>
+                <li>福岡県障がい者差別解消推進功績者表彰（2019年）</li>
+                <li>第15回さがの映像祭 奨励賞（3位）（『平本龍之介のインド旅行記』）</li>
+                <li>選挙ポスターコンクール 東京都佳作・杉並区委員長賞</li>
+              </ul>
+              <ul class="roles">
+                <li class="lbl">現在の活動・役職</li>
+                <li>久留米市ろうあ協会 会長</li>
+                <li>福岡県聴覚障害者協会 評議員</li>
+                <li>久留米市身体障害者福祉協会 役員</li>
+                <li>久留米市環境市民協議会 委員</li>
+                <li>トキワカフェ 部長</li>
+              </ul>
+              <ul class="roles">
+                <li class="lbl">所属・会員</li>
+                <li>防災士</li>
+                <li>福岡県難聴者中途失聴者協会 会員</li>
+                <li>日本聾啞史研究会 会員</li>
+              </ul>
+            </div>
+            <div class="side-stack">
+              <div class="side-box">
+                <h3>名義について</h3>
+                <p>
+                  漫画はペンネーム<b>「平本龍之介」</b>、デフ・エッグズでの活動は芸名<b>「ハオ」</b>、地域・協会での活動は本名<b>「瀧本大介」</b>として行っています。
+                </p>
+                <p style="margin-top:10px;">※協会・協議会での役職は、本名・瀧本大介としての活動です。</p>
+              </div>
+              <div>
+                <ul class="timeline">
+                  <li><span class="yr">2025年</span><span class="ev">病院専用のコミュニケーションツール「ホスコミ」を開発</span></li>
+                  <li><span class="yr">2025年</span><span class="ev">書籍『黙霖II』（本文：松岡雅之、呉ろうあ協会）に漫画で参加</span></li>
+                  <li><span class="yr">2024年</span><span class="ev">『思い出は夕日と共に』連載開始</span></li>
+                  <li><span class="yr">2024年</span><span class="ev">『ひらもとの人生道』連載終了</span></li>
+                  <li><span class="yr">2024年</span><span class="ev">コミュニケーションボードとカードを組み合わせた「コミ×カード」を開発（3月3日）</span></li>
+                  <li><span class="yr">2023年</span><span class="ev">絵本『なにになろう？』を刊行（11月9日、萬屋手話本舗ぷ〜＆み〜企画ことぷ〜さんとのコラボ、全24ページ）</span></li>
+                  <li><span class="yr">2022年</span><span class="ev">麺屋義で「ひらもとラーメン」を1日限定販売</span></li>
+                  <li><span class="yr">2021年</span><span class="ev">鈴木レオとコンビ「デフ・エッグズ」を結成</span></li>
+                  <li><span class="yr">2020〜2021年</span><span class="ev">戸塚区聴覚障害者協会で4コマ漫画を連載</span></li>
+                  <li><span class="yr">2020年</span><span class="ev">エコバッグと指差しボードを組み合わせた「エココミ」を開発／映画『ラバウルが呼んでいる』を制作</span></li>
+                  <li><span class="yr">2020年</span><span class="ev">広報紙「<a href="https://www.heartful-volunteer.net/107kyougikai/105kouhou/" target="_blank" rel="noopener">くるめ福祉</a>」で4コマ漫画連載開始</span></li>
+                  <li><span class="yr">2019年</span><span class="ev">福岡県障がい者差別解消推進功績者表彰を受ける</span></li>
+                  <li><span class="yr">2018年</span><span class="ev">西日本新聞で『僕は目で音を聴く』を連載（毎週木曜日、〜2019年3月）／映画『平本龍之介のインド旅行記』が第15回さがの映像祭で奨励賞（3位）</span></li>
+                  <li><span class="yr">2016年</span><span class="ev">トキワカフェ設立</span></li>
+                  <li><span class="yr">2015年</span><span class="ev">『ひらもとの人生道』連載開始（川崎市ろう者協会の会報）</span></li>
+                  <li><span class="yr">35歳〜</span><span class="ev">本格的に漫画家活動を始める</span></li>
+                  <li><span class="yr">19歳</span><span class="ev">神奈川障害者職業能力開発校に入学</span></li>
+                  <li><span class="yr">18歳</span><span class="ev">日本デザイナー学院 漫画コースに入学（中退）</span></li>
+                  <li><span class="yr">6歳</span><span class="ev">「どんなせんせいかな？」を出版</span></li>
+                  <li><span class="yr">1980年</span><span class="ev">5月7日、東京都杉並区に生まれる</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <figure class="profile-photo">
+            <img src="assets/a005.jpg" alt="赤いペンを手に、机の上のノートに描いている平本龍之介。隣には赤いペンケース" width="1280" height="809" loading="lazy" />
+            <figcaption>制作のひととき ― 赤いペンでノートに描く</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ===== Manga / Works ===== -->
+      <section class="block" id="works">
+        <div class="wrap">
+          <div class="sec-head"><span class="no">02</span><h2>漫画</h2></div>
+          <div class="rule"></div>
+          <p class="sec-sub">漫画、描いています。新聞連載、自伝漫画、定期購読の連載、地域の広報誌・会報誌での連載などです。</p>
+          <div class="works">
+            <article class="work red">
+              <span class="tag">新聞連載 ／ 単行本発売中</span>
+              <h3>僕は目で音を聴く</h3>
+              <div class="work-photos">
+                <figure>
+                  <button class="shop-photo-btn" type="button" data-lightbox="assets/a006.jpg" aria-label="単行本『僕は目で音を聴く』の表紙を拡大表示">
+                    <img src="assets/a007.jpg" alt="単行本『僕は目で音を聴く』の表紙。黒い背景に、両手を広げる眼鏡の男性のイラストと、赤ちゃんや踏切などの小さな場面" width="480" height="681" loading="lazy" />
+                  </button>
+                  <figcaption>単行本の表紙</figcaption>
+                </figure>
+              </div>
+              <p>
+                西日本新聞で、毎週木曜日に連載しました。本編ではコラムと4コマ漫画を同時に楽しめます。
+                聴覚障害者あるある物語をまとめた単行本も好評発売中です。
+              </p>
+              <p class="meta">西日本新聞 2018年4月〜2019年3月 連載 ／ 単行本 2019年・デザインエッグ社（「お買い物」にて）</p>
+              <p class="links"><a href="https://www.nishinippon.co.jp/theme/listen_with_eyes/" target="_blank" rel="noopener">西日本新聞の特集ページ「僕は目で音を聴く」を見る</a></p>
+            </article>
+            <article class="work red">
+              <span class="tag">自伝漫画 ／ 単行本1〜4巻</span>
+              <h3>ひらもとの人生道</h3>
+              <div class="work-photos four">
+                <figure>
+                  <button class="shop-photo-btn" type="button" data-lightbox="assets/a008.jpg" aria-label="『ひらもとの人生道 ①』の表紙を拡大表示">
+                    <img src="assets/a009.jpg" alt="『ひらもとの人生道 ①』の表紙。青空と田舎道を背に、リュックを背負った少年が空を指さすイラスト" width="480" height="685" loading="lazy" />
+                  </button>
+                  <figcaption>1巻</figcaption>
+                </figure>
+                <figure>
+                  <button class="shop-photo-btn" type="button" data-lightbox="assets/a010.jpg" aria-label="『ひらもとの人生道 ②』の表紙を拡大表示">
+                    <img src="assets/a011.jpg" alt="『ひらもとの人生道 ②』の表紙。白衣の男性と、眼鏡をかけた笑顔の少年のイラスト" width="480" height="684" loading="lazy" />
+                  </button>
+                  <figcaption>2巻</figcaption>
+                </figure>
+                <figure>
+                  <button class="shop-photo-btn" type="button" data-lightbox="assets/a012.jpg" aria-label="『ひらもとの人生道 ③』の表紙を拡大表示">
+                    <img src="assets/a013.jpg" alt="『ひらもとの人生道 ③』の表紙。夕日を背に、石垣に腰かけて遠くを見る少年の後ろ姿" width="480" height="693" loading="lazy" />
+                  </button>
+                  <figcaption>3巻</figcaption>
+                </figure>
+                <figure>
+                  <button class="shop-photo-btn" type="button" data-lightbox="assets/a014.jpg" aria-label="『ひらもとの人生道 ④』の表紙を拡大表示">
+                    <img src="assets/a015.jpg" alt="『ひらもとの人生道 ④』の表紙。大きなタブレットとペンを抱えた、緑のベレー帽の少年のイラスト" width="480" height="693" loading="lazy" />
+                  </button>
+                  <figcaption>4巻</figcaption>
+                </figure>
+              </div>
+              <p>
+                2015年より川崎市ろう者協会の会報で連載を開始した自伝漫画。
+                作者が生まれた時から現在に至るまで起こった日常生活を描き、山あり、谷ありの波乱万丈な人生をテーマにしたエッセイです。
+                後継作『思い出は夕日と共に』が、現在は久留米市ろうあ協会新聞の会報誌で連載中です。
+              </p>
+              <p class="meta">単行本1〜4巻（デザインエッグ社、2017年〜2023年）・改訂版A5版あり ／ 5巻を制作中</p>
+            </article>
+            <article class="work">
+              <span class="tag">久留米市ろうあ協会新聞で連載中</span>
+              <h3>思い出は夕日と共に</h3>
+              <div class="work-photos two">
+                <figure>
+                  <button class="shop-photo-btn" type="button" data-lightbox="assets/a016.jpg" aria-label="『思い出は夕日と共に』の原稿（口話教育の時代を描いた場面）を拡大表示">
+                    <img src="assets/a017.jpg" alt="『思い出は夕日と共に』の原稿。昭和初期、口話教育への転換で手話が禁止された時代を描いた場面。廊下で教師に叱られる少年、頭を抱えて苦悩する男性、膝を抱えて座り込む男性" width="480" height="665" loading="lazy" />
+                  </button>
+                  <figcaption>原稿から ― 口話教育の時代</figcaption>
+                </figure>
+                <figure>
+                  <button class="shop-photo-btn" type="button" data-lightbox="assets/a018.jpg" aria-label="『思い出は夕日と共に』の原稿（父の命日を描いた場面）を拡大表示">
+                    <img src="assets/a019.jpg" alt="『思い出は夕日と共に』の原稿。母からのメッセージで、今日が父の命日だったと知る場面。笑顔の父の思い出と、夕日の空のコマ" width="480" height="659" loading="lazy" />
+                  </button>
+                  <figcaption>原稿から ― 父の命日</figcaption>
+                </figure>
+              </div>
+              <p>
+                『ひらもとの人生道』の後継作として、久留米市ろうあ協会新聞の会報誌で連載中の自伝漫画です。
+                作者自身の実体験をもとに描かれた自伝物語。難産で生まれた瞬間から始まり、数々の試練を乗り越えていく人生が綴られます。
+                笑いあり、涙ありの波乱万丈のストーリーです。
+              </p>
+              <p class="meta">久留米市ろうあ協会新聞 会報誌で連載中 ／ 定期購読でも、3か月ごとに6ページ以上をお届け（<a href="#support">定期購読のご案内</a>）</p>
+            </article>
+            <article class="work">
+              <span class="tag">連載中</span>
+              <h3>地域の広報誌・会報誌での連載</h3>
+              <div class="work-photos two">
+                <figure>
+                  <button class="shop-photo-btn" type="button" data-lightbox="assets/a020.jpg" aria-label="広報誌『くるめ福祉』2020年1月号の表紙を拡大表示">
+                    <img src="assets/a021.jpg" alt="久留米市社会福祉協議会の広報誌『くるめ福祉』2020年1月号（No.173）の表紙。「謹賀新年」の大きな文字と、田主丸老人福祉センターの大門松の前に集まった人々の写真" width="480" height="627" loading="lazy" />
+                  </button>
+                  <figcaption>『くるめ福祉』表紙（2020年1月・No.173）</figcaption>
+                </figure>
+                <figure>
+                  <button class="shop-photo-btn" type="button" data-lightbox="assets/a022.jpg" aria-label="4コマ漫画が載った『くるめ福祉』のページを拡大表示">
+                    <img src="assets/a023.jpg" alt="『くるめ福祉』第173号の7ページ。左端に、平本龍之介の4コマ漫画が掲載されている" width="480" height="638" loading="lazy" />
+                  </button>
+                  <figcaption>4コマ漫画が載ったページ</figcaption>
+                </figure>
+              </div>
+              <p>
+                現在、久留米市社会福祉協議会の広報誌『くるめ福祉』と、久留米市ろうあ協会新聞の会報誌にて、漫画を連載中です。
+                『くるめ福祉』では4コマ漫画を連載しています。
+                久留米市ろうあ協会新聞の会報誌で連載しているのは『思い出は夕日と共に』です。
+              </p>
+              <p class="meta">久留米市社会福祉協議会 広報誌『くるめ福祉』（4コマ漫画）／ 久留米市ろうあ協会新聞 会報誌（『思い出は夕日と共に』）</p>
+            </article>
+            <article class="work">
+              <span class="tag">グループ創作</span>
+              <h3>ときわカフェ</h3>
+              <div class="stamp-gallery">
+                <img src="assets/a024.png" alt="ときわカフェ「登場キャラ」スタンプの絵柄。民族衣装風のキャラクターが「いえいえいえ」「どういたしまして」と伝えるイラスト" width="346" height="150" loading="lazy" />
+                <img src="assets/a025.png" alt="ときわカフェ「作者たち」スタンプの絵柄。眼鏡の女性が「ギャー！！」と驚く絵と、「うれしい」と喜ぶ絵" width="326" height="161" loading="lazy" />
+                <img src="assets/a026.png" alt="ときわカフェのマスコット「ときわくん」のスタンプ絵柄。「はーい」「やりますッ！！」と元気に返事をするウサギのキャラクター" width="352" height="150" loading="lazy" />
+              </div>
+              <p>
+                全国の漫画家有志を集めたグループ「ときわカフェ」でも、漫画家たちとリレー形式で漫画を描いています（不定期で参加）。
+                ときわカフェの登場キャラや作者たち、マスコットキャラ「ときわくん」のLINEスタンプもあります。
+              </p>
+              <p class="meta">トキワカフェ 部長 ／ 不定期で参加</p>
+            </article>
+            <article class="work">
+              <span class="tag">絵本 ／ 最初の出版</span>
+              <h3>どんなせんせいかな？</h3>
+              <div class="work-photos">
+                <figure>
+                  <button class="shop-photo-btn" type="button" data-lightbox="assets/a027.jpg" aria-label="絵本『どんなせんせいかな？』の表紙を拡大表示">
+                    <img src="assets/a027.jpg" alt="絵本『どんなせんせいかな？』の表紙。青い背景に、黄色い吹き出しのタイトルと、緑のセーターを着た先生の大きな顔、まわりで遊ぶ子どもたちの絵。たきもとひろこ さく、たきもとだいすけ え" width="384" height="500" loading="lazy" />
+                  </button>
+                  <figcaption>表紙</figcaption>
+                </figure>
+              </div>
+              <p>
+                6歳の時に出版した絵本です。イラストレーターだった父に絵を教わりながら描きました。
+                拙いながらも、漫画家としての歩みはここから始まりました。
+              </p>
+              <p class="meta">佑学社</p>
+            </article>
+            <article class="work">
+              <span class="tag">LINEスタンプ</span>
+              <h3>手話・ジェスチャーのスタンプ</h3>
+              <div class="stamp-gallery">
+                <img src="assets/a028.png" alt="手話スタンプの絵柄。緑のベレー帽と赤い服のキャラクターが「おーばー」「ありますか！？」と手話で伝えるイラスト" width="347" height="155" loading="lazy" />
+                <img src="assets/a029.png" alt="ジェスチャースタンプの絵柄。驚いた表情の男性と、両手を広げて肩をすくめる男性のイラスト" width="351" height="150" loading="lazy" />
+              </div>
+              <p>
+                「MADE IN PONYOKO」（ponyoko先生が描いた、福岡弁を使う手話スタンプ）、「平本の日常手話の会話」「動く！平本の日常手話の会話」（手話の意味付き）、
+                世界を旅して生まれた「世界共通のジェスチャー」など、手話や身振りのスタンプを作っています。
+              </p>
+              <p class="meta">LINEスタンプ 各種発売中</p>
+            </article>
+            <article class="work">
+              <span class="tag">書籍 ／ 漫画参加</span>
+              <h3>黙霖II</h3>
+              <div class="work-photos">
+                <figure>
+                  <button class="shop-photo-btn" type="button" data-lightbox="assets/a030.jpg" aria-label="書籍『黙霖II』の表紙を拡大表示">
+                    <img src="assets/a030.jpg" alt="書籍『黙霖II』の表紙。夕日を背景にした宇都宮黙霖の銅像の写真に、「黙霖II ― 歴史の流れの中に埋没されようとしたろう勤王僧」のタイトルと、松岡雅之、那須英彰（特別寄稿）、松谷琢也、平本龍之介、内平清隆、桐田孝美、呉ろうあ協会の文字" width="474" height="632" loading="lazy" />
+                  </button>
+                  <figcaption>表紙</figcaption>
+                </figure>
+              </div>
+              <p>
+                『黙霖II ― 歴史の流れの中に埋没されようとしたろう勤王僧』。幕末に活躍した、ろうの勤王僧・宇都宮黙霖（1824年〜1897年）を描いた書籍です。
+                本文は松岡雅之さん、平本は松谷琢也さん、内平清隆さん、桐田孝美さんとともに漫画で参加しました（特別寄稿：那須英彰さん）。
+              </p>
+              <p class="meta">呉ろうあ協会 ／ 2025年刊行 ／ 1冊 1,500円（注文は呉ろうあ協会・松岡まで）</p>
+              <div class="links"><a href="https://kure-shinsyo.jp/1477/" target="_blank" rel="noopener">注文先（呉市身体障害者福祉協会）</a></div>
+            </article>
+            <article class="work">
+              <span class="tag">絵本 ／ 2023年 ・ 完売</span>
+              <h3>なにになろう？</h3>
+              <div class="work-photos">
+                <figure>
+                  <button class="shop-photo-btn" type="button" data-lightbox="assets/a031.jpg" aria-label="絵本『なにになろう？』の表紙を拡大表示">
+                    <img src="assets/a031.jpg" alt="絵本『なにになろう？』の表紙。あごに手を当てて考える金髪の少年のイラストとタイトル、原案ぷ〜（みやけひさし）・絵 平本龍之介の文字" width="294" height="420" loading="lazy" />
+                  </button>
+                  <figcaption>表紙</figcaption>
+                </figure>
+              </div>
+              <p>
+                萬屋手話本舗ぷ〜＆み〜企画ことぷ〜さんとのコラボレーションで生まれた、子供向け絵本です。全24ページ。
+                お楽しみのオチには驚きと笑いが詰まっています。
+              </p>
+              <p class="meta">2023年11月9日刊行 ／ ぷ〜さんとの共同制作 ／ 売り切りのため、現在は販売していません（完売）</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Movie / Anime ===== -->
+      <section class="block" id="movie">
+        <div class="wrap">
+          <div class="sec-head"><span class="no">03</span><h2>映画・アニメ</h2></div>
+          <div class="rule"></div>
+          <div class="works">
+            <article class="work red">
+              <span class="tag">映画 ／ 監督作品</span>
+              <h3>ラバウルが呼んでいる</h3>
+              <p>
+                第二次世界大戦中、激戦地となったラバウル。故祖父が配属していた第22飛行場大隊の足跡をたどり、
+                祖父の戦友たちへ報告をしようと、孫である私がラバウルまで飛ぶドキュメンタリー映画です。
+                戦場の過去に触れる一方で、現地の人々との交流や、旅の途中のハプニングにも焦点を当てています。
+              </p>
+              <p>
+                祖父は終戦まで生き延び、平成31年4月10日に永眠しました。戦争の記憶が刻まれた地で感じた「過去と現在の共鳴」を、ぜひ一緒に旅するような気持ちでご覧ください。
+              </p>
+              <p class="meta">DVD 1,000円（送料別）／ 上映会＋講演もできます（<a href="#shop">お買い物</a>・<a href="#lecture">講演のご依頼</a>）</p>
+              <div class="movie-flyers">
+                <h4>映画チラシ</h4>
+                <p class="flyer-note">画像は軽量版で表示しています。タップすると高画質で拡大して見られます。裏面には、下村健一さん、トコさん、流水りんこさんなど、映画を見た方々の感想が載っています。</p>
+                <div class="flyer-grid">
+                  <figure class="flyer-item">
+                    <button class="flyer-btn" type="button" data-lightbox="assets/a032.jpg" aria-label="映画『ラバウルが呼んでいる』チラシ表面を拡大表示">
+                      <img src="assets/a033.jpg" alt="映画『ラバウルが呼んでいる』チラシ表面。笑顔の現地の女性の写真に、映画タイトルと「日本とつながりのある近いようで遠い国のパプアニューギニア。感動や笑い有りドキュメンタリー映画」の文字。監督・編集 平本龍之介" width="480" height="679" loading="lazy" />
+                    </button>
+                    <figcaption>チラシ（表）</figcaption>
+                  </figure>
+                  <figure class="flyer-item">
+                    <button class="flyer-btn" type="button" data-lightbox="assets/a034.jpg" aria-label="映画『ラバウルが呼んでいる』チラシ裏面を拡大表示">
+                      <img src="assets/a035.jpg" alt="映画『ラバウルが呼んでいる』チラシ裏面。海辺の写真を背景に、下村健一さん、コラムニストのトコさん、母・瀧本寛子さん、漫画家の流水りんこさんなど7名の感想が並んでいる" width="480" height="679" loading="lazy" />
+                    </button>
+                    <figcaption>チラシ（裏）</figcaption>
+                  </figure>
+                </div>
+              </div>
+            </article>
+            <article class="work red">
+              <span class="tag">映画</span>
+              <h3>平本龍之介のインド旅行記</h3>
+              <p>
+                通訳なしの、聞こえない仲間との二人旅を描いた映画。第15回さがの映像祭で奨励賞（3位）を獲得しました。
+                講演では、上映とインドにまつわるエピソードのお話を組み合わせてお届けできます（長編・短編が選べます）。
+              </p>
+              <p class="meta">第15回さがの映像祭 奨励賞（3位） ／ 上映＋講演の組み合わせ可</p>
+              <div class="movie-flyers">
+                <h4>映画チラシ</h4>
+                <p class="flyer-note">画像は軽量版で表示しています。タップすると高画質で拡大して見られます。裏面には、松谷琢也さん、三室一夫さん、流水りんこ先生など、映画を見た方々の感想が載っています。</p>
+                <div class="flyer-grid">
+                  <figure class="flyer-item">
+                    <button class="flyer-btn" type="button" data-lightbox="assets/a036.jpg" aria-label="映画『平本龍之介のインド旅行記』チラシ表面を拡大表示">
+                      <img src="assets/a037.jpg" alt="映画『平本龍之介のインド旅行記』チラシ表面。世界遺産ハンピの田園と寺院、岩の上に座る人の後ろ姿の写真に、映画タイトルと「世界遺産のハンピ。一体どんなところだろうか？」の文字。監督・編集 平本龍之介" width="480" height="679" loading="lazy" />
+                    </button>
+                    <figcaption>チラシ（表）</figcaption>
+                  </figure>
+                  <figure class="flyer-item">
+                    <button class="flyer-btn" type="button" data-lightbox="assets/a038.jpg" aria-label="映画『平本龍之介のインド旅行記』チラシ裏面を拡大表示">
+                      <img src="assets/a039.jpg" alt="映画『平本龍之介のインド旅行記』チラシ裏面。「興奮の46分上映！」の見出しと、夕景のハンピの写真を背景に、デフ漫画家・映画監督の松谷琢也さん、デフ芸人の三室一夫さん、漫画家の流水りんこ先生など6名の感想が並んでいる" width="480" height="679" loading="lazy" />
+                    </button>
+                    <figcaption>チラシ（裏）</figcaption>
+                  </figure>
+                </div>
+              </div>
+            </article>
+            <article class="work">
+              <span class="tag">アニメ</span>
+              <h3>アニメ「僕は目で音を聴く」</h3>
+              <p>
+                AIでアニメを作りました。『僕は目で音を聴く』のアニメは、協賛金によって一部を作成することができました。
+                ご協力ありがとうございました。
+              </p>
+              <p>
+                自分が手がけた絵が、生命を宿して動き出す――長らく抱いてきた夢が、皆様の温かいご支援によって実現できました。心からお礼申し上げます。
+              </p>
+              <div class="links">
+                <a href="https://www.youtube.com/watch?v=xOjVfL2ZfVs" target="_blank" rel="noopener">アニメを見る（YouTube）①</a>
+                <a href="https://www.youtube.com/watch?v=n-BnJkDAJ6A" target="_blank" rel="noopener">アニメを見る（YouTube）②</a>
+                <a href="https://www.youtube.com/watch?v=dA9ipjMEhFQ" target="_blank" rel="noopener">「僕は目で音を聴く」アニメ ①</a>
+                <a href="https://www.youtube.com/watch?v=eJvSrYZRT-c" target="_blank" rel="noopener">「僕は目で音を聴く」アニメ ②</a>
+                <a href="https://www.youtube.com/watch?v=z_2KJmFUxyc" target="_blank" rel="noopener">「僕は目で音を聴く」アニメ ③</a>
+              </div>
+            </article>
+            <article class="work">
+              <span class="tag">動画</span>
+              <h3>デフ・エッグズ</h3>
+              <p>
+                鈴木レオとのコンビ「デフ・エッグズ」として、YouTubeやTikTokで聴覚障害者の日常や文化を紹介しています（芸名「ハオ」としての活動です）。
+                2022年3月には、「どうやって想い伝えようか」TikTokチャレンジ動画コンテストでオリジナル部門賞をいただきました。
+              </p>
+              <div class="links">
+                <a href="https://www.deafeggs.com/" target="_blank" rel="noopener">デフ・エッグズ公式サイトを見る</a>
+              </div>
+              <p class="meta">デフ・エッグズ（2021年結成）</p>
+            </article>
+            <article class="work">
+              <span class="tag">動画</span>
+              <h3>【公式】平本龍之介ちゃんねる</h3>
+              <p>
+                平本龍之介個人の公式YouTubeチャンネルです。「聾あるある」や体験談、自作の映画を公開しています。デフ・エッグズとは別の、個人の活動です。
+              </p>
+              <div class="links">
+                <a href="https://www.youtube.com/@%E5%85%AC%E5%BC%8F%E5%B9%B3%E6%9C%AC%E9%BE%8D%E4%B9%8B%E4%BB%8B%E3%81%A1%E3%82%83%E3%82%93%E3%81%AD%E3%82%8B/featured" target="_blank" rel="noopener">チャンネルを見る（YouTube）</a>
+              </div>
+              <p class="meta">個人の公式YouTubeチャンネル『【公式】平本龍之介ちゃんねる』</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Activity ===== -->
+      <section class="block" id="activity">
+        <div class="wrap">
+          <div class="sec-head"><span class="no">04</span><h2>活動実績</h2></div>
+          <div class="rule"></div>
+          <p class="sec-sub">
+            講演、新聞・テレビなどのメディア掲載の記録です。新しいものから順に掲載しています。
+          </p>
+          <div class="stat-band" aria-label="活動実績の数字">
+            <div class="stat">
+              <div class="num">71<small>回</small></div>
+              <div class="cap">講演 のべ71回 ― 2017年から9年間続いている講演活動</div>
+            </div>
+            <div class="stat">
+              <div class="num">15<small>都府県</small></div>
+              <div class="cap">講演に伺った地域（福岡県44回をはじめ全国各地）</div>
+            </div>
+            <div class="stat">
+              <div class="num">102<small>話</small></div>
+              <div class="cap">『ひらもとの人生道』連載（2015〜2024年）</div>
+            </div>
+            <div class="stat">
+              <div class="num">2019<small>年</small></div>
+              <div class="cap">福岡県障がい者差別解消推進功績者表彰</div>
+            </div>
+            <div class="stat">
+              <div class="num">600<small>袋完売</small></div>
+              <div class="cap">指差しボード×エコバッグ「エココミ」</div>
+            </div>
+          </div>
+
+          <div class="award-box">
+            <h3>福岡県障がい者差別解消推進功績者表彰を受けました</h3>
+            <p>
+              平成31年3月14日、福岡県庁にて。漫画により、聴覚障がいのある人が必要とする配慮について広く啓発しているとして、
+              「福岡県障がい者差別解消推進功績者表彰」を受けました。
+              （<a href="https://www.youtube.com/watch?v=TIP_XC8fQgQ" target="_blank" rel="noopener">表彰の様子をYouTubeで見る</a>）
+            </p>
+            <figure class="award-photo">
+              <button class="shop-photo-btn" type="button" data-lightbox="assets/a040.jpg" aria-label="表彰状を手にした平本龍之介の写真を拡大表示">
+                <img src="assets/a040.jpg" alt="2019年の福岡県障がい者差別解消推進功績者表彰で、小川洋福岡県知事（当時）と並び、表彰状を手にする平本龍之介" width="356" height="458" loading="lazy" />
+              </button>
+              <figcaption>表彰状を手に、小川洋知事（当時）と</figcaption>
+            </figure>
+            <p class="coverage">
+              講演に伺った地域：福岡県（44回）、山口県（4回）、東京都（6回）、岡山県（3回）、兵庫県（2回）、広島県（3回）、
+              愛媛県、長崎県、神奈川県、大阪府、香川県、山梨県、熊本県、群馬県、長野県
+            </p>
+          </div>
+
+          <div class="act-group">
+            <h3>2026年</h3>
+            <ul class="activity-list">
+              <li><span class="when">2026.10.11</span><span class="kind kind--lecture">講演</span><span class="what">広島県呉市 呉地域聴覚障害者防災連絡協議会 ― 『能登半島に行ってきた』（50人）</span></li>
+              <li><span class="when">2026.9.25</span><span class="kind kind--lecture">講演</span><span class="what">福岡県久留米市 久留米聴覚特別支援学校 ― 『平本龍之介の漫画魂』（16人）</span></li>
+              <li><span class="when">2026.9.16</span><span class="kind kind--lecture">講演</span><span class="what">福岡県久留米市 久留米市立南小学校 ― 『聞こえない世界とは？』（160人）</span></li>
+              <li><span class="when">2026.8.7</span><span class="kind kind--lecture">トークショー</span><span class="what">東京都練馬区 ユビトピア（10人）</span></li>
+              <li><span class="when">2026.8.4</span><span class="kind kind--lecture">講演</span><span class="what">東京都狛江市 ハンズプレイス・カフェ ― 『平本龍之介の漫画魂』（10人）</span></li>
+              <li><span class="when">2026.8.2</span><span class="kind kind--lecture">講演</span><span class="what">東京都渋谷区 手話フレンズ ― 『じいちゃんを追いかけて遥かなる地へ』（30人）</span></li>
+              <li><span class="when">2026.6.21</span><span class="kind kind--lecture">講演</span><span class="what">岡山県岡山市 公益社団法人岡山県聴覚障害者福祉協会 ― 『平本龍之介の漫画魂』（90人）</span></li>
+              <li><span class="when">2026.5.21</span><span class="kind kind--news">新聞</span><span class="what">市民タイムスに掲載</span></li>
+              <li><span class="when">2026.5.16</span><span class="kind kind--lecture">講演</span><span class="what">長野県松本市 長野県松本ろう学校同窓会 ― 『平本龍之介の漫画魂／じいちゃんを追いかけて遥かなる地へ』（25人）</span></li>
+              <li><span class="when">2026.4.21</span><span class="kind kind--lecture">講演</span><span class="what">福岡県久留米市 ゆめタウン ― 『僕は目で音を聴く』（約30人）</span></li>
+              <li><span class="when">2026.4.19</span><span class="kind kind--lecture">講演</span><span class="what">福岡県久留米市 久留米市ろうあ協会 ― 『能登半島に行ってきた』（40人）</span></li>
+              <li><span class="when">2026.3.6</span><span class="kind kind--lecture">講演</span><span class="what">福岡県春日市 春日市役所 ― 『伝えた≠伝わった』（10人）</span></li>
+              <li><span class="when">2026.3.5</span><span class="kind kind--lecture">講演</span><span class="what">福岡県久留米市 岩田屋久留米店 ― 『僕は目で音を聴く』（10人）</span></li>
+              <li><span class="when">2026.3.4</span><span class="kind kind--lecture">講演</span><span class="what">福岡県久留米市 岩田屋久留米店 ― 『僕は目で音を聴く』（7人）</span></li>
+              <li><span class="when">2026.1.24</span><span class="kind kind--lecture">講演</span><span class="what">福岡県福岡市 姪北校区人権尊重推進協議会 ― 『僕は目で音を聴く』（30人）</span></li>
+            </ul>
+          </div>
+
+          <div class="act-group">
+            <h3>2025年</h3>
+            <ul class="activity-list">
+              <li><span class="when">2025.10.21</span><span class="kind kind--lecture">講演</span><span class="what">福岡県久留米市 久留米市立南小学校 ― 『聞こえない世界とは？』（160人）</span></li>
+              <li><span class="when">2025.8.7</span><span class="kind kind--tv">テレビ</span><span class="what">RKB毎日放送「タダイマ!」に出演</span></li>
+              <li><span class="when">2025.7.29</span><span class="kind kind--lecture">講演</span><span class="what">福岡県春日市 春日市聴覚障害者部会 ― 『じいちゃんを追いかけて遥かなる地へ』（30人）</span></li>
+              <li><span class="when">2025.7.6</span><span class="kind kind--lecture">講演</span><span class="what">福岡県太宰府市 こども大学 ― 『僕が漫画家になるまで』（40人）</span></li>
+              <li><span class="when">2025.7.1</span><span class="kind kind--lecture">講演</span><span class="what">福岡県福岡市 九州大学 ― 『聞こえない世界とは？』（40人）</span></li>
+              <li><span class="when">2025.2.13</span><span class="kind kind--lecture">講演</span><span class="what">福岡県久留米市 久留米市立牟田山中学校 ― 『聞こえない世界とは？』（200人）</span></li>
+              <li><span class="when">2025.1.30</span><span class="kind kind--tv">テレビ</span><span class="what">テレQ九州放送「テレQニュース＋」に出演</span></li>
+            </ul>
+          </div>
+
+          <details class="year">
+            <summary>2024年<span class="open-hint">タップで開く</span></summary>
+            <ul class="activity-list">
+              <li><span class="when">2024.12.27</span><span class="kind kind--lecture">講演</span><span class="what">福岡県福岡市 一般社団法人Togatherland ― 『聞こえない世界とは？』（100人）</span></li>
+              <li><span class="when">2024.12.22</span><span class="kind kind--lecture">講演</span><span class="what">東京都八王子市 創価大学 ― 『聞こえない世界とは？』（40人）</span></li>
+              <li><span class="when">2024.9.27</span><span class="kind kind--lecture">講演</span><span class="what">福岡県久留米市 久留米市立南小学校 ― 『聞こえない世界とは？』（160人）</span></li>
+              <li><span class="when">2024.9.26</span><span class="kind kind--news">新聞</span><span class="what">毎日新聞に掲載</span></li>
+              <li><span class="when">2024.8.7</span><span class="kind kind--tv">テレビ</span><span class="what">RKB毎日放送「タダイマ!」に出演</span></li>
+              <li><span class="when">2024.7.30</span><span class="kind kind--lecture">講演</span><span class="what">福岡県春日市 春日市聴覚障害者部会 ― 『聞こえない日常を生きる』（35人）</span></li>
+              <li><span class="when">2024.5.23</span><span class="kind kind--news">新聞</span><span class="what">読売新聞に掲載 ― 「耳聞こえない漫画家がカード考案」</span></li>
+              <li><span class="when">2024.4.24</span><span class="kind kind--news">新聞</span><span class="what">朝日新聞に掲載 ― 「聴覚障害者がレジで意思伝えるカード ろう者で漫画家の平本さん作成」</span></li>
+              <li><span class="when">2024.3.30</span><span class="kind kind--lecture">講演</span><span class="what">広島県呉市 呉ろうあ協会 ― 『平本龍之介の漫画魂』（30人）</span></li>
+              <li><span class="when">2024.3.21</span><span class="kind kind--lecture">講演</span><span class="what">福岡県久留米市 聴覚特別支援学校内かいじゅうの森 ― 『美術教師』（12人）</span></li>
+              <li><span class="when">2024.3.3</span><span class="kind kind--other">開発</span><span class="what">コミュニケーションボードとカードを組み合わせた「コミ×カード」を開発（財布に入るキャッシュカードサイズ）</span></li>
+              <li><span class="when">2024.3.2</span><span class="kind kind--news">新聞</span><span class="what">西日本新聞に掲載 ― 「聴覚障害者の買い物手助け 店員に意思伝えるカード制作」</span></li>
+              <li><span class="when">2024.2.18</span><span class="kind kind--lecture">講演・上映</span><span class="what">愛媛県松山市 松山市聴覚障害者協会 ― 『じいちゃんを追いかけて遥かなる地へ／ラバウルが呼んでいる映画上映』（40人）</span></li>
+              <li><span class="when">2024.1.26</span><span class="kind kind--lecture">講演</span><span class="what">福岡県直方市 福岡県立直方特別支援学校 ― 『聞こえない世界とは？』（15人）</span></li>
+            </ul>
+          </details>
+
+          <details class="year">
+            <summary>2023年<span class="open-hint">タップで開く</span></summary>
+            <ul class="activity-list">
+              <li><span class="when">2023.11.14</span><span class="kind kind--lecture">講演</span><span class="what">福岡県久留米市 久留米市立牟田山中学校 ― 『僕は目で音を聴く』（200人）</span></li>
+              <li><span class="when">2023.10.28</span><span class="kind kind--lecture">講演</span><span class="what">福岡県糸島市 糸島市聴覚障害者協会 ― 『じいちゃんを追いかけて遥かなる地へ／平本龍之介の漫画魂』（40人）</span></li>
+              <li><span class="when">2023.10.23</span><span class="kind kind--lecture">講演</span><span class="what">福岡県久留米市 久留米市立南小学校 ― 『聞こえない世界とは？』（160人）</span></li>
+              <li><span class="when">2023.9.29</span><span class="kind kind--lecture">講演</span><span class="what">福岡県久留米市 聴覚特別支援学校内かいじゅうの森 ― 『手話とろう学校の出会い。私の人生が変わった』（15人）</span></li>
+              <li><span class="when">2023.9.14</span><span class="kind kind--tv">テレビ</span><span class="what">NHKニュース おはよう日本に出演</span></li>
+              <li><span class="when">2023.8.25</span><span class="kind kind--lecture">講演</span><span class="what">福岡県柳川市 人権・同和教育研修会 ― 『僕は目で音を聴く』（30人）</span></li>
+              <li><span class="when">2023.6.24</span><span class="kind kind--tv">テレビ</span><span class="what">NHK総合「ロクいち」に出演</span></li>
+              <li><span class="when">2023.6.20</span><span class="kind kind--lecture">講演</span><span class="what">福岡県田川市 福岡県立西田川高等学校 ― 『僕は目で音を聴く』（200/50人）</span></li>
+              <li><span class="when">2023.5.17</span><span class="kind kind--news">新聞</span><span class="what">西日本新聞に掲載</span></li>
+              <li><span class="when">2023.3.23</span><span class="kind kind--lecture">講演</span><span class="what">福岡県久留米市 久留米市立牟田山中学校 ― 『僕は目で音を聴く』（200人）</span></li>
+              <li><span class="when">2023.1.14</span><span class="kind kind--lecture">講演</span><span class="what">福岡県久留米市 FUNTIME! ― 『手話で盛り上げよう』（20人）</span></li>
+              <li><span class="when">2023.1.8</span><span class="kind kind--lecture">講演</span><span class="what">兵庫県尼崎市 公益社団法人兵庫県聴覚障害者協会 ― 『海外旅行ハプニング体験談』（350人）</span></li>
+            </ul>
+          </details>
+
+          <details class="year">
+            <summary>2022年<span class="open-hint">タップで開く</span></summary>
+            <ul class="activity-list">
+              <li><span class="when">2022.12.10</span><span class="kind kind--news">新聞</span><span class="what">西日本新聞に掲載 ― 「手話で伝える『祖父の戦争』 凄惨な記憶、筆談で聞き取り」</span></li>
+              <li><span class="when">2022.11.26</span><span class="kind kind--lecture">講演</span><span class="what">東京都杉並区 ともろう倶楽部 ― 『じいちゃんを追いかけて遥かなる地へ／平本龍之介の漫画魂』（100人）</span></li>
+              <li><span class="when">2022.11.13</span><span class="kind kind--lecture">講演</span><span class="what">福岡県福岡市 志免町手話の会 ― 『平本龍之介の漫画魂』</span></li>
+              <li><span class="when">2022.9.16</span><span class="kind kind--lecture">講演</span><span class="what">福岡県久留米市 久留米市立南小学校 ― 『聞こえない世界とは？』（180人）</span></li>
+              <li><span class="when">2022.9.6</span><span class="kind kind--news">新聞</span><span class="what">読売新聞に掲載</span></li>
+              <li><span class="when">2022.9.3</span><span class="kind kind--lecture">講演・上映</span><span class="what">福岡県筑後市 筑後市身体障害者福祉協会ろうあ部会 ― 『じいちゃんを追いかけて遥かなる地へ／ラバウルが呼んでいる映画上映／パプアニューギニア旅行記裏話』（10人）</span></li>
+              <li><span class="when">2022.8.15</span><span class="kind kind--other">イベント</span><span class="what">東京都西日暮里 麺屋義 ― 「ひらもとラーメン」を1日限定で20食販売、開店後約30分で完売</span></li>
+              <li><span class="when">2022.8.7</span><span class="kind kind--lecture">講演・上映</span><span class="what">山口県宇部市 宇部市聴覚障害者協会 ― 『じいちゃんを追いかけて遥かなる地へ／ラバウルが呼んでいる映画上映』（40人）</span></li>
+              <li><span class="when">2022.6.26</span><span class="kind kind--lecture">講演</span><span class="what">山口県山口市 一般社団法人山口県ろうあ連盟 ― 『平本龍之介の漫画魂／海外旅行ハプニング体験談』（90人）</span></li>
+              <li><span class="when">2022.3.13</span><span class="kind kind--lecture">講演・上映</span><span class="what">山口県周南市 周南市聴覚障害者協会 ― 『じいちゃんを追いかけて遥かなる地へ／ラバウルが呼んでいる映画上映／パプアニューギニア旅行記裏話／平本龍之介の漫画魂』（40人）</span></li>
+              <li><span class="when">2022.2.27</span><span class="kind kind--lecture">講演</span><span class="what">群馬県伊勢崎市 一般社団法人群馬県聴覚障害者連盟女性部 ― 『平本龍之介の漫画魂／じいちゃんを追いかけて遥かなる地へ』（30人）</span></li>
+              <li><span class="when">2022.2.19</span><span class="kind kind--lecture">講演</span><span class="what">福岡県福岡市 一般社団法人「ふくおかおやじたい」 ― 『平本龍之介の漫画魂』（30人）</span></li>
+              <li><span class="when">2022.1.10</span><span class="kind kind--news">新聞</span><span class="what">西日本新聞に掲載 ― 「聴覚障害の漫画家がコロナ下の不自由な暮らし語る」</span></li>
+              <li><span class="when">2022.1.9</span><span class="kind kind--lecture">講演</span><span class="what">福岡県福岡市 一般社団法人「ふくおかおやじたい」 ― 『僕は目で音を聴く』（200人）</span></li>
+            </ul>
+          </details>
+
+          <details class="year">
+            <summary>2021年<span class="open-hint">タップで開く</span></summary>
+            <ul class="activity-list">
+              <li><span class="when">2021.10</span><span class="kind kind--other">資料掲載</span><span class="what">人権教育指導者向け学習資料「KARA FULL」に掲載</span></li>
+              <li><span class="when">2021.10.8</span><span class="kind kind--news">新聞</span><span class="what">西日本新聞に掲載 ― 「聴覚障害の平本さん、筆談で教えられた『祖父の戦争』語る 17日講演」</span></li>
+              <li><span class="when">2021.9.22</span><span class="kind kind--news">新聞</span><span class="what">西日本新聞に掲載</span></li>
+              <li><span class="when">2021.9.19</span><span class="kind kind--other">広報誌</span><span class="what">広報くるめに掲載</span></li>
+              <li><span class="when">2021.9.2</span><span class="kind kind--news">新聞</span><span class="what">お母さん業界新聞に掲載</span></li>
+              <li><span class="when">2021.8.12</span><span class="kind kind--news">新聞</span><span class="what">西日本新聞に掲載 ― 「平本龍之介さんの『僕は目で音を聴く』ユーチューブでアニメに」</span></li>
+              <li><span class="when">2021.8.6</span><span class="kind kind--news">新聞</span><span class="what">記事「ろう者『字幕では面白さ半減』五輪開会式放送、なぜ手話通訳なし？」が掲載</span></li>
+              <li><span class="when">2021.8.1</span><span class="kind kind--lecture">講演・上映</span><span class="what">福岡県久留米市 福岡聴覚障害者団体連合会女性部 ― 『海外旅行ハプニング体験談／ラバウルが呼んでいる映画上映／パプアニューギニア裏話』（20人）</span></li>
+              <li><span class="when">2021.4.22</span><span class="kind kind--other">メディア</span><span class="what">記事「祖父出征ラバウルの今 久留米の40歳漫画家 撮影動画を公開」が掲載</span></li>
+              <li><span class="when">2021.3.26</span><span class="kind kind--other">メディア</span><span class="what">記事「指差しで会話ができるエコバッグ『エココミ』」が掲載</span></li>
+              <li><span class="when">2021.3.8</span><span class="kind kind--news">新聞</span><span class="what">シルバー新聞に掲載</span></li>
+              <li><span class="when">2021.3.4</span><span class="kind kind--news">新聞</span><span class="what">お母さん業界新聞に掲載</span></li>
+              <li><span class="when">2021.2.23</span><span class="kind kind--other">雑誌</span><span class="what">福祉のひろばに掲載</span></li>
+              <li><span class="when">2021.2.1</span><span class="kind kind--other">Web</span><span class="what">株式会社エリアプロジェクト ― 「平本龍之介さん『エココミ』プロジェクトのご紹介」</span></li>
+              <li><span class="when">2021.1.24</span><span class="kind kind--other">Web</span><span class="what">株式会社みのりの森 ― 「対話を助けるエコバック『エココミ』のご紹介」</span></li>
+            </ul>
+          </details>
+
+          <details class="year">
+            <summary>2020年<span class="open-hint">タップで開く</span></summary>
+            <ul class="activity-list">
+              <li><span class="when">2020.12.18</span><span class="kind kind--news">新聞</span><span class="what">記事「多様性社会をテーマに "デフ漫画家"平本さん講演 来年1月9日にイベント 東区／福岡」が掲載</span></li>
+              <li><span class="when">2020.12.2</span><span class="kind kind--other">Web</span><span class="what">日本財団ジャーナル ― 「聴覚障害者も聴者も、互いに歩み寄る社会を目指して。デフ（難聴）のマンガ家・平本龍之介さんの活動の原動力」</span></li>
+              <li><span class="when">2020.11.18</span><span class="kind kind--tv">テレビ</span><span class="what">鹿児島読売テレビ「news every.かごしま」に出演</span></li>
+              <li><span class="when">2020.10.21</span><span class="kind kind--tv">テレビ</span><span class="what">KBC九州朝日放送「アサデス」に出演 ― 「『レジ袋×』『ここで食べます』エコバッグで"会話" 聴覚障害の漫画家考案」</span></li>
+              <li><span class="when">2020.10.21</span><span class="kind kind--other">ラジオ</span><span class="what">Love FMに出演</span></li>
+              <li><span class="when">2020.10.21</span><span class="kind kind--news">新聞</span><span class="what">西日本新聞に掲載</span></li>
+              <li><span class="when">2020.10.20</span><span class="kind kind--news">新聞</span><span class="what">記事「対話できるエコバッグ好評 聴覚障害者向け『エココミ』」が掲載</span></li>
+              <li><span class="when">2020.10.16</span><span class="kind kind--lecture">講演</span><span class="what">福岡県久留米市 久留米市立南小学校 ― 『聞こえない世界とは？』（180人）</span></li>
+              <li><span class="when">2020.9.1</span><span class="kind kind--other">広報誌</span><span class="what">広報くるめに掲載</span></li>
+              <li><span class="when">2020.8.23</span><span class="kind kind--news">新聞</span><span class="what">朝日新聞に掲載</span></li>
+              <li><span class="when">2020.8.22</span><span class="kind kind--lecture">講演</span><span class="what">福岡県福岡市 福岡市人権啓発センター ― 『僕は目で音を聴く』（56人）</span></li>
+              <li><span class="when">2020.8.13</span><span class="kind kind--news">新聞</span><span class="what">西日本新聞に掲載</span></li>
+              <li><span class="when">2020.8.11</span><span class="kind kind--news">新聞</span><span class="what">読売新聞に掲載</span></li>
+              <li><span class="when">2020.6.18</span><span class="kind kind--news">新聞</span><span class="what">読売新聞に掲載 ― 「アマビエ全国から115点 久留米の漫画家、動画で配信」</span></li>
+              <li><span class="when">2020.6.2</span><span class="kind kind--other">メディア</span><span class="what">「平本龍之介さんからのお知らせ」が掲載</span></li>
+              <li><span class="when">2020.5.30</span><span class="kind kind--news">新聞</span><span class="what">西日本新聞に掲載 ― 「聴覚に障害のある『僕』は読唇術と相手の表情から言葉を読み取って会話している…」</span></li>
+              <li><span class="when">2020.2.23</span><span class="kind kind--lecture">講演・上映</span><span class="what">熊本県熊本市 熊本県ろう者交通安全協会 ― 『平本龍之介の漫画魂／海外旅行ハプニング体験談／平本龍之介インド旅行記録画上映』（80人）</span></li>
+              <li><span class="when">2020.1.26</span><span class="kind kind--lecture">講演</span><span class="what">福岡県筑後市 筑後市身体障害者福祉協会ろうあ部会 ― 『平本龍之介の漫画魂』（37人）</span></li>
+              <li><span class="when">2020.1.20</span><span class="kind kind--lecture">講演</span><span class="what">福岡県久留米市 金丸校区なるほど人権 ― 『僕は目で音を聴く』（72人）</span></li>
+              <li><span class="when">2020年</span><span class="kind kind--tv">テレビ</span><span class="what">FBS福岡放送「めんたいワイド」に出演</span></li>
+            </ul>
+          </details>
+
+          <details class="year">
+            <summary>2019年<span class="open-hint">タップで開く</span></summary>
+            <ul class="activity-list">
+              <li><span class="when">2019.12.6</span><span class="kind kind--lecture">講演</span><span class="what">福岡県久留米市 久留米市人権啓発推進協議会 ― 『僕は目で音を聴く』（215人）</span></li>
+              <li><span class="when">2019.11.17</span><span class="kind kind--lecture">講演</span><span class="what">東京都稲城市 稲城市社会福祉協議会 ― 『僕は目で音を聴く』（80人）</span></li>
+              <li><span class="when">2019.11.7</span><span class="kind kind--news">新聞</span><span class="what">西日本新聞に掲載 ― 社長紹介マンガを掲載</span></li>
+              <li><span class="when">2019.10.11</span><span class="kind kind--lecture">講演</span><span class="what">福岡県久留米市 久留米市立南小学校 ― 『聞こえない世界とは？』（180人）</span></li>
+              <li><span class="when">2019.10.8</span><span class="kind kind--news">新聞</span><span class="what">西日本新聞に掲載 ― 「難聴の漫画家、平本さん講演『僕は目で音を聞く』久留米」</span></li>
+              <li><span class="when">2019.10.4</span><span class="kind kind--lecture">講演</span><span class="what">福岡県久留米市 久留米市啓発センター ― 『僕は目で音を聴く』（90人）</span></li>
+              <li><span class="when">2019.9.3</span><span class="kind kind--news">新聞</span><span class="what">宇部日報に掲載</span></li>
+              <li><span class="when">2019.9.1</span><span class="kind kind--lecture">講演・上映</span><span class="what">山口県宇部市 宇部手話会研修会 ― 『平本龍之介の漫画魂／平本龍之介インド旅行記録画上映／海外旅行ハプニング体験談』（前半95人・後半80人）</span></li>
+              <li><span class="when">2019.6.30</span><span class="kind kind--lecture">講演・上映</span><span class="what">広島県広島市 一般社団法人広島市ろうあ協会 ― 『平本龍之介インド旅行記録画上映／海外旅行ハプニング体験談』（25人）</span></li>
+              <li><span class="when">2019.6.17</span><span class="kind kind--news">新聞</span><span class="what">日本聴力障害新聞に掲載</span></li>
+              <li><span class="when">2019.5.19</span><span class="kind kind--lecture">講演・上映</span><span class="what">大阪府大阪市 ダンドリオン ― 『平本龍之介の漫画魂／平本龍之介インド旅行記録画上映／海外旅行ハプニング体験談』（前半15人・後半21人）</span></li>
+              <li><span class="when">2019.5</span><span class="kind kind--lecture">講演・上映</span><span class="what">山梨県甲府市 甲府市ろう協 ― 『平本龍之介の漫画魂／平本龍之介インド旅行記録画上映／海外旅行ハプニング体験談』（44人）</span></li>
+              <li><span class="when">2019.4.10</span><span class="kind kind--news">新聞</span><span class="what">読売新聞・西日本新聞に掲載 ― 「障害者差別解消 県が表彰 漫画家の平本さん」</span></li>
+              <li><span class="when">2019.2.17</span><span class="kind kind--lecture">講演・上映</span><span class="what">香川県高松市 公益社団法人香川県聴覚障害者協会 ― 『平本龍之介の漫画魂／平本龍之介インド旅行記録画上映／海外旅行ハプニング体験談』（60人）</span></li>
+              <li><span class="when">2019.2.15</span><span class="kind kind--lecture">講演</span><span class="what">岡山県矢掛町 やかげ手話サークル ― 『平本龍之介の漫画魂』（10人）</span></li>
+              <li><span class="when">2019.2.5</span><span class="kind kind--news">新聞</span><span class="what">東京タイムズに掲載 ― 「ろう漫画家・平本龍之介さん講演会」</span></li>
+              <li><span class="when">2019.1.27</span><span class="kind kind--lecture">講演・上映</span><span class="what">神奈川県川崎市 特定非営利活動法人川崎市ろう者協会 ― 『平本龍之介の漫画魂／平本龍之介インド旅行記録画上映／海外旅行ハプニング体験談』（64人）</span></li>
+            </ul>
+          </details>
+
+          <details class="year">
+            <summary>2018年<span class="open-hint">タップで開く</span></summary>
+            <ul class="activity-list">
+              <li><span class="when">2018.12.16</span><span class="kind kind--lecture">講演</span><span class="what">長崎県大村市 長崎県ろうあ協会大村支部 ― 『平本龍之介の漫画魂』（70人）</span></li>
+              <li><span class="when">2018.12.4</span><span class="kind kind--tv">テレビ</span><span class="what">NHK World News newsroom Tokyoに出演</span></li>
+              <li><span class="when">2018.11.15</span><span class="kind kind--other">広報誌</span><span class="what">広報くるめに掲載</span></li>
+              <li><span class="when">2018.11.13</span><span class="kind kind--tv">テレビ</span><span class="what">「目で音を聴くテレビ」のおおだてのぶひろ監督のコーナーに出演</span></li>
+              <li><span class="when">2018.11.11</span><span class="kind kind--lecture">講演</span><span class="what">兵庫県加古川市 加古川ろうあ協会 ― 『平本龍之介の漫画魂』（44人）</span></li>
+              <li><span class="when">2018.11.4</span><span class="kind kind--tv">テレビ</span><span class="what">NHK「こども手話ウィークリー」に出演</span></li>
+              <li><span class="when">2018.10.31</span><span class="kind kind--tv">テレビ</span><span class="what">NHKニュース おはよう日本に出演</span></li>
+              <li><span class="when">2018.10.11</span><span class="kind kind--tv">テレビ</span><span class="what">NHK総合「ロクいち」に出演</span></li>
+              <li><span class="when">2018.9.7</span><span class="kind kind--news">新聞</span><span class="what">毎日新聞に掲載 ― 「聞こえない世界／福岡」</span></li>
+              <li><span class="when">2018.9.3</span><span class="kind kind--news">新聞</span><span class="what">毎日新聞に掲載 ― 「聴覚障害者2人が手話漫才などが盛況 久留米／福岡」</span></li>
+              <li><span class="when">2018.9.2</span><span class="kind kind--lecture">講演・上映</span><span class="what">福岡県久留米市 久留米市ろうあ協会 ― 『海外旅行ハプニング体験談／平本龍之介インド旅行記録画上映』（100人）</span></li>
+              <li><span class="when">2018.7.24</span><span class="kind kind--lecture">講演</span><span class="what">福岡県うきは市 うきは市手話サークル ― 『平本龍之介の漫画魂』（40人）</span></li>
+              <li><span class="when">2018.6.18</span><span class="kind kind--lecture">講演</span><span class="what">岡山県矢掛町 やかげ手話サークル ― 『未完成の講演会』（20人）</span></li>
+              <li><span class="when">2018.6</span><span class="kind kind--tv">テレビ</span><span class="what">矢掛放送テレビに出演</span></li>
+            </ul>
+          </details>
+
+          <details class="year">
+            <summary>2017年<span class="open-hint">タップで開く</span></summary>
+            <ul class="activity-list">
+              <li><span class="when">2017.12.22</span><span class="kind kind--other">メディア</span><span class="what">「2018年私の新春メッセージ」が掲載</span></li>
+              <li><span class="when">2017.11.2</span><span class="kind kind--news">新聞</span><span class="what">西日本新聞に掲載 ― 「『聞こえない世界』知ってほしい 久留米市の瀧本さん漫画本出版」</span></li>
+              <li><span class="when">2017.10.14</span><span class="kind kind--news">新聞</span><span class="what">毎日新聞に掲載 ― 「波瀾万丈の人生描く 聴覚障害の久留米市・平本さん、著書出版 HPでも公開中／福岡」</span></li>
+              <li><span class="when">2017.10.6</span><span class="kind kind--lecture">講演</span><span class="what">福岡県久留米市 久留米市立南小学校 ― 『聞こえない世界とは？』（180人）</span></li>
+              <li><span class="when">2017.9.1</span><span class="kind kind--news">新聞</span><span class="what">読売新聞に掲載</span></li>
+            </ul>
+          </details>
+        </div>
+      </section>
+
+      <!-- ===== Lecture ===== -->
+      <section class="block" id="lecture">
+        <div class="wrap">
+          <div class="sec-head"><span class="no">05</span><h2>講演のご依頼</h2></div>
+          <div class="rule"></div>
+          <div class="lecture-box">
+            <p class="lecture-lead">あなたの街に、平本を呼びませんか？</p>
+            <p>
+              講演・取材のご依頼は、フォームまたはメールからご連絡ください。
+              ろう漫画家としての体験をもとに、聞こえない世界やコミュニケーションについて、笑いとエピソードを交えてお伝えします。
+            </p>
+            <p>
+              講演時間は各<b>1時間〜1時間半</b>です。他の講演との組み合わせも可能です。
+              講演料は基本的には<b>お任せ</b>しておりますが、交通費と、遠方の場合、宿泊代が別途かかることがあります。
+              謝礼はご予算に合わせて相談に応じます。小さな団体のご依頼も歓迎します。
+              まずは、お気軽にお問い合わせください。
+            </p>
+            <div class="lecture-cols">
+              <div class="mini-box">
+                <h3>講演スタイル</h3>
+                <p>手話および発声を用いて講演を行います。会場や参加者の状況に応じて、発声のみでの講演も可能です。</p>
+                <p>なお、質疑応答など参加者とのやり取りには、講師への情報保障が必要となる場合があります。手話通訳などの準備については、主催者側でお願いしております。</p>
+              </div>
+              <div class="mini-box">
+                <h3>主催者にご用意いただくもの（基本）</h3>
+                <ul>
+                  <li>プロジェクター</li>
+                  <li>スクリーン</li>
+                  <li>手話通訳（読み取り通訳）</li>
+                  <li>ホワイトボード</li>
+                </ul>
+              </div>
+            </div>
+
+            <h3 style="margin:22px 0 10px; font-size:1.05rem; font-weight:900;">対応可能な講演テーマ</h3>
+            <ul class="theme-list">
+              <li><span class="mark">●</span><span>医療現場における聞こえない人への対応（医療通訳の視点から）</span></li>
+              <li><span class="mark">●</span><span>買い物・接客時の聞こえない人とのコミュニケーション</span></li>
+              <li><span class="mark">●</span><span>聞こえない人の生活と社会参加</span></li>
+              <li><span class="mark">●</span><span>手話やコミュニケーションの基本</span></li>
+              <li><span class="mark">●</span><span>人権・共生社会について</span></li>
+              <li><span class="mark">●</span><span>「能登半島で見つめた孤独と、生死の分かれ道」（新テーマ） ― 能登半島での災害ボランティアの経験をもとに、災害現場における情報弱者の現実と、命を守るために必要な備えについてお話しします</span></li>
+            </ul>
+            <p style="margin:0; font-size:0.92rem; color:var(--ink-soft);">※主催者様のテーマや対象者（医療、福祉、接客、教育、行政など）のニーズに合わせて、内容を柔軟にカスタマイズいたします。</p>
+
+            <h3 style="margin:26px 0 4px; font-size:1.05rem; font-weight:900;">講演・お話しできる内容</h3>
+            <ul class="menu-list">
+              <li>
+                <span class="m-no">01</span>
+                <div>
+                  <h4>平本龍之介の漫画魂</h4>
+                  <p>驚きと感動の人生物語。作者の波乱万丈の経歴と、漫画家への転機を語ります。</p>
+                  <p class="m-time">講演：1時間〜</p>
+                  <figure class="voice">
+                    <figcaption class="voice-label">お客様の感想</figcaption>
+                    <blockquote>
+                      <p>講師の講演会で聞いた内容は非常に魅力的で、興味を引かれました。平本さんの人生は、産まれた瞬間から波乱万丈のものでした。難産で生まれ、鉗子で引っ張られるという出生から始まり、その後の人生も同様に波乱に満ちていたようです。しかし、その中で最も印象的だったのは、聞こえない世界に関するエピソードでした。</p>
+                      <p>聞こえない世界は、私たちにとっては理解しにくく、見た目では分からない領域です。しかし、平本さんはこの難しいテーマを取り上げ、漫画家として表現し、伝えていく決意をされたことに深い感銘を受けました。</p>
+                      <p>その情報を視覚的でわかりやすい形で伝えることは、非常に価値があると思います。平本さんがその使命に取り組み、聞こえない世界を誰にでも理解できるように漫画に表現する活動を続けていることは、本当に素晴らしいことだと感じました。</p>
+                    </blockquote>
+                  </figure>
+                </div>
+              </li>
+              <li>
+                <span class="m-no">02</span>
+                <div>
+                  <h4>平本龍之介のインド旅行記 上映＆インドについて</h4>
+                  <p>第15回さがの映像祭で奨励賞（3位）を獲得した映画をご紹介。上映前には、楽しいインドにまつわるおもしろいエピソードをお楽しみください。映画は長編か短編か選べます。</p>
+                  <p class="m-time">映画上映：46分／講演：15分、または 映画上映：20分／講演：40分</p>
+                  <figure class="voice">
+                    <figcaption class="voice-label">お客様の感想</figcaption>
+                    <blockquote>
+                      <p>最初に聞いたとき、インドへの旅行は私にとって未知の冒険で、無事に帰ってきてほしいと心から願っていました。それまで海外旅行の経験がなかった私にとって、その国への旅行は大いなる未知の世界でした。</p>
+                      <p>その後、インド旅行の映画を観たとき、本当に感動しました。その映画は通訳無しの聴こえない仲間との二人旅を描いており、その冒険の途中でスマホやタブレットを巧みに使い、現地での交渉を成功させていたのです。技術が進歩している今でも、私には真似できない行動で、本当に尊敬に値します。</p>
+                      <p>映画にはハプニング満載のシーンも含まれており、そして何より、やればできるという確かな証拠が詰まっています。この映画は、若い世代の子供たちにもぜひ観てもらいたいと思います。彼らにとって、自分の限界を超えて冒険に挑む勇気を持つきっかけになることでしょう。</p>
+                    </blockquote>
+                  </figure>
+                </div>
+              </li>
+              <li>
+                <span class="m-no">03</span>
+                <div>
+                  <h4>海外旅行ハプニング体験談</h4>
+                  <p>講師の海外旅行冒険。笑いあり、驚きあり、ハラハラドキドキありのエピソードをお楽しみに。</p>
+                  <p class="m-time">講演：1時間〜</p>
+                  <figure class="voice">
+                    <figcaption class="voice-label">お客様の感想</figcaption>
+                    <blockquote>
+                      <p>平本さんはアジアや発展途上国への旅行が大好きで、その魅力に取り憑かれています。その旅行には不便なことも多いかもしれませんが、彼のスタイルは自分で計画し、準備し、自由に旅を楽しむことです。</p>
+                      <p>平本さんはこれまで数々のめったにない体験をし、その結果、どの国に行っても問題なく対応できる自信を得ました。</p>
+                      <p>海外旅行中にはハプニングも起こることがあり、人は時折『え？マジ？こんなんでよく旅行嫌にならない？』と思うこともあるかもしれません。しかし、それらのハプニングや困難に立ち向かうことで、平本さんは成長し、旅先で知り合った人々との忘れられない交流を築くこともあります。</p>
+                      <p>新しい出会いや発見が待っているため、平本さんにとってアジアへの自由な旅はやめることができない魅力的な冒険なのかもしれません。</p>
+                    </blockquote>
+                  </figure>
+                </div>
+              </li>
+              <li>
+                <span class="m-no">04</span>
+                <div>
+                  <h4>僕は目で音を聴く</h4>
+                  <p>聴覚障害者の世界への招待状。講師の視点から、聴覚障害者とその生活についてお話します。楽しみながら学べる内容なので、ぜひおすすめします。</p>
+                  <p class="m-time">講演：1時間〜</p>
+                  <div class="voice">
+                    <p class="voice-label">お客様の感想</p>
+                    <details class="voice-more">
+                      <summary>感想を読む</summary>
+                      <blockquote>
+                        <p>平本さんの講演会を聴いて、聴覚の障害とその多様性について初めて理解することができました。平本さん自身の経験と感情が、その説得力に富んでいることに感銘を受けました。特に、病院での医師のコミュニケーションやコンビニでの補聴器に関する誤解など、漫画を通じて説明された部分は非常に分かりやすかったです。</p>
+                        <p>講演を聴いたことで、聴者として新たな気づきを得ることができました。聴覚障害者が飲み会などで話題についていけず孤立する場面について考えさせられ、周囲の人々が気づいてあげることの大切さを痛感しました。また、聴覚障害者が周囲に気を使って『わかったフリをする』という辛い状況について聞いて、心が痛みました。</p>
+                        <p>講演の中で強調された障害者への合理的な配慮が、物理的・心理的なバリアを取り除くために、障害のある人だけでなく、社会の一員として考えて行動する必要があることを示唆していました。これは、社会全体に向けた大きな課題であると感じました。</p>
+                        <p>講演会の開催方法についても工夫があり、通訳者が平本さんの手話を言葉にして伝える逆パターンは、分かりやすく効果的でした。通訳者の大切な役割についての説明もあり、通訳者がろう者の気持ちを共有し、伝えることの重要性を示していた点に感心しました。</p>
+                        <p>最後に、障害者の暮らしやすさを向上させるために、お互いが協力し、共存することが不可欠であり、相手の気持ちを考え、行動することが大切であるとのメッセージがありました。これは、誰しもが何らかの困難を抱えている現実に対する重要な指針であり、講演を通じて希望の糸口を見つけた気がしました。</p>
+                      </blockquote>
+                    </details>
+                  </div>
+                </div>
+              </li>
+              <li>
+                <span class="m-no">05</span>
+                <div>
+                  <h4>きこえない世界とは？</h4>
+                  <p>きこえない友達のこと。講師が語る、聴覚障害者とは何かについての特別なお話。小学生のみなさん、楽しく学べる内容です。</p>
+                  <p class="m-time">講演：45分〜</p>
+                </div>
+              </li>
+              <li>
+                <span class="m-no">06</span>
+                <div>
+                  <h4>じいちゃんを追いかけて遥かなる地へ</h4>
+                  <p>じいちゃんの戦争。第二次世界大戦での陸軍航空整備士としての経験をもとに、書籍、インターネット、資料を通じて研究し、その場所を探求します。じいちゃんの証言をまとめ、歴史を忘れない使命に焦点を当てています。</p>
+                  <p class="m-time">講演：1時間〜</p>
+                  <p style="margin-top:8px; font-size:0.92rem;">テレビでも紹介されました：<a href="https://newsdig.tbs.co.jp/articles/rkb/2095395?page=7" target="_blank" rel="noopener">RKB毎日放送「祖父の戦争体験、手話で伝える男性」（2025年8月7日放送）の記事を読む</a></p>
+                  <p style="margin-top:4px; font-size:0.92rem;">同じ特集の動画：<a href="https://www.youtube.com/watch?v=uRr6tjFKky8" target="_blank" rel="noopener">RKB毎日放送の特集動画を見る（YouTube）</a> ― 祖父・瀧本長敏の戦争体験（ラバウル）を、平本が手話で伝える活動が紹介されています。</p>
+                  <figure class="voice">
+                    <figcaption class="voice-label">お客様の感想</figcaption>
+                    <blockquote>
+                      <p>平本さんの講演内容は非常に興味深く、特に彼とお祖父様との深い関係がもたらす価値は非常に貴重であると思います。東南アジアでの日本軍の悲惨な状況については、しばしば聞きますが、実際に従軍した方の主観的な表現を聞くことはなかなか難しいことです。</p>
+                      <p>おっしゃる通り、このような内容は若い世代にとって非常に重要であり、将来的には若い世代を対象に講演を行うことが価値をより高めるでしょう。若い世代にとって、歴史的な出来事や戦争の実体験を聞くことは、過去の教訓を学び、世界に対する理解を深める大きな機会となるでしょう。</p>
+                      <p>平本さんの経験やお祖父様とのつながりが、これからの若い世代にも価値ある伝えるべき物語であることは間違いありません。そのような対象に講演を拡充することで、より多くの人々に影響を与えることができるでしょう。</p>
+                    </blockquote>
+                  </figure>
+                </div>
+              </li>
+              <li>
+                <span class="m-no">07</span>
+                <div>
+                  <h4>ラバウルが呼んでいる 映画上映＆パプアニューギニア旅行記の裏話</h4>
+                  <p>『ラバウルが呼んでいる』の19分50秒の内容をお楽しみください。さらに、映画に収録されていないハラハラドキドキの裏話も盛りだくさんです。</p>
+                  <p class="m-time">映画上映：20分／講演：40分</p>
+                  <figure class="voice">
+                    <figcaption class="voice-label">お客様の感想</figcaption>
+                    <blockquote>
+                      <p>旅行記の動画を楽しんでいると、文字だけの情報よりも異国の日常生活をリアルに感じられ、その体験がとても魅力的でした。特に、突如として起きた火事といった予期せぬイベントが物語に加わり、それが物語の面白さを倍増させました。</p>
+                      <p>このような興奮と興味深さに引き込まれ、動画を観ているうちに時間があっという間に終わってしまったのは残念でした。もっと長い時間、その異国の世界に浸っていたかったと強く感じました。次回も同じような素晴らしい旅行記を楽しむ機会があれば、心から楽しみにしています。異国の魅力的な日常生活をさらに探求し、新たな冒険に出かけることを楽しみにしています。</p>
+                    </blockquote>
+                  </figure>
+                </div>
+              </li>
+              <li>
+                <span class="m-no">08</span>
+                <div>
+                  <h4>手話とろう学校の出会い。私の人生が変わった</h4>
+                  <p>手話の魔法。普通学校からろう学校への転機と、手話との出会いについての感動的な物語。手話を学び、人生が大きく変わった瞬間。進路に悩む方にとって、価値あるメッセージをお届けします。</p>
+                  <p class="m-time">講演：1時間</p>
+                  <figure class="voice">
+                    <figcaption class="voice-label">お客様の感想</figcaption>
+                    <blockquote>
+                      <p>貴重なお話をありがとうございました。生い立ち、家族、学校生活のさまざまな体験やその時の思いが平本さんの豊かな手話と魅力的なイラストから生き生きと、そして、ひしひしと伝わってきました。</p>
+                      <p>高校の時に手話、ろう学校と出会い、人生が大きく変化し動き始めたお話と『線は迷うな』『大きく描け』という言葉が印象的でした。手話は分かるコミュニケーション手段というだけではなく自分を変えるもの、自信を持つことにつながっていく大切なものだと改めて思いました。今日のお話を家族にも伝えたいと思います。</p>
+                    </blockquote>
+                  </figure>
+                </div>
+              </li>
+              <li>
+                <span class="m-no">09</span>
+                <div>
+                  <h4>能登半島に行ってきた</h4>
+                  <p>能登半島に行ってきただけではなく、災害ボランティアとして現地で活動した経験をもとに、災害についてお話しします。被災地で見聞きしたことやボランティアの現場で感じたこと、聞こえない人が災害時に直面する現実と、命を守るための備えについてお伝えします。久留米市ろうあ協会、呉地域聴覚障害者防災連絡協議会などで講演実績があります。</p>
+                  <p style="margin-top:8px; font-size:0.92rem;">テレビでも紹介されました：<a href="https://www.youtube.com/watch?v=TIP_XC8fQgQ" target="_blank" rel="noopener">RKB毎日放送 ニュース特集「聞こえない人の防災」の動画を見る（YouTube）</a> ― 大雨・水害時の不安や、久留米市の避難所のコミュニケーション支援ボードなどが、平本の活動とともに紹介されています。</p>
+                  <p class="m-time">講演：1時間〜1時間半</p>
+                  <div class="voice">
+                    <p class="voice-label">お客様の感想</p>
+                    <p class="voice-source">2026年10月11日 呉市つばき会館 防災講演会／参加者45人／感想：呉ろうあ協会会長 松岡雅之</p>
+                    <details class="voice-more">
+                      <summary>感想を読む</summary>
+                      <blockquote>
+                        <p>10月11日に呉市つばき会館にて防災講演会が開かれました。講師は久留米ろうあ協会会長の瀧本大介さんでした。参加者は45人。呉市では、2011年７月に呉地域聴覚障害者防災連絡協議会をろうあ協会、難聴協会、手話サークル、要約筆記サークルで立ち上げ、防災講演会を毎年開いています。</p>
+                        <p>瀧本さんの講演は二部構成となり、第一部は、「能登で見つめた孤独・生死の分かれ道」、第二部は、「災害ボランティアの軌跡と現場の現実」でした。</p>
+                        <p>瀧本さんは、能登半島地震から２年後の2026年１月16日に開かれたJDF地域フォーラムin石川に参加し、続いて能登を訪問します。震災後２年経っても復興が進まない現地の報告がありました。実際に被災地に足を運び、現場で被災者、支援者から話を聞いた具体的なお話は説得力がありました。</p>
+                        <p>能登半島では震災直後に、一般の携帯電話での通信は全滅し、外部との唯一の命綱は衛星電話だけという状態でした。手話通訳者も被災者であり、公的な通訳派遣は震災から1ヶ月後になってからです。唯一の命綱は「遠隔手話通訳」。スマホが使えるようになるのは、命を守るための避難訓練そのものという指摘が瀧本さんからありました。呉市でも消防署と連携し、ネット119学習会や避難訓練を毎年行っています。しかし、スマホ教室などの地味な取り組みも継続していく必要性を感じた講演会となりました。</p>
+                        <p>（呉ろうあ協会会長　松岡雅之）</p>
+                      </blockquote>
+                    </details>
+                  </div>
+                </div>
+              </li>
+            </ul>
+
+            <h3 style="margin:26px 0 4px; font-size:1.05rem; font-weight:900;">講演の様子</h3>
+            <p class="flyer-note">画像は軽量版で表示しています。タップすると拡大して見られます。</p>
+            <div class="flyer-grid">
+              <figure class="flyer-item">
+                <button class="flyer-btn" type="button" data-lightbox="assets/a041.jpg" aria-label="教室のような会場で講演する写真を拡大表示">
+                  <img src="assets/a042.jpg" alt="教室のような会場で、スクリーンのそばに立ち、手話を交えて講演する平本龍之介。手前には聴講する人たちの後ろ姿" width="480" height="720" loading="lazy" />
+                </button>
+                <figcaption>教室のような会場での講演</figcaption>
+              </figure>
+              <figure class="flyer-item">
+                <button class="flyer-btn" type="button" data-lightbox="assets/a043.jpg" aria-label="舞台で自画像のスライドを背に講演する写真を拡大表示">
+                  <img src="assets/a044.jpg" alt="舞台で、自分の自画像と「本名 瀧本」の文字が映った大きなスクリーンを背に、手話で講演する平本龍之介" width="480" height="360" loading="lazy" />
+                </button>
+                <figcaption>舞台での講演（自画像のスライドとともに）</figcaption>
+              </figure>
+              <figure class="flyer-item">
+                <button class="flyer-btn" type="button" data-lightbox="assets/a045.jpg" aria-label="講演スライドの前での自撮り写真を拡大表示">
+                  <img src="assets/a046.jpg" alt="「手話とろう学校の出会い 私の人生が変わった」と書かれた講演スライドの大きな画面の前で自撮りする平本龍之介" width="480" height="360" loading="lazy" />
+                </button>
+                <figcaption>講演「手話とろう学校の出会い 私の人生が変わった」の会場で</figcaption>
+              </figure>
+              <figure class="flyer-item">
+                <button class="flyer-btn" type="button" data-lightbox="assets/a047.jpg" aria-label="兵庫県ろうあ者新年大会の大ホールで講演する写真を拡大表示">
+                  <img src="assets/a048.jpg" alt="「第49回兵庫県ろうあ者新年大会兼成人お祝いのつどい」の横断幕が掲げられた大ホールの舞台で講演する平本龍之介と、たくさんの聴講者" width="480" height="360" loading="lazy" />
+                </button>
+                <figcaption>第49回兵庫県ろうあ者新年大会兼成人お祝いのつどいでの講演</figcaption>
+              </figure>
+            </div>
+
+            <div class="mail-tpl">
+              <h3>メールでご依頼の場合は、本文に以下を貼り付けてお送りください</h3>
+              <ol>
+                <li>依頼団体名</li>
+                <li>希望日時</li>
+                <li>希望時間帯</li>
+                <li>講演会場</li>
+                <li>担当ご連絡先</li>
+                <li>お支払い可能な講演料</li>
+                <li>講演料のお支払い方法</li>
+                <li>グッズ販売の可否</li>
+                <li>その他の特記事項</li>
+              </ol>
+            </div>
+
+            <div class="lecture-cta">
+              <a class="btn primary" href="https://forms.gle/WF63EPcidAkvzJ9b7" target="_blank" rel="noopener">講演・取材のご依頼フォーム</a>
+              <a class="btn ghost" href="mailto:ryunosukehiramoto@yahoo.co.jp">メールで依頼する</a>
+              <a class="btn ghost" href="#activity">活動実績を見る</a>
+            </div>
+            <p class="lecture-note">全国各地で講演活動を行っています。日程や内容は、まずはお気軽にご相談ください。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Shop ===== -->
+      <section class="block" id="shop">
+        <div class="wrap">
+          <div class="sec-head"><span class="no">06</span><h2>お買い物（ひらもとショップ）</h2></div>
+          <div class="rule"></div>
+          <p class="sec-sub">
+            本やグッズのご案内です。本は、メールで直接購入もできます。直接購入の場合は、価格がお得になり、サイン付きでお届けします。
+          </p>
+          <div class="shop-grid">
+            <div class="shop-item">
+              <span class="tag">単行本</span>
+              <h3>ひらもとの人生道 ①</h3>
+              <div class="shop-photos">
+                <figure>
+                  <button class="shop-photo-btn" type="button" data-lightbox="assets/a008.jpg" aria-label="『ひらもとの人生道 ①』の表紙を拡大表示">
+                    <img src="assets/a009.jpg" alt="『ひらもとの人生道 ①』の表紙。青空と田舎道を背に、リュックを背負った少年が空を指さすイラスト" width="480" height="685" loading="lazy" />
+                  </button>
+                  <figcaption>表紙</figcaption>
+                </figure>
+              </div>
+              <p>2015年より川崎市ろう者協会の会報に漫画連載を開始し、20話まとめたものを単行本化。山あり、谷あり、読者の波乱万丈な人生をテーマにした自主的エッセイ！</p>
+              <p class="price-line">1,426円 <small>（送料無料）</small></p>
+              <p class="direct">※直接購入の場合は 1,400円＋送料代、サイン付。メールにてお問い合わせください。</p>
+              <div class="buy-links">
+                <a href="https://www.amazon.co.jp/gp/product/4815000433" target="_blank" rel="noopener">Amazonで見る</a>
+                <a href="mailto:ryunosukehiramoto@yahoo.co.jp">メールで直接購入</a>
+              </div>
+            </div>
+            <div class="shop-item">
+              <span class="tag">単行本</span>
+              <h3>ひらもとの人生道 ②</h3>
+              <div class="shop-photos">
+                <figure>
+                  <button class="shop-photo-btn" type="button" data-lightbox="assets/a010.jpg" aria-label="『ひらもとの人生道 ②』の表紙を拡大表示">
+                    <img src="assets/a011.jpg" alt="『ひらもとの人生道 ②』の表紙。白衣の男性と、眼鏡をかけた笑顔の少年のイラスト" width="480" height="684" loading="lazy" />
+                  </button>
+                  <figcaption>表紙</figcaption>
+                </figure>
+              </div>
+              <p>川崎ろう協で連載した16コマ漫画を20話分まとめています。作者が生まれた時から現在に至るまで起こった日常生活を漫画にしています。</p>
+              <p class="price-line">1,528円 <small>（送料無料）</small></p>
+              <p class="direct">※直接購入の場合は 1,500円＋送料代、サイン付。メールにてお問い合わせください。</p>
+              <div class="buy-links">
+                <a href="mailto:ryunosukehiramoto@yahoo.co.jp">メールで直接購入</a>
+              </div>
+            </div>
+            <div class="shop-item">
+              <span class="tag">単行本</span>
+              <h3>ひらもとの人生道 ③</h3>
+              <div class="shop-photos">
+                <figure>
+                  <button class="shop-photo-btn" type="button" data-lightbox="assets/a012.jpg" aria-label="『ひらもとの人生道 ③』の表紙を拡大表示">
+                    <img src="assets/a013.jpg" alt="『ひらもとの人生道 ③』の表紙。夕日を背に、石垣に腰かけて遠くを見る少年の後ろ姿" width="480" height="693" loading="lazy" />
+                  </button>
+                  <figcaption>表紙</figcaption>
+                </figure>
+              </div>
+              <p>川崎ろう協、久留米市ろうあ協会で連載した16コマ漫画を20話分まとめています。作者が生まれた時から現在に至るまで起こった日常生活を漫画にしています。</p>
+              <p class="price-line">1,540円 <small>（送料無料）</small></p>
+              <p class="direct">※直接購入の場合は 1,500円＋送料代、サイン付。メールにてお問い合わせください。</p>
+              <div class="buy-links">
+                <a href="mailto:ryunosukehiramoto@yahoo.co.jp">メールで直接購入</a>
+              </div>
+            </div>
+            <div class="shop-item">
+              <span class="tag">単行本</span>
+              <h3>ひらもとの人生道 ④</h3>
+              <div class="shop-photos">
+                <figure>
+                  <button class="shop-photo-btn" type="button" data-lightbox="assets/a014.jpg" aria-label="『ひらもとの人生道 ④』の表紙を拡大表示">
+                    <img src="assets/a015.jpg" alt="『ひらもとの人生道 ④』の表紙。大きなタブレットとペンを抱えた、緑のベレー帽の少年のイラスト" width="480" height="693" loading="lazy" />
+                  </button>
+                  <figcaption>表紙</figcaption>
+                </figure>
+              </div>
+              <p>87話まで連載した久留米市ろうあ協会の新聞から20話分（61話〜80話分）をまとめたものを単行本化。山あり、谷あり、読者の波乱万丈な人生をテーマにした自主的エッセイ！</p>
+              <p class="price-line">1,540円 <small>（送料無料）</small></p>
+              <p class="direct">※直接購入の場合は 1,500円＋送料代、サイン付。メールにてお問い合わせください。</p>
+              <div class="buy-links">
+                <a href="mailto:ryunosukehiramoto@yahoo.co.jp">メールで直接購入</a>
+              </div>
+            </div>
+            <div class="shop-item">
+              <span class="tag">改訂版・A5版</span>
+              <h3>ひらもとの人生道 ①（改訂版・A5版）</h3>
+              <div class="shop-photos">
+                <figure>
+                  <button class="shop-photo-btn" type="button" data-lightbox="assets/a049.jpg" aria-label="『ひらもとの人生道 ①（改訂版・A5版）』の表紙を拡大表示">
+                    <img src="assets/a050.jpg" alt="『ひらもとの人生道 ①（改訂版・A5版）』の表紙。雲の浮かぶ空の下、道を歩く少年の後ろ姿のイラスト" width="480" height="686" loading="lazy" />
+                  </button>
+                  <figcaption>表紙</figcaption>
+                </figure>
+              </div>
+              <p>元々発売していた漫画の、セリフの中身、セリフのフォント、サイズを変更した改訂版です。</p>
+              <p class="price-line">1,540円 <small>（送料無料）</small></p>
+              <p class="direct">※直接購入の場合は 1,500円＋送料代、サイン付。メールにてお問い合わせください。</p>
+              <div class="buy-links">
+                <a href="mailto:ryunosukehiramoto@yahoo.co.jp">メールで直接購入</a>
+              </div>
+            </div>
+            <div class="shop-item">
+              <span class="tag">改訂版・A5版</span>
+              <h3>ひらもとの人生道 ②（改訂版・A5版）</h3>
+              <div class="shop-photos">
+                <figure>
+                  <button class="shop-photo-btn" type="button" data-lightbox="assets/a051.jpg" aria-label="『ひらもとの人生道 ②（改訂版・A5版）』の表紙を拡大表示">
+                    <img src="assets/a052.jpg" alt="『ひらもとの人生道 ②（改訂版・A5版）』の表紙。白衣の男性と、眼鏡をかけた笑顔の少年のイラスト" width="480" height="686" loading="lazy" />
+                  </button>
+                  <figcaption>表紙</figcaption>
+                </figure>
+              </div>
+              <p>連載の中から20話（21話〜40話分）をまとめた単行本の改訂版。セリフの中身、フォント、サイズを変更しました。</p>
+              <p class="price-line">1,650円 <small>（送料無料）</small></p>
+              <p class="direct">※直接購入の場合は 1,500円＋送料代、サイン付。メールにてお問い合わせください。</p>
+              <div class="buy-links">
+                <a href="mailto:ryunosukehiramoto@yahoo.co.jp">メールで直接購入</a>
+              </div>
+            </div>
+            <div class="shop-item">
+              <span class="tag">単行本</span>
+              <h3>僕は目で音を聴く</h3>
+              <div class="shop-photos">
+                <figure>
+                  <button class="shop-photo-btn" type="button" data-lightbox="assets/a006.jpg" aria-label="『僕は目で音を聴く』の表紙を拡大表示">
+                    <img src="assets/a007.jpg" alt="『僕は目で音を聴く』の表紙。黒い背景に、両手を広げる眼鏡の男性のイラストと、赤ちゃんや踏切などの小さな場面" width="480" height="681" loading="lazy" />
+                  </button>
+                  <figcaption>表紙</figcaption>
+                </figure>
+              </div>
+              <p>2018年4月から2019年3月に西日本新聞に掲載した、聴覚障害者あるある物語をまとめた本。ぜひ、聴覚障害者の入門として持ってみませんか？</p>
+              <p class="price-line">1,528円 <small>（送料無料）</small></p>
+              <p class="direct">※直接購入の場合は 1,500円＋送料代、サイン付。メールにてお問い合わせください。</p>
+              <div class="buy-links">
+                <a href="mailto:ryunosukehiramoto@yahoo.co.jp">メールで直接購入</a>
+              </div>
+            </div>
+            <div class="shop-item">
+              <span class="tag">絵本 ／ 2023年 ・ 完売</span>
+              <h3>なにになろう？</h3>
+              <div class="shop-photos">
+                <figure>
+                  <button class="shop-photo-btn" type="button" data-lightbox="assets/a031.jpg" aria-label="絵本『なにになろう？』の表紙を拡大表示">
+                    <img src="assets/a031.jpg" alt="絵本『なにになろう？』の表紙。あごに手を当てて考える金髪の少年のイラストとタイトル、原案ぷ〜（みやけひさし）・絵 平本龍之介の文字" width="294" height="420" loading="lazy" />
+                  </button>
+                  <figcaption>表紙</figcaption>
+                </figure>
+              </div>
+              <p>萬屋手話本舗ぷ〜＆み〜企画ことぷ〜さんとのコラボレーションで生まれた、子供向け絵本（全24ページ）。2023年11月9日に刊行しました。お楽しみのオチには驚きと笑いが詰まっています。</p>
+              <p class="price-line">完売 <small>（売り切り）</small></p>
+              <p class="direct">※売り切りのため、現在は販売していません。在庫はもうない場合があります。</p>
+            </div>
+            <div class="shop-item">
+              <span class="tag">映画 DVD</span>
+              <h3>ラバウルが呼んでいる</h3>
+              <div class="shop-photos">
+                <figure>
+                  <button class="shop-photo-btn" type="button" data-lightbox="assets/a053.jpg" aria-label="映画『ラバウルが呼んでいる』DVDジャケットを拡大表示">
+                    <img src="assets/a054.jpg" alt="映画『ラバウルが呼んでいる』のジャケット。笑顔の現地の女性の写真に、映画タイトルと「日本とつながりのある近いようで遠い国のパプアニューギニア」の文字" width="480" height="649" loading="lazy" />
+                  </button>
+                  <figcaption>DVDジャケット</figcaption>
+                </figure>
+              </div>
+              <p>祖父が配属していた第22飛行場大隊の足跡をたどり、ラバウルまで飛んだドキュメンタリー映画。祖父は終戦まで生き延び、平成31年4月10日に永眠しました。</p>
+              <p class="price-line">1,000円 <small>（送料代 別）</small></p>
+              <p class="direct">※希望有ればサイン付も可能。本作品の上映会＋講演もできます。</p>
+              <div class="buy-links">
+                <a href="mailto:ryunosukehiramoto@yahoo.co.jp">メールで問い合わせる</a>
+              </div>
+            </div>
+            <div class="shop-item">
+              <span class="tag">コミュニケーションツール</span>
+              <h3>ホスコミ／コミ×カード</h3>
+              <div class="shop-photos two">
+                <figure>
+                  <button class="shop-photo-btn" type="button" data-lightbox="assets/a055.jpg" aria-label="ホスコミのトートバッグ全体を拡大表示">
+                    <img src="assets/a056.jpg" alt="ホスコミの白いトートバッグ全体。診察券、保険証、医療証、紹介状、予約、初診・再診、熱、待ち時間、手話通訳を呼んでくださいなど、病院で使うイラストと文字が印刷されている" width="480" height="769" loading="lazy" />
+                  </button>
+                  <figcaption>ホスコミ</figcaption>
+                </figure>
+                <figure>
+                  <button class="shop-photo-btn" type="button" data-lightbox="assets/a057.jpg" aria-label="コミ×カードを拡大表示">
+                    <img src="assets/a058.jpg" alt="コミ×カード。「耳が聞こえません」の見出しの下に、○と×、レジ袋、レンジで温める、宅配便、キャッシュレス決済、領収書のイラストが並ぶ" width="480" height="769" loading="lazy" />
+                  </button>
+                  <figcaption>コミ×カード</figcaption>
+                </figure>
+              </div>
+              <p>便利なコミュニケーションボードがカードサイズに。コンビニの買い物で使う16種類のイラストが描かれています。財布からサッと取り出しやすく、持ち運びに最適です。</p>
+              <p class="price-line">ホスコミ 1,000円＋送料代 ／ コミ×カード 500円＋送料代</p>
+              <p>詳しくは<a href="#eco">エココミ×コミカ</a>のページをご覧ください。</p>
+              <div class="buy-links">
+                <a href="mailto:ryunosukehiramoto@yahoo.co.jp">メールで問い合わせる</a>
+              </div>
+            </div>
+          </div>
+          <div class="order-box">
+            <div class="order-text">
+              <b>直接購入はメールで受け付けています</b>
+              <span>ご希望の本と冊数をお知らせください。本人から直接、サインを入れてお届けします（価格は各本の案内をご覧ください）。</span>
+            </div>
+            <div class="order-btns">
+              <a class="btn primary" href="mailto:ryunosukehiramoto@yahoo.co.jp">メールで注文する</a>
+              <a class="btn ghost" href="#contact">LINEで注文する</a>
+            </div>
+          </div>
+          <div class="shop-note">
+            <h3>LINEスタンプ</h3>
+            <ul class="stamp-list">
+              <li><b>MADE IN PONYOKO</b> ― ponyoko先生に描いてもらった、平本龍之介が福岡弁を使う手話スタンプです。</li>
+              <li><b>平本の日常手話の会話</b> ― 会話の中で使われている手話のスタンプ。イラストの隣にはそれぞれの手話の意味を入れました。</li>
+              <li><b>動く！平本の日常手話の会話</b> ― 動くバージョンの手話スタンプです。</li>
+              <li><b>世界共通のジェスチャー</b> ― 世界を旅して、言葉が通じないときの身振り会話をスタンプにしました。</li>
+              <li><b>ときわカフェ「登場キャラ」「作者たち」「ときわくん」</b> ― 全国の漫画家有志のグループ「ときわカフェ」のスタンプ3種。</li>
+            </ul>
+            <p class="stamp-gallery-cap">スタンプの絵柄サンプル</p>
+            <div class="stamp-gallery">
+              <img src="assets/a028.png" alt="手話スタンプの絵柄。緑のベレー帽と赤い服のキャラクターが「おーばー」「ありますか！？」と手話で伝えるイラスト" width="347" height="155" loading="lazy" />
+              <img src="assets/a029.png" alt="スタンプの絵柄。驚いた表情の男性と、両手を広げて肩をすくめる男性のイラスト" width="351" height="150" loading="lazy" />
+              <img src="assets/a024.png" alt="スタンプの絵柄。民族衣装風のキャラクターが「いえいえいえ」「どういたしまして」と伝えるイラスト" width="346" height="150" loading="lazy" />
+              <img src="assets/a025.png" alt="スタンプの絵柄。眼鏡の女性が「ギャー！！」と驚く絵と、「うれしい」と喜ぶ絵" width="326" height="161" loading="lazy" />
+              <img src="assets/a026.png" alt="ときわカフェのマスコット「ときわくん」のスタンプ絵柄。「はーい」「やりますッ！！」と元気に返事をするウサギのキャラクター" width="352" height="150" loading="lazy" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== EcoComi x ComiCa ===== -->
+      <section class="block" id="eco">
+        <div class="wrap">
+          <div class="sec-head"><span class="no">07</span><h2>エココミ×コミカ</h2></div>
+          <div class="rule"></div>
+          <p class="sec-sub">
+            聞こえない、聞こえにくい人の「伝えたい」を届けるための、コミュニケーションツールの取り組みです。
+            マスクで口元が見えないと、言葉が伝わりにくくなります。接客を行う職業の人に「透明マスク」が常にあったら――そんな思いから生まれました。
+          </p>
+          <div class="works">
+            <article class="work red">
+              <span class="tag">指差しボード×エコバッグ</span>
+              <h3>エココミ</h3>
+              <p>
+                エココミ、作りました。<b>600袋完売</b>しました。ありがとうございました。
+              </p>
+              <p class="press-line">
+                <b>紹介していただいた媒体：</b>西日本新聞（2020.10.20）、朝日新聞（2020.10.21）、株式会社みのりの森（2021.1.24）、株式会社エリアプロジェクト（2021.2.1）、お母さん大学（2021.3.26）
+              </p>
+              <div class="links">
+                <a href="https://www.youtube.com/watch?v=Ccryi6v3x7E" target="_blank" rel="noopener">動画を見る（YouTube）①</a>
+                <a href="https://www.youtube.com/watch?v=P8NW2C1ocCM" target="_blank" rel="noopener">動画を見る（YouTube）②</a>
+              </div>
+              <div class="movie-flyers">
+                <h4>漫画『ひらもとの人生道 エコバッグ×コミュニケーションボード編』</h4>
+                <p class="flyer-note">エココミが生まれた経緯を描いた漫画です。全16コマを、1コマずつ順番に読めます。「次のコマ」ボタン、画像のタップ、スワイプで進めます。</p>
+                <div class="panel-viewer" id="ecocomi-viewer">
+                  <div class="panel-stage">
+                    <img id="ecocomi-panel-img" src="assets/a059.jpg" alt="漫画『ひらもとの人生道 エコバッグ×コミュニケーションボード編』コマ1（全16コマ）" width="551" height="382" />
+                  </div>
+                  <div class="panel-controls">
+                    <button type="button" class="panel-btn" id="ecocomi-prev">← 前のコマ</button>
+                    <span class="panel-count" id="ecocomi-count" aria-live="polite">1 / 16</span>
+                    <button type="button" class="panel-btn" id="ecocomi-next">次のコマ →</button>
+                  </div>
+                  <div class="panel-progress"><span id="ecocomi-bar"></span></div>
+                </div>
+              </div>
+              <div class="movie-flyers">
+                <h4>写真</h4>
+                <p class="flyer-note">画像は軽量版で表示しています。タップすると拡大して見られます。</p>
+                <figure class="flyer-item eco-main">
+                  <button class="flyer-btn" type="button" data-lightbox="assets/a060.webp" aria-label="エココミの全体写真（白・黒・紺の3色）を拡大表示">
+                    <img src="assets/a061.webp" alt="エココミの全体写真。指差しボードのイラストが印刷された、白・黒・紺の3色のエコバッグを並べた様子" width="479" height="320" loading="lazy" />
+                  </button>
+                  <figcaption>全体写真（白・黒・紺の3色）</figcaption>
+                </figure>
+                <div class="flyer-grid">
+                  <figure class="flyer-item">
+                    <button class="flyer-btn" type="button" data-lightbox="assets/a062.jpg" aria-label="エココミのバッグを持つ人の写真を拡大表示">
+                      <img src="assets/a063.jpg" alt="カフェの店先で、指差しイラストが印刷された白いエココミのバッグを笑顔で持つ男性" width="480" height="300" loading="lazy" />
+                    </button>
+                    <figcaption>エココミを持つ様子</figcaption>
+                  </figure>
+                  <figure class="flyer-item">
+                    <button class="flyer-btn" type="button" data-lightbox="assets/a064.jpg" aria-label="カフェでエココミを指差して注文する写真を拡大表示">
+                      <img src="assets/a065.jpg" alt="カフェのカウンターで、エココミの指差しボードをお互いに指さして注文内容を伝え合う2人" width="480" height="312" loading="lazy" />
+                    </button>
+                    <figcaption>指差しで注文する様子</figcaption>
+                  </figure>
+                  <figure class="flyer-item">
+                    <button class="flyer-btn" type="button" data-lightbox="assets/a066.jpg" aria-label="店員にエココミを見せて伝える写真を拡大表示">
+                      <img src="assets/a067.jpg" alt="カフェの入口で、エココミのバッグを広げて指差し、透明マスクの店員に伝えようとする女性" width="480" height="312" loading="lazy" />
+                    </button>
+                    <figcaption>お店で使う様子</figcaption>
+                  </figure>
+                </div>
+              </div>
+            </article>
+            <article class="work red">
+              <span class="tag">コミュニケーションボード×カード</span>
+              <h3>コミ×カード</h3>
+              <p>
+                2024年3月3日、コミュニケーションボードとカードを融合させた「コミ×カード」を作りました。
+                エコバッグを忘れがちなときでも、いつも持ち歩く「財布」にスリムに収まるカードなら、いつでもどこでも私たちの声を届けることができます。
+                コロナ禍で生まれた新しいコミュニケーションの形です。このカードは、ただのツールではありません。私たちの「声」です。
+              </p>
+              <p class="press-line">
+                <b>紹介していただいた媒体：</b>西日本新聞（2024.3.2）、朝日新聞（2024.4.24）、讀賣新聞（2024.5.23）
+              </p>
+              <p class="meta">500円＋送料代（<a href="#shop">お買い物</a>）</p>
+              <div class="movie-flyers">
+                <h4>漫画『コミ×カード』</h4>
+                <p class="flyer-note">コミ×カードの便利さを描いた4コマ漫画です。1コマずつ順番に読めます。「次のコマ」ボタン、画像のタップ、スワイプで進めます。</p>
+                <div class="panel-viewer" id="comica-viewer">
+                  <div class="panel-stage">
+                    <img id="comica-panel-img" src="assets/a068.png" alt="漫画『コミ×カード』コマ1（全4コマ）。お店に買い物したとき、マスクをしていて店員の話が分からない" width="1343" height="937" />
+                  </div>
+                  <div class="panel-controls">
+                    <button type="button" class="panel-btn" id="comica-prev">← 前のコマ</button>
+                    <span class="panel-count" id="comica-count" aria-live="polite">1 / 4</span>
+                    <button type="button" class="panel-btn" id="comica-next">次のコマ →</button>
+                  </div>
+                  <div class="panel-progress"><span id="comica-bar"></span></div>
+                </div>
+              </div>
+              <div class="movie-flyers">
+                <h4>写真</h4>
+                <p class="flyer-note">画像は軽量版で表示しています。タップすると拡大して見られます。</p>
+                <div class="flyer-grid">
+                  <figure class="flyer-item">
+                    <button class="flyer-btn" type="button" data-lightbox="assets/a069.jpg" aria-label="コミ×カードの表面を拡大表示">
+                      <img src="assets/a070.jpg" alt="コミ×カードの面。「耳が聞こえません」の見出しの下に、ドリンクのサイズL・M・S、わりばし、スプーン、フォーク、ストロー、ポイントカードのイラストが並ぶ" width="480" height="769" loading="lazy" />
+                    </button>
+                    <figcaption>コミ×カード（1）</figcaption>
+                  </figure>
+                  <figure class="flyer-item">
+                    <button class="flyer-btn" type="button" data-lightbox="assets/a057.jpg" aria-label="コミ×カードの裏面を拡大表示">
+                      <img src="assets/a071.jpg" alt="コミ×カードのもう一面。「耳が聞こえません」の見出しの下に、○と×、レジ袋、レンジで温める、宅配便、キャッシュレス決済、領収書のイラストが並ぶ" width="480" height="769" loading="lazy" />
+                    </button>
+                    <figcaption>コミ×カード（2）</figcaption>
+                  </figure>
+                </div>
+              </div>
+            </article>
+            <article class="work red">
+              <span class="tag">病院専用コミュニケーションツール</span>
+              <h3>ホスコミ</h3>
+              <p>
+                新登場！病院でのコミュニケーションをもっとスムーズに！
+                これまでに、便利なコミュニケーションツールとして、指差しボード×エコバッグ「エココミ」、指差しボード×カード「コミ×カード」を開発し、多くの方々にご好評をいただいてきました。
+                そして今回、新たに病院専用のコミュニケーションツールが誕生しました。その名も「ホスピタル×コミュニケーションボード」、略して「ホスコミ」です。
+              </p>
+              <p>
+                病院でのやりとりをスムーズにするため、診察券・保険証・紹介状など、<b>厳選9種類のイラストと名称</b>を収録しました。
+              </p>
+              <p class="use-head">こんな時に役立ちます</p>
+              <ol class="use-list">
+                <li><span class="n">1.</span><span>受付で診察券や保険証を提示する際</span></li>
+                <li><span class="n">2.</span><span>紹介状やお薬手帳を忘れずに伝えたいとき</span></li>
+                <li><span class="n">3.</span><span>マスクやフェイスシールドで口元が見えず、会話しづらい場面</span></li>
+                <li><span class="n">4.</span><span>聞こえにくい・話しにくい状況で、簡単に意思を伝えたいとき</span></li>
+              </ol>
+              <p>
+                病院でのやりとりをスムーズにし、医療スタッフとの円滑なコミュニケーションをサポートします。
+                診察や受付の際の不安を軽減し、安心して受診できる環境を整えます。
+                あなたの大切な「伝えたい」をサポートする「ホスコミ」を、ぜひお試しください。
+              </p>
+              <p class="meta">1,000円＋送料代（<a href="#shop">お買い物</a>）</p>
+              <div class="movie-flyers">
+                <h4>写真</h4>
+                <p class="flyer-note">画像は軽量版で表示しています。タップすると拡大して見られます。</p>
+                <div class="flyer-grid">
+                  <figure class="flyer-item">
+                    <button class="flyer-btn" type="button" data-lightbox="assets/a055.jpg" aria-label="ホスコミのトートバッグを拡大表示">
+                      <img src="assets/a072.jpg" alt="ホスコミの白いトートバッグ。診察券、保険証、医療証、紹介状、予約、初診・再診、熱、待ち時間、手話通訳を呼んでくださいなど、病院で使うイラストと文字が印刷されている" width="480" height="769" loading="lazy" />
+                    </button>
+                    <figcaption>ホスコミ</figcaption>
+                  </figure>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Supporters & Subscription ===== -->
+      <section class="block" id="support">
+        <div class="wrap">
+          <div class="sec-head"><span class="no">08</span><h2>後援会・定期購読</h2></div>
+          <div class="rule"></div>
+          <p class="sec-sub">
+            平本龍之介漫画家後援会は、平本龍之介を応援する会です。
+            講演会の主催や、漫画を届ける活動を通して、平本の作品と活動を支えています。
+          </p>
+          <div class="pillars">
+            <div class="pillar">
+              <span class="num">一</span>
+              <div>
+                <h3>講演会・イベントの主催</h3>
+                <p>平本龍之介の講演会や、毛塚和義さんの講演会のような、ろうの世界と出会えるイベントを主催してきました。その記録は、このページの一番下に残しています。</p>
+              </div>
+            </div>
+            <div class="pillar">
+              <span class="num">二</span>
+              <div>
+                <h3>漫画の頒布と定期購読</h3>
+                <p>『ひらもとの人生道』をはじめとする平本の漫画を、イベント会場や定期購読で読者の手元に届けています。定期購読は紙版・デジタル版から選べます。</p>
+              </div>
+            </div>
+            <div class="pillar">
+              <span class="num">三</span>
+              <div>
+                <h3>読者との交流の場づくり</h3>
+                <p>読者や応援してくださる方々と平本が直接出会える場を大切にしています。感想や応援の声が、次の作品を描く力になります。</p>
+              </div>
+            </div>
+          </div>
+          <div class="sub-box">
+            <h3>3か月ごとに届く！定期購読のご案内</h3>
+            <p class="intro">
+              波乱万丈の自伝漫画『思い出は夕日と共に』の定期購読を受け付けています。
+              年1,000円の定期購読で、3か月ごとに6ページ以上の漫画があなたのもとへ届きます。
+            </p>
+            <div class="sub-grid">
+              <div>
+                <p class="price">年 1,000円 <small>／ 3か月ごとに6ページ以上お届け</small></p>
+                <div class="plan-toggle" role="group" aria-label="版の切り替え">
+                  <button type="button" id="plan-paper" aria-pressed="true">紙版</button>
+                  <button type="button" id="plan-digital" aria-pressed="false">デジタル版</button>
+                </div>
+                <p id="plan-desc">紙版：印刷した漫画をご自宅へお届けします。手に取って読む、紙ならではの味わいがあります。</p>
+                <ul class="sub-points">
+                  <li><span class="mark">●</span><span>お支払いは <b>PayPay</b> または <b>郵便局</b> から選べます</span></li>
+                  <li><span class="mark">●</span><span>更新のご連絡は毎年 <b>4月</b> です</span></li>
+                  <li><span class="mark">●</span><span>お申し込みはフォームから（電話での受付はありません）</span></li>
+                </ul>
+              </div>
+              <div>
+                <ol class="steps">
+                  <li><span class="n">1</span><div><b>申し込みフォームに入力</b><span>紙版・デジタル版の別と、お届け先などをご記入ください。</span></div></li>
+                  <li><span class="n">2</span><div><b>購読料のお支払い</b><span>PayPay、または郵便局でのお支払いをご案内します。</span></div></li>
+                  <li><span class="n">3</span><div><b>3か月ごとに漫画が届きます</b><span>『思い出は夕日と共に』を、3か月ごとに6ページ以上お届けします。</span></div></li>
+                </ol>
+                <div class="sub-cta">
+                  <a class="btn primary" href="https://forms.gle/p1ffzCyUGxF9kcqp6" target="_blank" rel="noopener">定期購読を申し込む</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Koenkai (Supporters' Association) ===== -->
+      <section class="block" id="koenkai">
+        <div class="wrap">
+          <div class="sec-head"><span class="no">09</span><h2>平本龍之介漫画家後援会</h2></div>
+          <div class="rule"></div>
+          <p class="sec-sub koenkai-lead">
+            平本龍之介漫画家後援会は、ろうの漫画家・平本龍之介を応援する会です。
+            講演会の主催や後援、漫画を届ける活動、読者のみなさんとの交流の場づくりを通して、平本の作品と活動を支えています。
+            2022年11月の杉並での講演＆トークイベント「手話は言語である」では、協力として参加しました。
+          </p>
+          <div class="pillars">
+            <div class="pillar">
+              <span class="num">一</span>
+              <div>
+                <h3>講演会・イベントを支える</h3>
+                <p>毛塚和義さん、松谷琢也さん、ラーメシュ氏（ネパール）の講演会を主催し、麺屋義のラーメンイベントを後援しました。記録はこのページの一番下「イベントの記録」に残しています。</p>
+              </div>
+            </div>
+            <div class="pillar">
+              <span class="num">二</span>
+              <div>
+                <h3>漫画を届ける</h3>
+                <p>『ひらもとの人生道』をはじめとする平本の漫画を、イベント会場や定期購読で読者の手元に届けています。定期購読のご案内は<a href="#support">後援会・定期購読</a>をご覧ください。</p>
+              </div>
+            </div>
+            <div class="pillar">
+              <span class="num">三</span>
+              <div>
+                <h3>思い出を残す</h3>
+                <p>平本が各地で講演してきた歩みを、チラシと一緒に残しています。下の「思い出のチラシ」は、新しいものから順に並べた記録です。</p>
+              </div>
+            </div>
+          </div>
+
+          <h3 class="memory-head">連絡先・SNS</h3>
+          <p class="memory-note">後援会へのご連絡は、メールまたはLINEへどうぞ。平本の発信は、主にFacebookでご覧いただけます。</p>
+          <div class="contact-grid" style="margin-bottom:22px;">
+            <div class="contact-item">
+              <div class="lbl">メール（後援会）</div>
+              <div class="val"><a href="mailto:hiramotoryunosuke@gmail.com">hiramotoryunosuke@gmail.com</a></div>
+              <p>後援会へのお問い合わせはこちらへ。</p>
+              <button class="copy-btn" type="button" data-copy="hiramotoryunosuke@gmail.com">アドレスをコピー</button>
+            </div>
+            <div class="contact-item">
+              <div class="lbl">LINE</div>
+              <div class="val">@hiraryu</div>
+              <p>LINE IDで検索してください。</p>
+              <button class="copy-btn" type="button" data-copy="@hiraryu">IDをコピー</button>
+            </div>
+            <div class="contact-item">
+              <div class="lbl">公式サイト</div>
+              <div class="val"><a href="https://hiraryu.net/" target="_blank" rel="noopener">hiraryu.net</a></div>
+              <p>平本龍之介の公式サイトです。</p>
+            </div>
+          </div>
+          <ul class="sns-list">
+            <li><span class="sns-name">Facebook<span class="sns-main">メイン</span></span><span class="sns-val">平本龍之介</span><span class="sns-note">いちばんよく更新しています</span></li>
+            <li><span class="sns-name">YouTube</span><span class="sns-val">平本龍之介ちゃんねる</span><span class="sns-note">公式チャンネル</span></li>
+            <li><span class="sns-name">Instagram</span><span class="sns-val">@haohiramoto</span><span class="sns-note"></span></li>
+            <li><span class="sns-name">TikTok</span><span class="sns-val">@hao2002a</span><span class="sns-note">個人アカウント</span></li>
+            <li><span class="sns-name">Threads</span><span class="sns-val">@haohiramoto</span><span class="sns-note"></span></li>
+          </ul>
+
+          <h3 class="memory-head">思い出のチラシ</h3>
+          <p class="memory-note">平本龍之介の講演チラシのコレクションです。新しいものから順に並べています。画像は軽量版で表示しています。タップすると拡大して見られます。</p>
+          <div class="memory-grid">
+                <figure class="memory-item">
+                  <button class="memory-btn" type="button" data-lightbox="assets/a073.jpg" aria-label="呉地域聴覚障害者防災連絡協議会 記念講演会「能登で見つめた孤独」のチラシを拡大表示">
+                    <img src="assets/a074.jpg" alt="呉地域聴覚障害者防災連絡協議会2026年度記念講演会のチラシ。「能登で見つめた孤独」の大きな題字と、瀧本大介さんの似顔絵イラスト、漫画原稿の写真" width="480" height="640" loading="lazy" />
+                  </button>
+                  <figcaption><span class="m-date">2026年10月11日</span><span class="m-name">呉地域聴覚障害者防災連絡協議会 記念講演会「能登で見つめた孤独」</span></figcaption>
+                </figure>
+                <figure class="memory-item">
+                  <button class="memory-btn" type="button" data-lightbox="assets/a075.jpg" aria-label="ハンズプレイスカフェ（狛江市）「手話とろう学校の出会い」のチラシを拡大表示">
+                    <img src="assets/a076.jpg" alt="ハンズプレイスカフェのイベント案内の画像。「手話とろう学校の出会い」の題字と、ペンを持つ平本龍之介の写真" width="480" height="640" loading="lazy" />
+                  </button>
+                  <figcaption><span class="m-date">2026年8月4日</span><span class="m-name">ハンズプレイスカフェ（狛江市）「手話とろう学校の出会い」</span></figcaption>
+                </figure>
+                <figure class="memory-item">
+                  <button class="memory-btn" type="button" data-lightbox="assets/a077.jpg" aria-label="岡山県聴覚障害者福祉協会 記念講演「平本龍之介の漫画魂」のチラシを拡大表示">
+                    <img src="assets/a078.jpg" alt="岡山県聴覚障害者福祉協会の記念講演の案内。「平本龍之介の漫画魂」の題字と平本龍之介のプロフィール、ペンを持つキャラクターのイラスト" width="480" height="640" loading="lazy" />
+                  </button>
+                  <figcaption><span class="m-date">2026年6月21日</span><span class="m-name">岡山県聴覚障害者福祉協会 記念講演「平本龍之介の漫画魂」</span></figcaption>
+                </figure>
+                <figure class="memory-item">
+                  <button class="memory-btn" type="button" data-lightbox="assets/a079.jpg" aria-label="長野県松本ろう学校同窓会 記念講演会のチラシを拡大表示">
+                    <img src="assets/a080.jpg" alt="長野県松本ろう学校同窓会の記念講演会の案内。演題「私が漫画家になるまで」と参加申込書、平本龍之介の似顔絵イラスト" width="480" height="640" loading="lazy" />
+                  </button>
+                  <figcaption><span class="m-date">2026年5月16日</span><span class="m-name">長野県松本ろう学校同窓会 記念講演会</span></figcaption>
+                </figure>
+                <figure class="memory-item">
+                  <button class="memory-btn" type="button" data-lightbox="assets/a081.jpg" aria-label="姪北校区人権のつどい「僕は目で音を聴く」のチラシを拡大表示">
+                    <img src="assets/a082.jpg" alt="姪北校区人権のつどいのチラシ。講演「僕は目で音を聴く」と講師・平本龍之介さんの写真、葉っぱのイラスト" width="480" height="640" loading="lazy" />
+                  </button>
+                  <figcaption><span class="m-date">2026年1月24日</span><span class="m-name">姪北校区人権のつどい「僕は目で音を聴く」</span></figcaption>
+                </figure>
+                <figure class="memory-item">
+                  <button class="memory-btn" type="button" data-lightbox="assets/a083.jpg" aria-label="子ども大学だざいふ・ふくおか 第10回のチラシを拡大表示">
+                    <img src="assets/a084.jpg" alt="子ども大学だざいふ・ふくおか第10回開講の黄色いチラシ。1時限目の講師として平本龍之介さんの似顔絵と紹介文" width="480" height="640" loading="lazy" />
+                  </button>
+                  <figcaption><span class="m-date">2025年7月6日</span><span class="m-name">子ども大学だざいふ・ふくおか 第10回</span></figcaption>
+                </figure>
+                <figure class="memory-item">
+                  <button class="memory-btn" type="button" data-lightbox="assets/a085.jpg" aria-label="講演＆トークイベント「手話は言語である」（ウェルファーム杉並、協力：平本龍之介漫画家後援会）のチラシを拡大表示">
+                    <img src="assets/a086.jpg" alt="講演＆トークイベント「手話は言語である」のチラシ。平本龍之介とスギヤマカナヨのプロフィール、ろう者あるあるマンガ。下部に「協力：平本龍之介漫画家後援会」の表記" width="480" height="640" loading="lazy" />
+                  </button>
+                  <figcaption><span class="m-date">2022年11月26日</span><span class="m-name">講演＆トークイベント「手話は言語である」（ウェルファーム杉並、協力：平本龍之介漫画家後援会）</span></figcaption>
+                </figure>
+                <figure class="memory-item">
+                  <button class="memory-btn" type="button" data-lightbox="assets/a087.jpg" aria-label="宇部市日曜教室のチラシを拡大表示">
+                    <img src="assets/a088.jpg" alt="宇部市日曜教室のチラシ。テーマ3つ（じいちゃんを追いかけて遙かなる地へ／ラバウルが呼んでいる／パプアニューギニア旅行記裏話）と平本龍之介の似顔絵イラスト" width="480" height="640" loading="lazy" />
+                  </button>
+                  <figcaption><span class="m-date">2022年8月7日</span><span class="m-name">宇部市日曜教室</span></figcaption>
+                </figure>
+                <figure class="memory-item">
+                  <button class="memory-btn" type="button" data-lightbox="assets/a089.jpg" aria-label="群馬県聴覚障害者教養講座（伊勢崎市障害センター）のチラシを拡大表示">
+                    <img src="assets/a090.jpg" alt="群馬県聴覚障害者教養講座のチラシ（伊勢崎市障害センター）" width="480" height="640" loading="lazy" />
+                  </button>
+                  <figcaption><span class="m-date">2022年2月27日</span><span class="m-name">群馬県聴覚障害者教養講座（伊勢崎市障害センター）</span></figcaption>
+                </figure>
+                <figure class="memory-item">
+                  <button class="memory-btn" type="button" data-lightbox="assets/a091.jpg" aria-label="周南市聴覚障害者協会 日曜教室のチラシを拡大表示">
+                    <img src="assets/a092.jpg" alt="周南市聴覚障害者協会の日曜教室チラシ。「日曜教室」の大きな題字と、講師・平本龍之介氏の写真とプロフィール、午前の部・午後の部の案内" width="480" height="640" loading="lazy" />
+                  </button>
+                  <figcaption><span class="m-date">2022年2月6日</span><span class="m-name">周南市聴覚障害者協会 日曜教室</span></figcaption>
+                </figure>
+                <figure class="memory-item">
+                  <button class="memory-btn" type="button" data-lightbox="assets/a093.jpg" aria-label="「福岡おやじたい」presents 笑顔と絆のスクラム Part8のチラシを拡大表示">
+                    <img src="assets/a094.jpg" alt="「福岡おやじたい」presents 笑顔と絆のスクラム Part8のチラシ" width="480" height="640" loading="lazy" />
+                  </button>
+                  <figcaption><span class="m-date">2022年1月9日</span><span class="m-name">「福岡おやじたい」presents 笑顔と絆のスクラム Part8</span></figcaption>
+                </figure>
+                <figure class="memory-item">
+                  <button class="memory-btn" type="button" data-lightbox="assets/a095.jpg" aria-label="インスタライブ「絵しりとりして遊ぼう！」（宇都宮育子さんと）のチラシを拡大表示">
+                    <img src="assets/a096.jpg" alt="インスタライブ「絵しりとりして遊ぼう！」の案内画像（宇都宮育子さんと）" width="480" height="640" loading="lazy" />
+                  </button>
+                  <figcaption><span class="m-date">2021年7月4日</span><span class="m-name">インスタライブ「絵しりとりして遊ぼう！」（宇都宮育子さんと）</span></figcaption>
+                </figure>
+                <figure class="memory-item">
+                  <button class="memory-btn" type="button" data-lightbox="assets/a097.jpg" aria-label="周南市聴覚障害者協会 日曜教室のチラシを拡大表示">
+                    <img src="assets/a098.jpg" alt="周南市聴覚障害者協会の日曜教室チラシ（2021年2月7日）" width="480" height="640" loading="lazy" />
+                  </button>
+                  <figcaption><span class="m-date">2021年2月7日</span><span class="m-name">周南市聴覚障害者協会 日曜教室</span></figcaption>
+                </figure>
+                <figure class="memory-item">
+                  <button class="memory-btn" type="button" data-lightbox="assets/a099.jpg" aria-label="福岡市ココロンセミナー「僕は目で音を聴く」のチラシを拡大表示">
+                    <img src="assets/a100.jpg" alt="福岡市ココロンセミナーのチラシ。講演「僕は目で音を聴く」の案内" width="480" height="640" loading="lazy" />
+                  </button>
+                  <figcaption><span class="m-date">2020年8月22日</span><span class="m-name">福岡市ココロンセミナー「僕は目で音を聴く」</span></figcaption>
+                </figure>
+                <figure class="memory-item">
+                  <button class="memory-btn" type="button" data-lightbox="assets/a101.jpg" aria-label="いちろうのライブ配信 第16弾のチラシを拡大表示">
+                    <img src="assets/a102.jpg" alt="いちろうのライブ配信 第16弾の案内画像" width="480" height="640" loading="lazy" />
+                  </button>
+                  <figcaption><span class="m-date">2020年8月20日</span><span class="m-name">いちろうのライブ配信 第16弾</span></figcaption>
+                </figure>
+                <figure class="memory-item">
+                  <button class="memory-btn" type="button" data-lightbox="assets/a103.jpg" aria-label="北野地域人権講演会「心でつながる優しいまち」のチラシを拡大表示">
+                    <img src="assets/a104.jpg" alt="北野地域人権講演会「心でつながる優しいまち」のチラシ" width="480" height="640" loading="lazy" />
+                  </button>
+                  <figcaption><span class="m-date">2019年12月6日</span><span class="m-name">北野地域人権講演会「心でつながる優しいまち」</span></figcaption>
+                </figure>
+                <figure class="memory-item">
+                  <button class="memory-btn" type="button" data-lightbox="assets/a105.jpg" aria-label="稲城市手話講習会 講演会「平本龍之介の漫画魂」のチラシを拡大表示">
+                    <img src="assets/a106.jpg" alt="稲城市手話講習会の講演会チラシ。「平本龍之介の漫画魂」の案内" width="480" height="640" loading="lazy" />
+                  </button>
+                  <figcaption><span class="m-date">2019年11月17日</span><span class="m-name">稲城市手話講習会 講演会「平本龍之介の漫画魂」</span></figcaption>
+                </figure>
+                <figure class="memory-item">
+                  <button class="memory-btn" type="button" data-lightbox="assets/a107.jpg" aria-label="宇部手話会研修会 講演会＆映画上映のチラシを拡大表示">
+                    <img src="assets/a108.jpg" alt="宇部手話会研修会のチラシ。講演会と映画上映の案内" width="480" height="640" loading="lazy" />
+                  </button>
+                  <figcaption><span class="m-date">2019年9月1日</span><span class="m-name">宇部手話会研修会 講演会＆映画上映</span></figcaption>
+                </figure>
+                <figure class="memory-item">
+                  <button class="memory-btn" type="button" data-lightbox="assets/a109.jpg" aria-label="第28回広島県ろうあ文化講演会のチラシを拡大表示">
+                    <img src="assets/a110.jpg" alt="第28回広島県ろうあ文化講演会のチラシ" width="480" height="640" loading="lazy" />
+                  </button>
+                  <figcaption><span class="m-date">2019年6月30日</span><span class="m-name">第28回広島県ろうあ文化講演会</span></figcaption>
+                </figure>
+                <figure class="memory-item">
+                  <button class="memory-btn" type="button" data-lightbox="assets/a111.jpg" aria-label="平本龍之介氏講演会（大阪・ダンドリオン）のチラシを拡大表示">
+                    <img src="assets/a112.jpg" alt="大阪・ダンドリオンでの平本龍之介氏講演会のチラシ" width="480" height="640" loading="lazy" />
+                  </button>
+                  <figcaption><span class="m-date">2019年5月19日</span><span class="m-name">平本龍之介氏講演会（大阪・ダンドリオン）</span></figcaption>
+                </figure>
+                <figure class="memory-item">
+                  <button class="memory-btn" type="button" data-lightbox="assets/a113.jpg" aria-label="熊本城ホール 講演会のチラシを拡大表示">
+                    <img src="assets/a114.jpg" alt="熊本城ホール講演会のチラシ" width="480" height="640" loading="lazy" />
+                  </button>
+                  <figcaption><span class="m-date">2019年2月23日</span><span class="m-name">熊本城ホール 講演会</span></figcaption>
+                </figure>
+                <figure class="memory-item">
+                  <button class="memory-btn" type="button" data-lightbox="assets/a115.jpg" aria-label="第26回香川手話フォーラムのチラシを拡大表示">
+                    <img src="assets/a116.jpg" alt="第26回香川手話フォーラムのチラシ" width="480" height="640" loading="lazy" />
+                  </button>
+                  <figcaption><span class="m-date">2019年2月17日</span><span class="m-name">第26回香川手話フォーラム</span></figcaption>
+                </figure>
+                <figure class="memory-item">
+                  <button class="memory-btn" type="button" data-lightbox="assets/a117.jpg" aria-label="リメンバー・矢掛 トークショーのチラシを拡大表示">
+                    <img src="assets/a118.jpg" alt="リメンバー・矢掛 トークショーのチラシ" width="480" height="640" loading="lazy" />
+                  </button>
+                  <figcaption><span class="m-date">2019年2月15日</span><span class="m-name">リメンバー・矢掛 トークショー</span></figcaption>
+                </figure>
+                <figure class="memory-item">
+                  <button class="memory-btn" type="button" data-lightbox="assets/a119.jpg" aria-label="川崎市ろう者協会 新春のつどいのチラシを拡大表示">
+                    <img src="assets/a120.jpg" alt="川崎市ろう者協会 新春のつどいのチラシ" width="480" height="640" loading="lazy" />
+                  </button>
+                  <figcaption><span class="m-date">2019年1月27日</span><span class="m-name">川崎市ろう者協会 新春のつどい</span></figcaption>
+                </figure>
+                <figure class="memory-item">
+                  <button class="memory-btn" type="button" data-lightbox="assets/a121.jpg" aria-label="矢掛町ぷち講演会「漫画家になるまでの道のり」のチラシを拡大表示">
+                    <img src="assets/a122.jpg" alt="矢掛町ぷち講演会「漫画家になるまでの道のり」のチラシ" width="480" height="640" loading="lazy" />
+                  </button>
+                  <figcaption><span class="m-date">2018年6月8日</span><span class="m-name">矢掛町ぷち講演会「漫画家になるまでの道のり」</span></figcaption>
+                </figure>
+                <figure class="memory-item">
+                  <button class="memory-btn" type="button" data-lightbox="assets/a123.jpg" aria-label="第40回川崎市ろう者大会（ひらもと氏サイン会）のチラシを拡大表示">
+                    <img src="assets/a124.jpg" alt="第40回川崎市ろう者大会のチラシ。「ひらもと氏サイン会」の案内入り" width="480" height="640" loading="lazy" />
+                  </button>
+                  <figcaption><span class="m-date">2017年7月30日</span><span class="m-name">第40回川崎市ろう者大会（ひらもと氏サイン会）</span></figcaption>
+                </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Contact ===== -->
+      <section class="block" id="contact">
+        <div class="wrap">
+          <div class="sec-head"><span class="no">10</span><h2>お問い合わせ</h2></div>
+          <div class="rule"></div>
+          <p class="sec-sub">
+            本のご購入、講演・取材のご依頼、イベントの申し込みなどは、こちらからご連絡ください。
+          </p>
+          <div class="contact-grid">
+            <div class="contact-item">
+              <div class="lbl">LINE</div>
+              <div class="val">@hiraryu</div>
+              <p>本の購入・イベントの申し込み・問い合わせに。LINE IDで検索してください。</p>
+              <button class="copy-btn" type="button" data-copy="@hiraryu">IDをコピー</button>
+            </div>
+            <div class="contact-item">
+              <div class="lbl">メール</div>
+              <div class="val"><a href="mailto:ryunosukehiramoto@yahoo.co.jp">ryunosukehiramoto@yahoo.co.jp</a></div>
+              <p>本の直接購入、講演のご依頼（記載事項は<a href="#lecture">講演のご依頼</a>をご覧ください）などはこちらへ。</p>
+              <button class="copy-btn" type="button" data-copy="ryunosukehiramoto@yahoo.co.jp">アドレスをコピー</button>
+            </div>
+            <div class="contact-item">
+              <div class="lbl">講演・取材のご依頼フォーム</div>
+              <div class="val"><a href="https://forms.gle/WF63EPcidAkvzJ9b7" target="_blank" rel="noopener">ご依頼フォームを開く</a></div>
+              <p>講演・取材のご依頼は、こちらのフォームからもご連絡いただけます。</p>
+            </div>
+            <div class="contact-item">
+              <div class="lbl">旧公式サイト</div>
+              <div class="val"><a href="https://www.hiraryu.net/" target="_blank" rel="noopener">hiraryu.net</a></div>
+              <p>これまでの公式サイト（Google Sites）。この新しいサイトへ引っ越し中です。</p>
+            </div>
+            <div class="contact-item">
+              <div class="lbl">Wikipedia</div>
+              <div class="val"><a href="https://ja.wikipedia.org/wiki/%E5%B9%B3%E6%9C%AC%E9%BE%8D%E4%B9%8B%E4%BB%8B" target="_blank" rel="noopener">Wikipedia「平本龍之介」</a></div>
+              <p>来歴や著書、受賞歴などをまとめていただいている、Wikipediaの紹介ページです。このサイトの自己紹介の素材にも使わせていただいています。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Event record ===== -->
+      <section class="block" id="record">
+        <div class="wrap">
+          <div class="sec-head"><span class="no">11</span><h2>イベントの記録</h2></div>
+          <div class="rule"></div>
+          <p class="sec-sub">
+            平本龍之介漫画家後援会が主催した講演会や、後援として参加したイベントの記録です。新しいものから順に並べています。いずれも終了していますが、記録として残しています。
+          </p>
+
+          <article class="event-card">
+            <div class="event-top"><span>後援会 後援イベント</span><span>主催：麺屋義</span></div>
+            <div class="event-info">
+              <h3>麺屋義 久留米初上陸 ラーメンイベント<span class="done-badge">終了</span></h3>
+              <p class="who">東京都西日暮里で、ろう者が経営する人気ラーメン店「麺屋義」が、久留米に初上陸したラーメンイベントです。このイベントの主催は麺屋義で、平本龍之介漫画家後援会は「後援」として参加しました。</p>
+              <dl class="facts">
+                <dt>日時</dt><dd>2022年10月10日（月・祝）　午前11時〜午後7時（※スープがなくなり次第終了）</dd>
+                <dt>会場</dt><dd>久留米シティプラザ 六角広場</dd>
+                <dt>ラーメン代</dt><dd>前売券 900円 ／ 当日券 1,000円</dd>
+              </dl>
+              <p class="speaker">
+                鯛（たい）と焼きあご（トビウオ）のラーメンが久留米で味わえた、1日限りのイベントでした。
+              </p>
+              <div class="org-line">
+                <span><span class="lbl">主催</span>麺屋義</span>
+                <span><span class="lbl">協力</span>モビカンらーめん</span>
+                <span><span class="lbl">後援</span>久留米市ろうあ協会 ／ 平本龍之介漫画家後援会</span>
+              </div>
+            </div>
+            <div class="flyers">
+              <h4>当時のチラシ</h4>
+              <p class="flyer-note">画像は軽量版で表示しています。タップすると高画質で拡大して見られます。</p>
+              <div class="flyer-grid">
+                <figure class="flyer-item">
+                  <button class="flyer-btn" type="button" data-lightbox="assets/a125.jpg" aria-label="麺屋義 久留米初上陸ラーメンイベントのチラシを拡大表示">
+                    <img src="assets/a126.jpg" alt="麺屋義 久留米初上陸ラーメンイベントのチラシ。白いスープのラーメンの写真と鯛の写真、「久留米に初上陸」の大きな赤い文字。令和4年10月10日、久留米シティプラザ六角広場" width="480" height="679" loading="lazy" />
+                  </button>
+                  <figcaption>チラシ</figcaption>
+                </figure>
+              </div>
+            </div>
+          </article>
+
+          <article class="event-card">
+            <div class="event-top"><span>後援会 主催講演会</span><span>協力：久留米市ろうあ協会</span></div>
+            <div class="event-info">
+              <h3>毛塚和義 講演会<span class="done-badge">終了</span></h3>
+              <p class="who">ろうプロレス「闘聾門JAPAN」を立ち上げ、人気ラーメン店「麺屋義」を営む毛塚和義さんが、久留米で語った講演会です。</p>
+              <dl class="facts">
+                <dt>日時</dt><dd>2022年7月17日（日）　開場 午後1時15分 ／ 開演 午後1時半〜午後4時</dd>
+                <dt>会場</dt><dd>久留米シティプラザ 中会議室</dd>
+                <dt>参加費</dt><dd>1,500円</dd>
+                <dt>定員</dt><dd>90名</dd>
+              </dl>
+              <div class="talks">
+                <div class="talk">
+                  <span class="t-no">講演 ①</span>
+                  <h4>闘聾門JAPANの波乱万丈物語</h4>
+                  <p>立ち上げの苦労から今後の目標までたくさん語ります！！</p>
+                </div>
+                <div class="talk">
+                  <span class="t-no">講演 ②</span>
+                  <h4>麺屋義ラーメンの山あり谷あり物語</h4>
+                  <p>人気ラーメン店になるまで苦労したことたくさん語ります！　ビックリ裏話も盛り沢山用意します！</p>
+                </div>
+              </div>
+              <p class="speaker">
+                <b>毛塚和義（けづか かずよし）</b> ― 昭和55年1月16日生まれ、千葉県松戸市出身／綾瀬ろう学校卒業。
+                闘聾門JAPAN代表。2006年11月11日、世界初のろうプロレス団体「闘聾門JAPAN」が誕生（現在は聾プロレス顧問）。
+                2016年に麺屋義オープン。「知識」と「技術」をもとに探求し、無化調で徹底的にこだわり抜いた一杯。
+                透き通ったキラキラの清湯スープが自慢で、現在は人気ラーメン店となる。
+              </p>
+              <div class="org-line">
+                <span><span class="lbl">主催</span>平本龍之介漫画家後援会</span>
+                <span><span class="lbl">協力</span>久留米市ろうあ協会</span>
+              </div>
+            </div>
+            <div class="flyers">
+              <h4>当時のチラシ</h4>
+              <p class="flyer-note">画像は軽量版で表示しています。タップすると高画質で拡大して見られます。</p>
+              <div class="flyer-grid">
+                <figure class="flyer-item">
+                  <button class="flyer-btn" type="button" data-lightbox="assets/a127.jpg" aria-label="講演会チラシ表面を拡大表示">
+                    <img src="assets/a128.jpg" alt="毛塚和義講演会チラシ表面。麺屋義の店先を背景に、丼と麺上げを持つ毛塚さんのイラストと、覆面レスラーのイラスト。7月17日（日）、久留米シティプラザ 中会議室" width="480" height="679" loading="lazy" />
+                  </button>
+                  <figcaption>チラシ（表）</figcaption>
+                </figure>
+                <figure class="flyer-item">
+                  <button class="flyer-btn" type="button" data-lightbox="assets/a129.jpg" aria-label="講演会チラシ裏面を拡大表示">
+                    <img src="assets/a130.jpg" alt="毛塚和義講演会チラシ裏面。毛塚さんのプロフィール、講演①②の内容、参加費と申し込み先の案内" width="480" height="679" loading="lazy" />
+                  </button>
+                  <figcaption>チラシ（裏）</figcaption>
+                </figure>
+              </div>
+            </div>
+          </article>
+
+          <article class="event-card">
+            <div class="event-top"><span>後援会 主催講演会</span><span>後援：久留米市ろうあ協会</span></div>
+            <div class="event-info">
+              <h3>松谷琢也 講演会<span class="done-badge">終了</span></h3>
+              <p class="who">デフ漫画家・映画監督の松谷琢也さんを迎えた講演会です。短編映画の特別上映もありました。</p>
+              <dl class="facts">
+                <dt>日時</dt><dd>2021年7月10日（土）　午後1時半〜午後4時半（受付 午後1時から）</dd>
+                <dt>会場</dt><dd>久留米シティプラザ 大会議室</dd>
+                <dt>参加費</dt><dd>前売券 大人1,000円 ／ 小人500円（小学生まで）　※当日券は＋500円</dd>
+              </dl>
+              <div class="talks">
+                <div class="talk">
+                  <span class="t-no">講演テーマ</span>
+                  <h4>漫画家になって30年あれこれ</h4>
+                  <p>1本20分の短編映画の特別上映つき（どんな映画かは当日のお楽しみ、とチラシで案内されました）。</p>
+                </div>
+              </div>
+              <p class="speaker">
+                <b>松谷琢也（まつたに たくや）</b> ― 1975年3月1日、奈良県橿原市生まれ。1990年、毎日中学生新聞で漫画家デビュー。
+                新聞、雑誌、会報などにマンガを掲載し、『聾デフ』『がんばれ石田くん』などの単行本をAmazonで発売中。
+                映画も作り、2008年から手話短編映画を作り続けています。
+              </p>
+              <div class="org-line">
+                <span><span class="lbl">主催</span>平本龍之介漫画家後援会</span>
+                <span><span class="lbl">後援</span>久留米市ろうあ協会</span>
+              </div>
+            </div>
+            <div class="flyers">
+              <h4>当時のチラシ</h4>
+              <p class="flyer-note">画像は軽量版で表示しています。タップすると高画質で拡大して見られます。</p>
+              <div class="flyer-grid">
+                <figure class="flyer-item">
+                  <button class="flyer-btn" type="button" data-lightbox="assets/a131.jpg" aria-label="松谷琢也講演会チラシ表面を拡大表示">
+                    <img src="assets/a132.jpg" alt="松谷琢也講演会チラシ表面。ベレー帽姿の松谷さんのイラストと、講演テーマ「漫画家になって30年あれこれ」の文字。令和3年7月10日（土）、久留米シティプラザ大会議室" width="480" height="679" loading="lazy" />
+                  </button>
+                  <figcaption>チラシ（表）</figcaption>
+                </figure>
+                <figure class="flyer-item">
+                  <button class="flyer-btn" type="button" data-lightbox="assets/a133.jpg" aria-label="松谷琢也講演会チラシ裏面を拡大表示">
+                    <img src="assets/a134.jpg" alt="松谷琢也講演会チラシ裏面。松谷さんの写真とプロフィール、久留米シティプラザのアクセスマップ" width="480" height="679" loading="lazy" />
+                  </button>
+                  <figcaption>チラシ（裏）</figcaption>
+                </figure>
+              </div>
+            </div>
+          </article>
+
+          <article class="event-card">
+            <div class="event-top"><span>後援会 主催講演会</span><span>日本手話による講演（通訳あり）</span></div>
+            <div class="event-info">
+              <h3>デフ講師ラーメシュ氏 講演会<span class="done-badge">終了</span></h3>
+              <p class="who">ネパールのデフ講師ラーメシュ氏による、日本手話での講演会です（通訳もありました）。</p>
+              <dl class="facts">
+                <dt>日時</dt><dd>2019年8月4日（日）　午後3時30分〜午後5時30分</dd>
+                <dt>会場</dt><dd>えーるピア久留米 210・211号室（久留米市諏訪野町1830-8）</dd>
+                <dt>定員</dt><dd>70名</dd>
+                <dt>参加費</dt><dd>お金はいりません。いらない文房具（鉛筆・ペン・ノート・ものさしなど）を持参　※ネパールのろう学校に寄付しました</dd>
+              </dl>
+              <div class="talks">
+                <div class="talk">
+                  <span class="t-no">講演</span>
+                  <h4>ヒマラヤ山脈に囲まれているネパールの文化を知ろう</h4>
+                  <p>ヒマラヤ山脈に囲まれたネパールの文化を、デフ講師ラーメシュ氏が日本手話で語った講演です。</p>
+                </div>
+              </div>
+              <div class="org-line">
+                <span><span class="lbl">主催</span>平本龍之介漫画家後援会</span>
+              </div>
+            </div>
+            <div class="flyers">
+              <h4>当時のチラシ</h4>
+              <p class="flyer-note">画像は軽量版で表示しています。タップすると高画質で拡大して見られます。</p>
+              <div class="flyer-grid">
+                <figure class="flyer-item">
+                  <button class="flyer-btn" type="button" data-lightbox="assets/a135.jpg" aria-label="ラーメシュ氏講演会チラシを拡大表示">
+                    <img src="assets/a136.jpg" alt="ラーメシュ氏講演会チラシ。ネパールの国旗とヒマラヤ山脈を背景に立つラーメシュ氏の写真と、「ヒマラヤ山脈に囲まれているネパールの文化を知ろう」の文字。2019年8月4日（日）、えーるピア久留米" width="480" height="679" loading="lazy" />
+                  </button>
+                  <figcaption>チラシ</figcaption>
+                </figure>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site">
+      <div class="wrap">
+        <div class="f-brand">平本龍之介 公式サイト</div>
+        <div>ろうの漫画家・平本龍之介の公式サイトです。後援会「平本龍之介漫画家後援会」が運営を支えています。</div>
+        <div class="f-links">
+          <a href="#profile">プロフィール</a>
+          <a href="#works">漫画</a>
+          <a href="#movie">映画・アニメ</a>
+          <a href="#activity">活動実績</a>
+          <a href="#lecture">講演のご依頼</a>
+          <a href="#shop">お買い物</a>
+          <a href="#eco">エココミ×コミカ</a>
+          <a href="#support">後援会・定期購読</a>
+          <a href="#koenkai">後援会</a>
+          <a href="#contact">お問い合わせ</a>
+          <a href="#record">イベントの記録</a>
+        </div>
+      </div>
+    </footer>
+
+    <dialog class="lightbox" id="lightbox" aria-label="チラシ拡大表示">
+      <img id="lightbox-img" alt="講演会チラシの拡大画像" />
+      <div class="close-row">
+        <button class="btn ghost" type="button" id="lightbox-close">閉じる</button>
+      </div>
+    </dialog>
+
+    <script>
+      (function () {
+        // Header shadow
+        var header = document.getElementById('site-header');
+        window.addEventListener('scroll', function () {
+          header.classList.toggle('scrolled', window.scrollY > 8);
+        }, { passive: true });
+
+        // Mobile nav
+        var toggle = document.getElementById('nav-toggle');
+        var nav = document.getElementById('main-nav');
+        toggle.addEventListener('click', function () {
+          var open = nav.classList.toggle('open');
+          toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        nav.addEventListener('click', function (e) {
+          if (e.target.tagName === 'A') {
+            nav.classList.remove('open');
+            toggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+
+        // Lightbox
+        var dlg = document.getElementById('lightbox');
+        var dlgImg = document.getElementById('lightbox-img');
+        document.querySelectorAll('[data-lightbox]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            dlgImg.src = btn.getAttribute('data-lightbox');
+            var thumb = btn.querySelector('img');
+            if (thumb && thumb.alt) dlgImg.alt = thumb.alt;
+            if (typeof dlg.showModal === 'function') dlg.showModal();
+          });
+        });
+        document.getElementById('lightbox-close').addEventListener('click', function () { dlg.close(); });
+        dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+
+        // Ecocomi manga panel viewer (1コマずつ表示)
+        (function () {
+          var img = document.getElementById('ecocomi-panel-img');
+          if (!img) return;
+          var prev = document.getElementById('ecocomi-prev');
+          var next = document.getElementById('ecocomi-next');
+          var count = document.getElementById('ecocomi-count');
+          var bar = document.getElementById('ecocomi-bar');
+          var TOTAL = 16, cur = 1;
+          function src(n) { return 'assets/manga-ecocomi-panel-' + (n < 10 ? '0' : '') + n + '.jpg'; }
+          // Preload ahead so swiping feels instant
+          [2, 3, 4].forEach(function (n) { var i = new Image(); i.src = src(n); });
+          function show(n) {
+            cur = Math.min(TOTAL, Math.max(1, n));
+            img.src = src(cur);
+            img.alt = '漫画『ひらもとの人生道 エコバッグ×コミュニケーションボード編』コマ' + cur + '（全16コマ）';
+            count.textContent = cur + ' / ' + TOTAL;
+            bar.style.width = (cur / TOTAL * 100) + '%';
+            prev.disabled = cur === 1;
+            next.disabled = cur === TOTAL;
+            var ahead = new Image(); ahead.src = src(Math.min(TOTAL, cur + 1));
+          }
+          prev.addEventListener('click', function () { show(cur - 1); });
+          next.addEventListener('click', function () { show(cur + 1); });
+          img.addEventListener('click', function () { if (cur < TOTAL) show(cur + 1); });
+          var startX = null;
+          img.addEventListener('touchstart', function (e) { startX = e.changedTouches[0].clientX; }, { passive: true });
+          img.addEventListener('touchend', function (e) {
+            if (startX === null) return;
+            var dx = e.changedTouches[0].clientX - startX;
+            if (dx < -40) show(cur + 1);
+            else if (dx > 40) show(cur - 1);
+            startX = null;
+          }, { passive: true });
+          show(1);
+        })();
+
+        // ComiCard manga panel viewer (1コマずつ表示)
+        (function () {
+          var img = document.getElementById('comica-panel-img');
+          if (!img) return;
+          var prev = document.getElementById('comica-prev');
+          var next = document.getElementById('comica-next');
+          var count = document.getElementById('comica-count');
+          var bar = document.getElementById('comica-bar');
+          var TOTAL = 4, cur = 1;
+          var alts = [
+            'お店に買い物したとき、マスクをしていて店員の話が分からない',
+            'う〜ん困った。どうしよう、どうしよう',
+            'こんなときはコミ×カード。財布からサッと出せるから便利だよ',
+            '相手と話ができたので、気持ちいい買い物ができました'
+          ];
+          function src(n) { return 'assets/manga-comica-panel-' + (n < 10 ? '0' : '') + n + '.png'; }
+          [2, 3, 4].forEach(function (n) { var i = new Image(); i.src = src(n); });
+          function show(n) {
+            cur = Math.min(TOTAL, Math.max(1, n));
+            img.src = src(cur);
+            img.alt = '漫画『コミ×カード』コマ' + cur + '（全4コマ）。' + alts[cur - 1];
+            count.textContent = cur + ' / ' + TOTAL;
+            bar.style.width = (cur / TOTAL * 100) + '%';
+            prev.disabled = cur === 1;
+            next.disabled = cur === TOTAL;
+            var ahead = new Image(); ahead.src = src(Math.min(TOTAL, cur + 1));
+          }
+          prev.addEventListener('click', function () { show(cur - 1); });
+          next.addEventListener('click', function () { show(cur + 1); });
+          img.addEventListener('click', function () { if (cur < TOTAL) show(cur + 1); });
+          var startX = null;
+          img.addEventListener('touchstart', function (e) { startX = e.changedTouches[0].clientX; }, { passive: true });
+          img.addEventListener('touchend', function (e) {
+            if (startX === null) return;
+            var dx = e.changedTouches[0].clientX - startX;
+            if (dx < -40) show(cur + 1);
+            else if (dx > 40) show(cur - 1);
+            startX = null;
+          }, { passive: true });
+          show(1);
+        })();
+
+        // Plan toggle
+        var paperBtn = document.getElementById('plan-paper');
+        var digitalBtn = document.getElementById('plan-digital');
+        var desc = document.getElementById('plan-desc');
+        var texts = {
+          paper: '紙版：印刷した漫画をご自宅へお届けします。手に取って読む、紙ならではの味わいがあります。',
+          digital: 'デジタル版：データでお届けします。スマートフォンやタブレットで、いつでもどこでも読めます。'
+        };
+        function setPlan(which) {
+          paperBtn.setAttribute('aria-pressed', which === 'paper' ? 'true' : 'false');
+          digitalBtn.setAttribute('aria-pressed', which === 'digital' ? 'true' : 'false');
+          desc.textContent = texts[which];
+        }
+        paperBtn.addEventListener('click', function () { setPlan('paper'); });
+        digitalBtn.addEventListener('click', function () { setPlan('digital'); });
+
+        // Copy buttons
+        document.querySelectorAll('[data-copy]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var text = btn.getAttribute('data-copy');
+            var done = function () {
+              var orig = btn.textContent;
+              btn.textContent = 'コピーしました';
+              setTimeout(function () { btn.textContent = orig; }, 1800);
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(text).then(done, done);
+            } else {
+              var ta = document.createElement('textarea');
+              ta.value = text; document.body.appendChild(ta);
+              ta.select();
+              try { document.execCommand('copy'); } catch (e) {}
+              document.body.removeChild(ta);
+              done();
+            }
+          });
+        });
+
+      })();
+    </script>
+  </body>
+</html>
