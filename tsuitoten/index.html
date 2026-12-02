@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="フリーのイラストレーター・瀧本信一の作品を集めた追悼展。パソコン書籍・雑誌の表紙絵を中心に、所蔵作品の一部を展示します。" />
+    <link rel="icon" href="data:," />
+    <title>追悼展 ― 瀧本信一 作品集</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --paper: #f6f3ec;
+        --paper-2: #efe9dd;
+        --card: #fffdf8;
+        --ink: #2c2924;
+        --ink-soft: #57534a;
+        --muted: #7d7668;
+        --line: #ddd4c2;
+        --line-strong: #c9bda2;
+        --accent: #8a3b2c;
+        --accent-soft: #f3e6e0;
+        --shadow: 0 10px 30px rgba(44, 41, 36, 0.10);
+        --radius: 10px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --paper: #1d1b18;
+          --paper-2: #24211d;
+          --card: #26231f;
+          --ink: #ece5d5;
+          --ink-soft: #c9c0ad;
+          --muted: #9d9482;
+          --line: #3d3830;
+          --line-strong: #57503f;
+          --accent: #d99a86;
+          --accent-soft: #33261f;
+          --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        * { transition: none !important; animation: none !important; }
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+        font-size: 16px;
+        line-height: 1.7;
+        -webkit-font-smoothing: antialiased;
+      }
+      img { display: block; max-width: 100%; }
+      a { color: var(--accent); }
+      button { font: inherit; cursor: pointer; }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.75rem; }
+
+      .wrap { width: min(1100px, 100% - 2rem); margin-inline: auto; }
+
+      /* ---------- Hero ---------- */
+      .hero { padding: 1.6rem 0 1.4rem; text-align: center; }
+      .hero .rule-top {
+        width: 56px; height: 1px; background: var(--line-strong); margin: 0 auto 0.9rem;
+      }
+      h1 {
+        font-family: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+        font-weight: 700;
+        font-size: clamp(1.65rem, 5vw, 2.35rem);
+        letter-spacing: 0.06em;
+        line-height: 1.3;
+        margin: 0 0 0.25rem;
+      }
+      h1 .sub {
+        display: block;
+        font-size: 0.52em;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        color: var(--ink-soft);
+        margin-top: 0.35rem;
+      }
+      .hero-photo {
+        margin: 1rem auto 0;
+        max-width: 400px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        padding: 6px;
+        box-shadow: var(--shadow);
+      }
+      .hero-photo img { width: 100%; height: auto; max-height: 300px; object-fit: cover; }
+      .hero-photo figcaption {
+        font-size: 0.78rem; color: var(--muted); padding: 0.4rem 0.25rem 0.1rem; text-align: center;
+      }
+      .greeting {
+        max-width: 38em; margin: 1rem auto 0; text-align: left;
+        color: var(--ink-soft); font-size: 0.95rem;
+      }
+      .greeting p { margin: 0 0 0.55em; }
+      .greeting .sign { text-align: right; color: var(--ink); }
+
+      nav.local {
+        margin-top: 1.1rem;
+        display: flex; flex-wrap: wrap; gap: 0.4rem; justify-content: center;
+      }
+      nav.local a {
+        display: inline-flex; align-items: center; min-height: 2.5rem;
+        padding: 0.2rem 0.85rem;
+        border: 1px solid var(--line-strong); border-radius: 999px;
+        color: var(--ink); text-decoration: none; font-size: 0.88rem;
+        background: var(--card);
+      }
+      nav.local a:hover, nav.local a:focus-visible { border-color: var(--accent); color: var(--accent); }
+
+      /* ---------- Sections ---------- */
+      section.block { padding: 1.5rem 0; border-top: 1px solid var(--line); }
+      .sec-head { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 0.95rem; }
+      .sec-head h2 {
+        font-family: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+        font-size: 1.28rem; font-weight: 700; letter-spacing: 0.08em; margin: 0;
+        white-space: nowrap;
+      }
+      .sec-head::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+      .about-grid { display: grid; gap: 1.1rem; }
+      @media (min-width: 760px) { .about-grid { grid-template-columns: 1.35fr 1fr; gap: 1.5rem; } }
+      .about-grid p { margin: 0 0 0.65em; color: var(--ink-soft); }
+      .about-grid p strong { color: var(--ink); }
+      dl.profile {
+        margin: 0; border: 1px solid var(--line); background: var(--card);
+        padding: 0.75rem 1rem; border-radius: var(--radius); align-self: start;
+      }
+      dl.profile div { display: grid; grid-template-columns: 5.5em 1fr; gap: 0.75rem; padding: 0.28rem 0; }
+      dl.profile div + div { border-top: 1px dashed var(--line); }
+      dl.profile dt { color: var(--muted); font-size: 0.88rem; }
+      dl.profile dd { margin: 0; font-size: 0.95rem; }
+
+      /* ---------- Words ---------- */
+      .words {
+        background: var(--paper-2);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: clamp(1.1rem, 3.5vw, 1.7rem);
+        text-align: center;
+      }
+      .words blockquote { margin: 0; }
+      .words .quote {
+        font-family: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+        font-size: clamp(1.3rem, 4.5vw, 1.85rem);
+        font-weight: 700; letter-spacing: 0.05em; line-height: 1.5; margin: 0;
+      }
+      .words .quote::before { content: "「"; color: var(--accent); }
+      .words .quote::after { content: "」"; color: var(--accent); }
+      .words p.note {
+        max-width: 36em; margin: 0.85rem auto 0; color: var(--ink-soft);
+        font-size: 0.92rem; text-align: left;
+      }
+
+      /* ---------- Gallery ---------- */
+      .gallery-note { color: var(--muted); font-size: 0.85rem; margin: 0 0 0.9rem; }
+      .part-head { display: flex; align-items: baseline; gap: 0.8rem; margin: 1.1rem 0 0.7rem; }
+      .part-head:first-of-type { margin-top: 0; }
+      .part-head h3 {
+        font-family: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+        font-size: 1.05rem; font-weight: 700; letter-spacing: 0.08em; margin: 0; white-space: nowrap;
+      }
+      .part-head .part-count { color: var(--muted); font-size: 0.8rem; }
+      .part-head::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+      .grid {
+        columns: 3; column-gap: 0.55rem;
+      }
+      @media (min-width: 700px) { .grid { columns: 5; column-gap: 0.65rem; } }
+      @media (min-width: 1020px) { .grid { columns: 6; } }
+      figure.work { margin: 0 0 0.9rem; break-inside: avoid; }
+      figure.work button.thumb {
+        display: block; width: 100%; padding: 4px; margin: 0;
+        background: var(--card); border: 1px solid var(--line); border-radius: 6px;
+        box-shadow: 0 2px 10px rgba(44, 41, 36, 0.06);
+        transition: border-color 0.18s ease, transform 0.18s ease;
+        min-height: 0;
+      }
+      figure.work button.thumb:hover, figure.work button.thumb:focus-visible {
+        border-color: var(--accent); transform: translateY(-2px);
+      }
+      figure.work button.thumb img {
+        width: 100%; height: auto; border-radius: 3px;
+        background: var(--paper-2);
+      }
+      figure.work figcaption {
+        padding-top: 0.3rem; font-size: 0.76rem; line-height: 1.45; color: var(--ink);
+        text-align: center; word-break: break-word;
+      }
+      figure.work figcaption:empty { display: none; }
+      .tap-hint { color: var(--muted); font-size: 0.8rem; text-align: center; margin-top: 0.15rem; }
+      .more-row { text-align: center; margin-top: 1rem; }
+      .more-btn {
+        padding: 0.55rem 1.6rem;
+        border: 1px solid var(--line-strong); border-radius: 999px;
+        background: var(--card); color: var(--ink); font-size: 0.95rem;
+      }
+      .more-btn:hover, .more-btn:focus-visible { border-color: var(--accent); color: var(--accent); }
+      .more-btn span { color: var(--muted); font-size: 0.85rem; margin-left: 0.35rem; }
+
+      .use-note {
+        text-align: center; color: var(--ink-soft); font-size: 1rem;
+        margin: 0; padding: 1.4rem 0 0.3rem;
+      }
+
+      /* ---------- Footer ---------- */
+      footer {
+        border-top: 1px solid var(--line);
+        padding: 1.4rem 0 1.7rem; margin-top: 0.2rem; text-align: center;
+      }
+      footer .to-official { font-size: 0.95rem; margin: 0 0 0.6rem; color: var(--ink-soft); }
+      footer .to-official a { font-weight: 700; }
+      footer .credit { color: var(--muted); font-size: 0.82rem; margin: 0; }
+
+      /* ---------- Lightbox ---------- */
+      dialog#lightbox {
+        border: none; padding: 0; background: transparent;
+        max-width: min(94vw, 860px); width: 100%;
+        max-height: 94dvh;
+      }
+      dialog#lightbox::backdrop { background: rgba(18, 16, 13, 0.88); }
+      .lb-card {
+        background: var(--card); border-radius: 12px; overflow: hidden;
+        display: flex; flex-direction: column; max-height: 94dvh;
+      }
+      .lb-media { background: #14120f; display: flex; align-items: center; justify-content: center; min-height: 0; }
+      .lb-media img { max-width: 100%; max-height: 68dvh; width: auto; height: auto; object-fit: contain; }
+      .lb-bar {
+        display: flex; align-items: center; gap: 0.5rem;
+        padding: 0.7rem 0.8rem; border-top: 1px solid var(--line);
+      }
+      .lb-caption { flex: 1; min-width: 0; text-align: center; font-size: 0.95rem; line-height: 1.55; }
+      .lb-caption .count { display: block; color: var(--muted); font-size: 0.78rem; letter-spacing: 0.08em; }
+      .lb-btn {
+        flex: none; width: 2.75rem; height: 2.75rem; min-height: 2.75rem;
+        display: inline-flex; align-items: center; justify-content: center;
+        border: 1px solid var(--line-strong); border-radius: 999px;
+        background: var(--paper); color: var(--ink); font-size: 1.15rem; line-height: 1;
+      }
+      .lb-btn:hover, .lb-btn:focus-visible { border-color: var(--accent); color: var(--accent); }
+      .lb-close-row { display: flex; justify-content: flex-end; padding: 0.5rem 0.5rem 0; background: var(--card); }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <!-- ===== トップ ===== -->
+      <header class="hero">
+        <div class="rule-top" aria-hidden="true"></div>
+        <h1>追悼展<span class="sub">― 瀧本信一 作品集 ―</span></h1>
+
+        <figure class="hero-photo">
+          <img src="assets/a001.jpg" width="1325" height="935"
+               alt="瀧本信一と、幼い頃の息子・平本龍之介のツーショット写真" />
+          <figcaption>瀧本信一と、幼い頃の息子・平本龍之介</figcaption>
+        </figure>
+
+        <div class="greeting">
+          <p>このページは、フリーのイラストレーターとして活動した父・瀧本信一の作品を集めた、小さな追悼展です。</p>
+          <p>父は、ゲーム・パソコン雑誌やパソコン書籍の表紙絵を数多く手がけ、47歳でこの世を去りました。残された作品を、父を知る方にも、初めて出会う方にも見ていただきたく、ここに展示します。</p>
+          <p class="sign">息子　平本龍之介</p>
+        </div>
+
+        <nav class="local" aria-label="ページ内メニュー">
+          <a href="#about">父について</a>
+          <a href="#words">父の言葉</a>
+          <a href="#gallery">作品ギャラリー</a>
+        </nav>
+      </header>
+
+      <!-- ===== 父について ===== -->
+      <section class="block" id="about" aria-labelledby="about-h">
+        <div class="sec-head"><h2 id="about-h">父について</h2></div>
+        <div class="about-grid">
+          <div>
+            <p><strong>瀧本信一</strong>は、熊本県荒尾市に生まれました。美術系の専門学校を経て、フリーのイラストレーターとして活動しました。</p>
+            <p>『ファミリーコンピュータMagazine』をはじめ、ゲーム・パソコン雑誌やパソコン書籍の表紙絵を数多く手がけました。家で黙々と仕事に向かう父の背中を、息子である私は見て育ちました。</p>
+            <p>父は47歳で逝去しました。父から絵を教わったことが、今の私の漫画家としての原点になっています。</p>
+          </div>
+          <dl class="profile">
+            <div><dt>名前</dt><dd>瀧本信一</dd></div>
+            <div><dt>出身</dt><dd>熊本県荒尾市</dd></div>
+            <div><dt>仕事</dt><dd>フリーのイラストレーター</dd></div>
+            <div><dt>主な仕事</dt><dd>『ファミリーコンピュータMagazine』など、ゲーム・パソコン雑誌、パソコン書籍の表紙絵</dd></div>
+            <div><dt>享年</dt><dd>47歳</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- ===== 父の言葉 ===== -->
+      <section class="block" id="words" aria-labelledby="words-h">
+        <div class="sec-head"><h2 id="words-h">父の言葉</h2></div>
+        <div class="words">
+          <blockquote>
+            <p class="quote">線は小さく描くな、大きく描け</p>
+          </blockquote>
+          <p class="note">絵を教わっていた頃、父が繰り返し言っていた言葉です。指導は厳しく、私の描いた絵を破られたこともありました。それでもこの言葉は、「自分を信じなさい」という意味だったのだと、今は受け取っています。漫画を描く今も、この言葉が背中を押してくれています。</p>
+        </div>
+      </section>
+
+      <!-- ===== 作品ギャラリー ===== -->
+      <section class="block" id="gallery" aria-labelledby="gallery-h">
+        <div class="sec-head"><h2 id="gallery-h">作品ギャラリー</h2></div>
+        <p class="gallery-note">所蔵作品298点のうち、身分証明書の写真1点を除く297点を掲載しています。他にもありますが見つけ次第追加します。前半は父が描いた絵そのもの、後半は表紙・挿絵の仕事です。画像をタップすると拡大表示できます。</p>
+        <div class="part-head"><h3>父の絵</h3><span class="part-count">32点</span></div>
+        <div class="grid" id="grid-art"></div>
+        <div class="part-head"><h3>表紙と挿絵の仕事</h3><span class="part-count">265点</span></div>
+        <div class="grid" id="grid-work"></div>
+        <div class="more-row" id="more-row">
+          <button type="button" class="more-btn" id="more-btn">もっと見る<span id="more-rest"></span></button>
+        </div>
+      </section>
+    </main>
+
+    <div class="wrap">
+      <p class="use-note">作品を使いたい方はご連絡ください</p>
+    </div>
+
+    <footer>
+      <div class="wrap">
+        <p class="to-official">息子・平本龍之介の活動はこちら ― <a href="https://hiraryu.net/" target="_blank" rel="noopener">平本龍之介 公式サイト（hiraryu.net）</a></p>
+        <p class="credit">追悼展 ― 瀧本信一 作品集</p>
+      </div>
+    </footer>
+
+    <!-- ===== 拡大表示 ===== -->
+    <dialog id="lightbox" aria-label="作品の拡大表示">
+      <div class="lb-card">
+        <div class="lb-close-row">
+          <button type="button" class="lb-btn" id="lb-close" aria-label="閉じる">×</button>
+        </div>
+        <div class="lb-media">
+          <img id="lb-img" src="assets/a002.jpg" alt="「CHAPLIN」と題された、チャップリンを描いた作品" />
+        </div>
+        <div class="lb-bar">
+          <button type="button" class="lb-btn" id="lb-prev" aria-label="前の作品">‹</button>
+          <div class="lb-caption">
+            <span id="lb-title"></span>
+            <span class="count" id="lb-count"></span>
+          </div>
+          <button type="button" class="lb-btn" id="lb-next" aria-label="次の作品">›</button>
+        </div>
+      </div>
+    </dialog>
+
+    <script>
+      // 作品データ（第1部「父の絵」32点＋第2部「表紙と挿絵の仕事」265点。拡大表示は通し番号）
+      var ART = [
+        { file: "art-01", caption: "CHAPLIN", alt: "「CHAPLIN」と題された、チャップリンを描いた作品" },
+        { file: "art-02", caption: "三人の男の子", alt: "「三人の男の子」と題された、三人の少年を描いた作品" },
+        { file: "art-03", caption: "月と二人", alt: "「月と二人」と題された作品" },
+        { file: "art-04", caption: "役者絵", alt: "「役者絵」と題された作品" },
+        { file: "art-05", caption: "日本の虚妄", alt: "「日本の虚妄」と題された、日本列島を赤と黒で描いた作品" },
+        { file: "art-06", caption: "土偶 ― 神々のふるさと", alt: "「土偶 ― 神々のふるさと」と題された、土偶を描いた作品" },
+        { file: "art-07", caption: "貝のデッサン", alt: "貝を描いたデッサン" },
+        { file: "art-08", caption: "椅子のデッサン", alt: "椅子を描いたデッサン" },
+        { file: "art-09", caption: "LOVE IN COLOR", alt: "「LOVE IN COLOR」と題された作品" },
+        { file: "art-10", caption: "蝶の文様", alt: "「蝶の文様」と題された、蝶の文様を描いた作品" },
+        { file: "art-11", caption: "Natural", alt: "「Natural」と題された作品" },
+        { file: "art-12", caption: "", alt: "青いドットの海に蝶の輪郭を描いた作品" },
+        { file: "art-13", caption: "", alt: "色とりどりの立方体を組み合わせた幾何学的な作品" },
+        { file: "art-14", caption: "", alt: "緑と赤で大きく形を描いた抽象画" },
+        { file: "art-15", caption: "", alt: "額に入った、青と緑のグラデーションで顔を描いた作品" },
+        { file: "art-16", caption: "PHOTO", alt: "「PHOTO」と題された作品" },
+        { file: "art-17", caption: "日本の名刀", alt: "「日本の名刀」と題された、日本刀を描いた作品" },
+        { file: "art-18", caption: "ドット絵のサンタクロース", alt: "ドット絵で描かれたサンタクロース" },
+        { file: "art-19", caption: "日本の虚妄", alt: "「日本の虚妄」と題された、日本列島を赤と黒で描いた作品" },
+        { file: "art-20", caption: "", alt: "モノクロで人物像を描いたデッサン" },
+        { file: "art-21", caption: "", alt: "花を線画で描いた下絵の作品" },
+        { file: "art-22", caption: "", alt: "花と斜線の文様を繰り返し描いた作品" },
+        { file: "art-23", caption: "", alt: "スーツ姿の男性がシャツを開けて胸のマークを見せるイラスト" },
+        { file: "art-24", caption: "", alt: "色のグラデーションの帯を並べた「Graduation」の作品" },
+        { file: "art-25", caption: "役者絵", alt: "「役者絵」と題された作品" },
+        { file: "art-26", caption: "LOVE IN COLOR", alt: "「LOVE IN COLOR」と題された作品" },
+        { file: "art-27", caption: "日本の虚妄", alt: "「日本の虚妄」と題された、日本列島を赤と黒で描いた作品" },
+        { file: "art-28", caption: "椅子のデッサン", alt: "椅子を描いたデッサン" },
+        { file: "art-29", caption: "", alt: "緑と紫で大きく形を描いた抽象画" },
+        { file: "art-30", caption: "", alt: "文様を線画で描いた下絵の作品" },
+        { file: "art-31", caption: "", alt: "ピンクと黄色のストライプの文様の作品" },
+        { file: "art-32", caption: "貝のデッサン", alt: "貝を描いたデッサン" }
+      ];
+      var JOB = [
+        { file: "work2-01", caption: "週刊FM", alt: "「週刊FM」の表紙" },
+        { file: "work2-02", caption: "週刊FM", alt: "「週刊FM」の表紙" },
+        { file: "work2-03", caption: "週刊FM", alt: "「週刊FM」の表紙" },
+        { file: "work2-04", caption: "週刊FM", alt: "「週刊FM」の表紙" },
+        { file: "work2-12", caption: "週刊FM", alt: "「週刊FM」の表紙" },
+        { file: "work2-13", caption: "週刊FM", alt: "「週刊FM」の表紙" },
+        { file: "work2-14", caption: "週刊FM", alt: "「週刊FM」の表紙" },
+        { file: "work2-15", caption: "週刊FM", alt: "「週刊FM」の表紙" },
+        { file: "work2-16", caption: "週刊FM", alt: "「週刊FM」の表紙" },
+        { file: "work2-17", caption: "週刊FM", alt: "「週刊FM」の表紙" },
+        { file: "work2-18", caption: "週刊FM", alt: "「週刊FM」の表紙" },
+        { file: "work2-19", caption: "週刊FM", alt: "「週刊FM」の表紙" },
+        { file: "work2-20", caption: "週刊FM", alt: "「週刊FM」の表紙" },
+        { file: "work2-21", caption: "週刊FM", alt: "「週刊FM」の表紙" },
+        { file: "work2-05", caption: "GAME BOY Magazine", alt: "「GAME BOY Magazine」の表紙" },
+        { file: "work2-06", caption: "GAME BOY Magazine", alt: "「GAME BOY Magazine」の表紙" },
+        { file: "work2-22", caption: "GAME BOY Magazine", alt: "「GAME BOY Magazine」の表紙" },
+        { file: "work2-23", caption: "GAME BOY Magazine", alt: "「GAME BOY Magazine」の表紙" },
+        { file: "work2-24", caption: "GAME BOY Magazine", alt: "「GAME BOY Magazine」の表紙" },
+        { file: "work2-25", caption: "GAME BOY Magazine", alt: "「GAME BOY Magazine」の表紙" },
+        { file: "work2-26", caption: "GAME BOY Magazine", alt: "「GAME BOY Magazine」の表紙" },
+        { file: "work2-27", caption: "GAME BOY Magazine", alt: "「GAME BOY Magazine」の表紙" },
+        { file: "work2-28", caption: "GAME BOY Magazine", alt: "「GAME BOY Magazine」の表紙" },
+        { file: "work2-29", caption: "GAME BOY Magazine", alt: "「GAME BOY Magazine」の表紙" },
+        { file: "work2-30", caption: "GAME BOY Magazine", alt: "「GAME BOY Magazine」の表紙" },
+        { file: "work2-31", caption: "GAME BOY Magazine", alt: "「GAME BOY Magazine」の表紙" },
+        { file: "work2-07", caption: "テクノポリス", alt: "「テクノポリス」の表紙" },
+        { file: "work2-32", caption: "テクノポリス", alt: "「テクノポリス」の表紙" },
+        { file: "work2-08", caption: "THE VOICE（雑誌イラスト）", alt: "雑誌「THE VOICE」に掲載されたイラスト" },
+        { file: "work2-33", caption: "THE VOICE（雑誌イラスト）", alt: "雑誌「THE VOICE」に掲載されたイラスト" },
+        { file: "work2-34", caption: "THE VOICE（雑誌イラスト）", alt: "雑誌「THE VOICE」に掲載されたイラスト" },
+        { file: "work2-09", caption: "小学生のおかあさん", alt: "「小学生のおかあさん」の表紙" },
+        { file: "work2-35", caption: "小学生のおかあさん", alt: "「小学生のおかあさん」の表紙" },
+        { file: "work2-36", caption: "小学生のおかあさん", alt: "「小学生のおかあさん」の表紙" },
+        { file: "work2-37", caption: "雑誌イラスト", alt: "雑誌に掲載されたイラスト" },
+        { file: "work2-10", caption: "はじめてのロータス1-2-3", alt: "「はじめてのロータス1-2-3」の表紙" },
+        { file: "work2-11", caption: "エメラルドドラゴン ガイドブック", alt: "「エメラルドドラゴン ガイドブック」の表紙" },
+        { file: "work2-38", caption: "はじめてのMacintosh", alt: "「はじめてのMacintosh」の表紙" },
+        { file: "work2-39", caption: "TeX for WINDOWS トータルガイド", alt: "「TeX for WINDOWS トータルガイド」の表紙" },
+        { file: "work2-40", caption: "FreeBSD入門キット", alt: "「FreeBSD入門キット」の表紙" },
+        { file: "work2-41", caption: "一太郎Ver.4 パーフェクトマスター", alt: "「一太郎Ver.4 パーフェクトマスター」の表紙" },
+        { file: "work2-42", caption: "はじめてのExcel4.0", alt: "「はじめてのExcel4.0」の表紙" },
+        { file: "work2-43", caption: "日本一わかりやすいパソコン入門", alt: "「日本一わかりやすいパソコン入門」の表紙" },
+        { file: "work2-44", caption: "ファミコンブームが崩壊する日", alt: "「ファミコンブームが崩壊する日」の表紙" },
+        { file: "work2-45", caption: "大戦略II'90 ガイドブック", alt: "「大戦略II'90 ガイドブック」の表紙" },
+        { file: "work2-46", caption: "ダンジョンマスター ガイドブック", alt: "「ダンジョンマスター ガイドブック」の表紙" },
+        { file: "work2-47", caption: "ロードモナーク ガイドブック", alt: "「ロードモナーク ガイドブック」の表紙" }
+      ];
+      // 追加分（work2-48〜work2-265）は番号順に続ける。表紙に書名が印刷されているためキャプションは付けない
+      for (var n = 48; n <= 265; n++) {
+        JOB.push({ file: "work2-" + n, caption: "", alt: "表紙・挿絵の仕事の作品" });
+      }
+      var WORKS = ART.concat(JOB);
+
+      function renderGrid(gridId, list, offset) {
+        var grid = document.getElementById(gridId);
+        list.forEach(function (w, j) {
+          var i = offset + j;
+          var fig = document.createElement("figure");
+          fig.className = "work";
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "thumb";
+          btn.setAttribute("aria-label", (w.caption ? w.caption + " を拡大表示" : "作品を拡大表示"));
+          var img = document.createElement("img");
+          img.src = "assets/thumbs/" + w.file + ".jpg";
+          img.alt = w.alt;
+          img.loading = "lazy";
+          img.decoding = "async";
+          // サムネイル実寸（横長の作品は 400x300、それ以外は 400x533）
+          var isLandscape = (w.file === "art-07" || w.file === "art-10" || w.file === "art-14" || w.file === "art-19" || w.file === "art-22" || w.file === "art-27" || w.file === "work2-08" || w.file === "work2-34" || w.file === "work2-41" || w.file === "work2-243" || w.file === "work2-265");
+          img.width = 400;
+          img.height = isLandscape ? 300 : 533;
+          btn.appendChild(img);
+          btn.addEventListener("click", function () { openLightbox(i); });
+          var cap = document.createElement("figcaption");
+          cap.textContent = w.caption;
+          fig.appendChild(btn);
+          fig.appendChild(cap);
+          grid.appendChild(fig);
+        });
+      }
+      renderGrid("grid-art", ART, 0);
+
+      // 第2部は60点ずつ段階表示する（開いたときの読み込みを軽くするため）
+      var JOB_BATCH = 60;
+      var jobShown = 0;
+      var moreRow = document.getElementById("more-row");
+      var moreBtn = document.getElementById("more-btn");
+      var moreRest = document.getElementById("more-rest");
+      function renderMoreJobs() {
+        var next = JOB.slice(jobShown, jobShown + JOB_BATCH);
+        renderGrid("grid-work", next, ART.length + jobShown);
+        jobShown += next.length;
+        var rest = JOB.length - jobShown;
+        if (rest <= 0) { moreRow.style.display = "none"; }
+        else { moreRest.textContent = "（残り " + rest + " 点）"; }
+      }
+      moreBtn.addEventListener("click", renderMoreJobs);
+      renderMoreJobs();
+
+      var dialog = document.getElementById("lightbox");
+      var lbImg = document.getElementById("lb-img");
+      var lbTitle = document.getElementById("lb-title");
+      var lbCount = document.getElementById("lb-count");
+      var current = 0;
+      var lastFocus = null;
+
+      function show(i) {
+        current = (i + WORKS.length) % WORKS.length;
+        var w = WORKS[current];
+        lbImg.src = "assets/works/" + w.file + ".jpg";
+        lbImg.alt = w.alt;
+        lbTitle.textContent = w.caption || "（無題）";
+        lbCount.textContent = (current + 1) + " / " + WORKS.length;
+      }
+      function openLightbox(i) {
+        lastFocus = document.activeElement;
+        show(i);
+        if (typeof dialog.showModal === "function") { dialog.showModal(); }
+        else { dialog.setAttribute("open", ""); }
+        document.getElementById("lb-close").focus();
+      }
+      function closeLightbox() {
+        if (dialog.open) { dialog.close(); }
+        if (lastFocus && lastFocus.focus) { lastFocus.focus(); }
+      }
+      document.getElementById("lb-close").addEventListener("click", closeLightbox);
+      document.getElementById("lb-prev").addEventListener("click", function () { show(current - 1); });
+      document.getElementById("lb-next").addEventListener("click", function () { show(current + 1); });
+      dialog.addEventListener("click", function (e) { if (e.target === dialog) { closeLightbox(); } });
+      document.addEventListener("keydown", function (e) {
+        if (!dialog.open) { return; }
+        if (e.key === "ArrowLeft") { show(current - 1); }
+        if (e.key === "ArrowRight") { show(current + 1); }
+      });
+      // Touch swipe in lightbox
+      var touchX = null;
+      dialog.addEventListener("touchstart", function (e) { touchX = e.changedTouches[0].clientX; }, { passive: true });
+      dialog.addEventListener("touchend", function (e) {
+        if (touchX === null) { return; }
+        var dx = e.changedTouches[0].clientX - touchX;
+        if (Math.abs(dx) > 48) { show(current + (dx < 0 ? 1 : -1)); }
+        touchX = null;
+      }, { passive: true });
+    </script>
+  </body>
+</html>
