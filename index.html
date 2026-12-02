@@ -644,6 +644,19 @@
 
       /* ---------- koenkai (supporters' page) ---------- */
       .koenkai-lead { max-width: 46em; }
+      .tsuitoten-banner {
+        margin-top: 22px; background: var(--paper-2); border: 1px solid var(--line);
+        border-top: 3px solid var(--gold); border-radius: 10px;
+        padding: 14px 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px;
+      }
+      .tsuitoten-banner .t-title {
+        font-family: "Shippori Mincho B1", serif; font-weight: 800; font-size: 1.05rem;
+        color: var(--ink); text-decoration: none; white-space: nowrap;
+      }
+      .tsuitoten-banner .t-title:hover { text-decoration: underline; }
+      .tsuitoten-banner .t-desc { font-size: 0.92rem; color: var(--ink-soft); margin: 0; flex: 1 1 280px; }
+      .tsuitoten-banner .t-link { font-weight: 900; font-size: 0.9rem; white-space: nowrap; text-decoration: none; }
+      .tsuitoten-banner .t-link:hover { text-decoration: underline; }
       .sns-list { list-style: none; margin: 0 0 8px; padding: 0; border-top: 1px solid var(--line); }
       .sns-list li { display: grid; grid-template-columns: 8.5em 1fr auto; gap: 4px 16px; align-items: center; padding: 13px 4px; border-bottom: 1px solid var(--line); }
       .sns-list .sns-name { font-weight: 900; color: var(--indigo); font-size: 0.95rem; }
@@ -2118,6 +2131,12 @@
                 <p>平本が各地で講演してきた歩みを、チラシと一緒に残しています。下の「思い出のチラシ」は、新しいものから順に並べた記録です。</p>
               </div>
             </div>
+          </div>
+
+          <div class="tsuitoten-banner">
+            <a class="t-title" href="https://hiraryu.net/tsuitoten/" target="_blank" rel="noopener">父・瀧本信一 追悼展</a>
+            <p class="t-desc">イラストレーターだった父の作品297点を公開しています。</p>
+            <a class="t-link" href="https://hiraryu.net/tsuitoten/" target="_blank" rel="noopener">追悼展を見る →</a>
           </div>
 
           <h3 class="memory-head">連絡先・SNS</h3>
