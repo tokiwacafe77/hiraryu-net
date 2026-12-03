@@ -306,8 +306,8 @@
       <!-- ===== 作品ギャラリー ===== -->
       <section class="block" id="gallery" aria-labelledby="gallery-h">
         <div class="sec-head"><h2 id="gallery-h">作品ギャラリー</h2></div>
-        <p class="gallery-note">所蔵作品297点を掲載しています。他にもありますが見つけ次第追加します。前半は父が描いた絵そのもの、後半は表紙・挿絵の仕事です。画像をタップすると拡大表示できます。</p>
-        <div class="part-head"><h3>父の絵</h3><span class="part-count">32点</span></div>
+        <p class="gallery-note">所蔵作品293点を掲載しています。他にもありますが見つけ次第追加します。前半は父が描いた絵そのもの、後半は表紙・挿絵の仕事です。画像をタップすると拡大表示できます。</p>
+        <div class="part-head"><h3>父の絵</h3><span class="part-count">28点</span></div>
         <div class="grid" id="grid-art"></div>
         <div class="part-head"><h3>表紙と挿絵の仕事</h3><span class="part-count">265点</span></div>
         <div class="grid" id="grid-work"></div>
@@ -349,7 +349,7 @@
     </dialog>
 
     <script>
-      // 作品データ（第1部「父の絵」32点＋第2部「表紙と挿絵の仕事」265点。拡大表示は通し番号）
+      // 作品データ（第1部「父の絵」28点＋第2部「表紙と挿絵の仕事」265点。拡大表示は通し番号）
       var ART = [
         { file: "art-01", caption: "CHAPLIN", alt: "「CHAPLIN」と題された、チャップリンを描いた作品" },
         { file: "art-02", caption: "三人の男の子", alt: "「三人の男の子」と題された、三人の少年を描いた作品" },
@@ -369,15 +369,11 @@
         { file: "art-16", caption: "PHOTO", alt: "「PHOTO」と題された作品" },
         { file: "art-17", caption: "日本の名刀", alt: "「日本の名刀」と題された、日本刀を描いた作品" },
         { file: "art-18", caption: "ドット絵のサンタクロース", alt: "ドット絵で描かれたサンタクロース" },
-        { file: "art-19", caption: "日本の虚妄", alt: "「日本の虚妄」と題された、日本列島を赤と黒で描いた作品" },
         { file: "art-20", caption: "", alt: "モノクロで人物像を描いたデッサン" },
         { file: "art-21", caption: "", alt: "花を線画で描いた下絵の作品" },
         { file: "art-22", caption: "", alt: "花と斜線の文様を繰り返し描いた作品" },
         { file: "art-23", caption: "", alt: "スーツ姿の男性がシャツを開けて胸のマークを見せるイラスト" },
         { file: "art-24", caption: "", alt: "色のグラデーションの帯を並べた「Graduation」の作品" },
-        { file: "art-25", caption: "役者絵", alt: "「役者絵」と題された作品" },
-        { file: "art-26", caption: "LOVE IN COLOR", alt: "「LOVE IN COLOR」と題された作品" },
-        { file: "art-27", caption: "日本の虚妄", alt: "「日本の虚妄」と題された、日本列島を赤と黒で描いた作品" },
         { file: "art-28", caption: "椅子のデッサン", alt: "椅子を描いたデッサン" },
         { file: "art-29", caption: "", alt: "緑と紫で大きく形を描いた抽象画" },
         { file: "art-30", caption: "", alt: "文様を線画で描いた下絵の作品" },
@@ -455,7 +451,7 @@
           img.loading = "lazy";
           img.decoding = "async";
           // サムネイル実寸（横長の作品は 400x300、それ以外は 400x533）
-          var isLandscape = (w.file === "art-07" || w.file === "art-10" || w.file === "art-14" || w.file === "art-19" || w.file === "art-22" || w.file === "art-27" || w.file === "work2-08" || w.file === "work2-34" || w.file === "work2-41" || w.file === "work2-243" || w.file === "work2-265");
+          var isLandscape = (w.file === "art-07" || w.file === "art-10" || w.file === "art-14" || w.file === "art-22" || w.file === "work2-08" || w.file === "work2-34" || w.file === "work2-41" || w.file === "work2-243" || w.file === "work2-265");
           img.width = 400;
           img.height = isLandscape ? 300 : 533;
           btn.appendChild(img);
