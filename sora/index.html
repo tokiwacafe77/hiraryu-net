@@ -1,0 +1,761 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>河合曽良 — 芭蕉と歩いた俳人の記録</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Noto+Serif+JP:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+  body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+
+  :root{
+    --bg:#f4f1e8;
+    --bg-soft:#ece7d8;
+    --surface:#fdfcf8;
+    --ink:#1c2433;
+    --ink-soft:#4a5468;
+    --line:#d8d0ba;
+    --accent:#9c3a2b;
+    --accent-soft:#f3e2dc;
+    --indigo:#2e4057;
+    --gold:#8a6d2f;
+    --shadow:0 10px 30px rgba(28,36,51,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#12161f;
+      --bg-soft:#1a202e;
+      --surface:#1d2432;
+      --ink:#ece7d8;
+      --ink-soft:#b6bdcb;
+      --line:#39445a;
+      --accent:#e08a76;
+      --accent-soft:#3a2a26;
+      --indigo:#9db4d0;
+      --gold:#c9a86a;
+      --shadow:0 10px 30px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;
+    line-height:1.9;
+    font-size:16.5px;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:"Shippori Mincho","Noto Serif JP",serif;line-height:1.45;margin:0}
+  p{margin:0}
+  a{color:var(--indigo)}
+  img{display:block;max-width:100%}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+
+  /* ---------- hero ---------- */
+  .hero{
+    background:linear-gradient(160deg, var(--indigo) 0%, #1c2433 78%);
+    color:#f2eee1;
+    padding:52px 0 44px;
+  }
+  @media (prefers-color-scheme: dark){
+    .hero{background:linear-gradient(160deg,#232f44 0%,#12161f 80%)}
+  }
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center}
+  .hero .seal{
+    display:inline-block;border:1.5px solid rgba(242,238,225,.55);color:#f2eee1;
+    padding:2px 12px;font-size:.82rem;letter-spacing:.18em;margin-bottom:18px;border-radius:2px;
+  }
+  .hero h1{font-size:clamp(2.6rem,7vw,4.2rem);font-weight:800;letter-spacing:.06em}
+  .hero .reading{font-size:1rem;letter-spacing:.3em;opacity:.85;margin-top:4px}
+  .hero .lead{margin-top:20px;font-size:1.06rem;line-height:2;max-width:34em}
+  .hero .lead strong{color:#eec27f;font-weight:700}
+  .hero figure{margin:0;max-width:250px;justify-self:end;width:100%}
+  .hero figure img{border-radius:6px;box-shadow:0 18px 44px rgba(0,0,0,.4);width:100%;height:auto;cursor:zoom-in}
+  .hero figcaption{font-size:.82rem;opacity:.8;margin-top:10px;line-height:1.7}
+
+  /* ---------- nav ---------- */
+  nav.toc{
+    position:sticky;top:0;z-index:20;background:color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+  }
+  nav.toc .wrap{display:flex;flex-wrap:wrap;gap:6px;padding-top:8px;padding-bottom:8px}
+  nav.toc a{
+    flex:0 0 auto;text-decoration:none;color:var(--ink);font-size:.92rem;font-weight:600;
+    padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);
+    min-height:2.25rem;display:inline-flex;align-items:center;
+  }
+  nav.toc a:hover{border-color:var(--accent);color:var(--accent)}
+
+  /* ---------- sections ---------- */
+  section{padding:56px 0 8px}
+  .sec-head{margin-bottom:26px}
+  .sec-head .no{color:var(--accent);font-weight:700;letter-spacing:.25em;font-size:.85rem}
+  .sec-head h2{font-size:clamp(1.55rem,4.5vw,2.15rem);font-weight:800;margin-top:6px}
+  .sec-head p{color:var(--ink-soft);margin-top:10px;max-width:46em}
+
+  .facts{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:26px 0;
+  }
+  .fact{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px 20px}
+  .fact dt{font-size:.82rem;color:var(--accent);font-weight:700;letter-spacing:.08em}
+  .fact dd{margin:6px 0 0;font-size:1.02rem;line-height:1.8}
+  dl.facts{margin:26px 0}
+
+  .haiku{
+    background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);
+    border-radius:8px;padding:28px 26px;margin:30px 0;text-align:center;box-shadow:var(--shadow);
+  }
+  .haiku .verse{font-family:"Shippori Mincho",serif;font-size:clamp(1.25rem,4.5vw,1.7rem);font-weight:700;letter-spacing:.08em;line-height:1.8}
+  .haiku .note{color:var(--ink-soft);font-size:.92rem;margin-top:12px;text-align:left;max-width:40em;margin-left:auto;margin-right:auto}
+  .prose p{margin-bottom:1.1em;max-width:46em}
+  .prose p:last-child{margin-bottom:0}
+
+  /* chapter cards */
+  .chapter{
+    display:grid;grid-template-columns:148px 1fr;gap:22px;align-items:start;
+    background:var(--surface);border:1px solid var(--line);border-radius:10px;
+    padding:20px 22px;margin-bottom:16px;box-shadow:var(--shadow);
+  }
+  .chapter figure{margin:0}
+  .chapter figure img{border-radius:6px;width:100%;height:196px;object-fit:contain;background:var(--bg-soft);cursor:zoom-in}
+  .chapter figcaption{font-size:.8rem;color:var(--ink-soft);margin-top:8px;line-height:1.6}
+  .chapter h3{font-size:1.28rem;font-weight:800}
+  .chapter h3 .ch-no{color:var(--accent);margin-right:.5em;font-size:.95rem;letter-spacing:.1em}
+  .chapter .body{margin-top:10px;color:var(--ink)}
+  .chapter .body p{margin-bottom:.9em}
+  .chapter .body p:last-child{margin-bottom:0}
+
+  /* photo grids */
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .grid figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  .grid figure img{width:100%;height:190px;object-fit:contain;background:var(--bg-soft);cursor:zoom-in}
+  .grid figcaption{font-size:.82rem;color:var(--ink-soft);padding:10px 12px 12px;line-height:1.65}
+  .grid figcaption b{color:var(--ink);display:block;font-size:.9rem;margin-bottom:2px}
+  .wide-fig{margin:0 auto 20px;max-width:300px;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:var(--shadow)}
+  .wide-fig img{width:100%;height:280px;object-fit:contain;background:var(--bg-soft);cursor:zoom-in}
+  .hint{font-size:.85rem;color:var(--ink-soft);margin-top:14px}
+  .hint::before{content:"※ "}
+  .wide-fig figcaption{font-size:.85rem;color:var(--ink-soft);padding:12px 16px 14px;line-height:1.7}
+  .wide-fig figcaption b{color:var(--ink)}
+
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:8px}
+  .duo .essay{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:24px;box-shadow:var(--shadow)}
+  .duo .essay h3{font-size:1.2rem;font-weight:800;margin-bottom:4px}
+  .duo .essay .author{color:var(--accent);font-weight:700;font-size:.9rem;margin-bottom:12px}
+  .duo .essay p{font-size:.98rem}
+
+  .callout{
+    background:var(--accent-soft);border:1px solid var(--line);border-radius:10px;padding:24px 26px;margin:26px 0;
+  }
+  .callout h3{font-size:1.15rem;margin-bottom:10px}
+  .callout p{max-width:46em}
+
+  .notice{
+    border:1.5px dashed var(--gold);border-radius:10px;padding:20px 24px;margin:26px 0;background:var(--surface);
+  }
+  .notice h3{font-size:1.05rem;color:var(--gold);margin-bottom:8px}
+  .notice p{font-size:.95rem}
+
+  footer{margin-top:64px;border-top:1px solid var(--line);background:var(--bg-soft);padding:34px 0 44px}
+  footer .src{font-size:.9rem;color:var(--ink-soft);max-width:48em}
+  footer .src b{color:var(--ink)}
+  footer ul{margin:8px 0 0;padding-left:1.2em}
+  footer li{margin-bottom:4px}
+
+  /* lightbox */
+  dialog#lb{border:none;padding:0;background:transparent;max-width:96vw;max-height:94vh}
+  dialog#lb::backdrop{background:rgba(10,12,18,.88)}
+  dialog#lb img{max-width:96vw;max-height:88vh;width:auto;height:auto;border-radius:6px;margin:0 auto}
+  dialog#lb .lb-cap{color:#f2eee1;text-align:center;font-size:.9rem;padding:10px 16px 4px;line-height:1.6}
+  dialog#lb button{
+    display:block;margin:8px auto 0;background:#f2eee1;color:#1c2433;border:none;border-radius:999px;
+    padding:8px 26px;font-family:inherit;font-weight:700;cursor:pointer;font-size:.95rem;
+  }
+
+  @media (max-width:960px){
+    .grid{grid-template-columns:repeat(3,1fr)}
+  }
+  @media (max-width:760px){
+    .hero-grid{grid-template-columns:1fr}
+    .hero figure{justify-self:center}
+    .chapter{grid-template-columns:104px 1fr;gap:14px;padding:16px}
+    .chapter figure img{height:138px}
+    .grid{grid-template-columns:repeat(2,1fr);gap:10px}
+    .grid figure img{height:168px}
+    .wide-fig img{height:250px}
+    .duo{grid-template-columns:1fr}
+    section{padding-top:44px}
+    body{font-size:16px}
+  }
+  /* ---------- yomidoku (reading guide) ---------- */
+  .subsec{margin:38px 0 0}
+  .subsec:first-of-type{margin-top:8px}
+  .subsec>h3{
+    font-size:1.32rem;font-weight:800;line-height:1.55;
+    border-bottom:2px solid var(--accent);padding-bottom:10px;margin-bottom:16px;
+  }
+  .subsec>h3 .pg{color:var(--accent);font-size:.92rem;font-weight:700;white-space:nowrap}
+  .plain-list{margin:14px 0 0;padding-left:1.35em}
+  .plain-list li{margin-bottom:.85em;line-height:1.9}
+  .plain-list li:last-child{margin-bottom:0}
+  .ku-head{font-weight:700;margin-top:22px;margin-bottom:12px}
+  .ku-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .ku-list li{
+    background:var(--surface);border:1px solid var(--line);border-radius:8px;
+    padding:14px 18px;line-height:1.85;
+  }
+  .ku-list .ku{font-family:"Shippori Mincho",serif;font-weight:700;font-size:1.05rem}
+  .topic-list{margin:6px 0 0;padding:0;list-style:none}
+  .topic-list>li{
+    padding:16px 0;border-bottom:1px solid var(--line);line-height:1.9;
+  }
+  .topic-list>li:last-child{border-bottom:none}
+  .topic-list .t{font-weight:700;font-size:1.05rem}
+  .topic-list .t .pg{color:var(--accent);font-size:.88rem;font-weight:700}
+  .travel-ku{list-style:none;margin:14px 0 4px;padding:0 0 0 1em;display:grid;gap:10px}
+  .travel-ku li{
+    background:var(--bg-soft);border-radius:8px;padding:12px 16px;line-height:1.85;font-size:.97rem;
+  }
+  .travel-ku .ku{font-family:"Shippori Mincho",serif;font-weight:700}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="seal">俳人 ・ 芭蕉の門人</span>
+      <h1>河合曽良</h1>
+      <p class="reading">かわい そら ／ 1649 – 1710</p>
+      <p class="lead">松尾芭蕉と二人で『おくのほそ道』の旅を歩いた俳人。諏訪の上諏訪宿に生まれ、伊勢長島に仕えたのち芭蕉の門人となり、旅の記録<strong>「曽良旅日記」</strong>を残しました。生まれ故郷・諏訪の<strong>正願寺</strong>には、その墓と顕彰像が今も残ります。</p>
+      <p class="lead" style="font-size:.95rem;opacity:.9">このページは、諏訪市教育委員会のパンフレット『河合曽良』と、参百回忌記念誌『曽良物語』を撮影した写真をもとに、曽良の生涯と正願寺の記録をまとめたものです。本文は要約し、自分の言葉で記しています。</p>
+    </div>
+    <figure>
+      <img src="assets/a001.jpg" alt="諏訪市教育委員会のパンフレット『河合曽良』の表紙。芭蕉と曽良の旅姿の絵と、奥の細道の行程図が描かれている" width="1206" height="1608">
+      <figcaption>パンフレット『河合曽良』（諏訪市教育委員会）の表紙。左に芭蕉と曽良の旅姿、右に『おくのほそ道』の行程が重ねられている。</figcaption>
+    </figure>
+  </div>
+</header>
+
+<nav class="toc" aria-label="目次">
+  <div class="wrap">
+    <a href="#about">曽良とは</a>
+    <a href="#pamphlet">生涯と旅</a>
+    <a href="#shoganji">正願寺と顕彰像</a>
+    <a href="#monogatari">『曽良物語』</a>
+    <a href="#yomidoku">『曽良物語』を読み解く</a>
+    <a href="#kodaira">小平家とのつながり</a>
+    <a href="#sources">資料について</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <p class="hint">写真は小さく表示しています。タップ／クリックすると大きく表示されます。</p>
+
+  <!-- 1. 曽良とは -->
+  <section id="about">
+    <div class="sec-head">
+      <p class="no">一</p>
+      <h2>河合曽良とは</h2>
+    </div>
+    <div class="prose">
+      <p>河合曽良は、慶安2年（1649年）、信濃国・上諏訪宿の表上町で、酒造業を営む高野七兵衛の子として生まれたと伝えられます。幼名は与左衛門。伯母の嫁ぎ先である岩波家へ養子に入り、やがて伊勢長島の大智院の伯父を頼って長島藩に仕え、河合惣五郎と名乗りました。</p>
+      <p>俳号の「曽良」は、木曽川の「曽」と長良川の「良」を組み合わせたものだという説があります。長島での暮らしの中で俳諧に親しみ、のちに松尾芭蕉の門人となります。貞享4年（1687年）の鹿島詣が芭蕉との初めての旅で、元禄2年（1689年）には『おくのほそ道』の長い旅にただ一人の同行者として随行し、日々の行程や天候、宿などを克明に記した「旅日記」を残しました。芭蕉の名作の陰で、旅を支え続けた記録者でもあったのです。</p>
+    </div>
+
+    <dl class="facts">
+      <div class="fact"><dt>生まれ</dt><dd>慶安2年（1649年）、上諏訪宿・表上町。酒造業・高野七兵衛の子と伝わる</dd></div>
+      <div class="fact"><dt>幼名・別名</dt><dd>幼名は与左衛門。岩波家へ養子に入り岩波庄右衛門を名乗り、のち長島藩に仕えて河合惣五郎と名乗る</dd></div>
+      <div class="fact"><dt>俳号「曽良」</dt><dd>木曽川の「曽」と長良川の「良」を合わせたという説がある</dd></div>
+      <div class="fact"><dt>芭蕉との旅</dt><dd>貞享4年（1687年）鹿島詣、元禄2年（1689年）『おくのほそ道』の旅に同行</dd></div>
+      <div class="fact"><dt>残した記録</dt><dd>旅の実態を伝える「曽良旅日記（随行日記）」</dd></div>
+      <div class="fact"><dt>終焉と墓</dt><dd>宝永7年（1710年）、壱岐で没したと伝わる。諏訪・正願寺に故郷の墓がある</dd></div>
+    </dl>
+
+    <div class="haiku">
+      <p class="verse">ゆきゆきて たふれ伏すとも 萩の原</p>
+      <p class="note">『おくのほそ道』の旅の途中、山中温泉で病のために芭蕉と別れることになった曽良が詠んだと伝わる句。「行き倒れて倒れ伏すことがあっても、萩の花咲く原の上で」という覚悟の句で、師への思いの深さを伝える代表句として知られます。</p>
+    </div>
+  </section>
+
+  <!-- 2. パンフレット -->
+  <section id="pamphlet">
+    <div class="sec-head">
+      <p class="no">二</p>
+      <h2>生涯と旅 — パンフレット『河合曽良』から</h2>
+      <p>諏訪市教育委員会のパンフレットは、曽良の生涯を12の項目でたどる構成です。ここでは手元にある1ページから8ページまでの内容を、章ごとに要約して紹介します。各章の写真は、パンフレットのそのページを撮影したものです。</p>
+    </div>
+
+    <figure class="wide-fig">
+      <img src="assets/a002.jpg" alt="パンフレット『河合曽良』の目次ページ。全12項目の見出しが並ぶ" width="1206" height="1608" loading="lazy">
+      <figcaption><b>目次</b> — 全12項目。1「曽良の生い立ち」から12「略年表」まで、生涯を時代順に追う構成になっている。</figcaption>
+    </figure>
+
+    <article class="chapter">
+      <figure>
+        <img src="assets/a003.jpg" alt="パンフレット1ページ「曽良の生い立ち」" width="1206" height="1608" loading="lazy">
+        <figcaption>パンフレット p.1「曽良の生い立ち」</figcaption>
+      </figure>
+      <div>
+        <h3><span class="ch-no">第1章</span>曽良の生い立ち</h3>
+        <div class="body">
+          <p>曽良は慶安2年（1649年）、上諏訪宿の表上町に生まれたと伝えられます。父は酒造業の高野七兵衛。幼名を与左衛門といいました。</p>
+          <p>成長の過程で、伯母の嫁ぎ先である岩波家へ養子に入ります。故郷の諏訪を離れることになったこの移り住まいが、のちに伊勢長島へ向かう縁につながっていきました。</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="chapter">
+      <figure>
+        <img src="assets/a004.jpg" alt="パンフレット2ページ「伊勢長島とのゆかり」" width="1206" height="1608" loading="lazy">
+        <figcaption>パンフレット p.2「伊勢長島とのゆかり」</figcaption>
+      </figure>
+      <div>
+        <h3><span class="ch-no">第2章</span>伊勢長島とのゆかり</h3>
+        <div class="body">
+          <p>曽良は伊勢長島の大智院にいた伯父を頼り、長島藩に仕える身となります。このとき名乗ったのが河合惣五郎です。</p>
+          <p>木曽川と長良川に挟まれた長島の地は、俳号「曽良」の由来ともいわれます。二つの川の名から一字ずつ取ったという説が伝えられており、曽良という名はこの土地と切り離せません。</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="chapter">
+      <figure>
+        <img src="assets/a005.jpg" alt="パンフレット3ページ「松尾芭蕉との出会い」" width="1206" height="1608" loading="lazy">
+        <figcaption>パンフレット p.3「松尾芭蕉との出会い」</figcaption>
+      </figure>
+      <div>
+        <h3><span class="ch-no">第3章</span>松尾芭蕉との出会い</h3>
+        <div class="body">
+          <p>長島で俳諧に親しんだ曽良は、やがて松尾芭蕉の門人となります。芭蕉の旅に付き従う従者としてだけでなく、句を交わす門人としての信頼を得ていきました。</p>
+          <p>几帳面に記録を取る曽良の性分は、芭蕉の旅の伴としてふさわしいものでした。師弟の関係は、のちの大旅行へとつながっていきます。</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="chapter">
+      <figure>
+        <img src="assets/a006.jpg" alt="パンフレット4ページ「鹿島への旅」" width="1206" height="1608" loading="lazy">
+        <figcaption>パンフレット p.4「鹿島への旅」</figcaption>
+      </figure>
+      <div>
+        <h3><span class="ch-no">第4章</span>鹿島への旅</h3>
+        <div class="body">
+          <p>貞享4年（1687年）、曽良は芭蕉の鹿島詣に同行します。これが二人の初めての旅でした。月見を目的に鹿島神宮へ向かう短い旅でしたが、芭蕉の紀行『鹿島紀行』にも曽良の姿が記されています。</p>
+          <p>この小旅行が、二年後の長い旅への確かな予行演習となりました。</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="chapter">
+      <figure>
+        <img src="assets/a007.jpg" alt="パンフレット5ページ「おくのほそ道 〜旅立ち〜」" width="1206" height="1608" loading="lazy">
+        <figcaption>パンフレット p.5「おくのほそ道 〜旅立ち〜」</figcaption>
+      </figure>
+      <div>
+        <h3><span class="ch-no">第5章</span>おくのほそ道 〜旅立ち〜</h3>
+        <div class="body">
+          <p>元禄2年（1689年）春、芭蕉と曽良は江戸・深川の庵を後にし、みちのくへの旅に出発します。住まいを処分しての出発は、戻らぬ覚悟の旅立ちでした。</p>
+          <p>千住で人々に見送られ、二人は北へ向かいます。ここから約150日に及ぶ、距離にしておよそ二千数百キロの旅が始まりました。</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="chapter">
+      <figure>
+        <img src="assets/a008.jpg" alt="パンフレット6ページ「おくのほそ道 〜旅の実態〜」" width="1206" height="1608" loading="lazy">
+        <figcaption>パンフレット p.6「おくのほそ道 〜旅の実態〜」</figcaption>
+      </figure>
+      <div>
+        <h3><span class="ch-no">第6章</span>おくのほそ道 〜旅の実態〜</h3>
+        <div class="body">
+          <p>曽良が日々書き留めた旅日記には、出発と到着の時刻、天候、宿の様子、道中の出来事が淡々と記されています。文学作品として整えられた『おくのほそ道』と並べると、実際の旅の姿が浮かび上がります。</p>
+          <p>芭蕉の推敲で削られた出来事や、作品とは異なる日付の動きも日記から読み取れ、研究の基礎資料として今も重んじられています。</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="chapter">
+      <figure>
+        <img src="assets/a009.jpg" alt="パンフレット7ページ「おくのほそ道 〜旅の終わり〜」" width="1206" height="1608" loading="lazy">
+        <figcaption>パンフレット p.7「おくのほそ道 〜旅の終わり〜」</figcaption>
+      </figure>
+      <div>
+        <h3><span class="ch-no">第7章</span>おくのほそ道 〜旅の終わり〜</h3>
+        <div class="body">
+          <p>加賀の山中温泉で、曽良は病のため芭蕉と別れ、先に伊勢長島へ向かうことになります。別れに際して詠まれたのが「ゆきゆきてたふれ伏すとも萩の原」の句です。</p>
+          <p>その後、大垣で二人は再会し、旅は終わりを迎えます。同行二人で歩いた道のりの大半を共にした曽良なしに、『おくのほそ道』の旅は成り立ちませんでした。</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="chapter">
+      <figure>
+        <img src="assets/a010.jpg" alt="パンフレット8ページ「近畿への旅」" width="1206" height="1608" loading="lazy">
+        <figcaption>パンフレット p.8「近畿への旅」</figcaption>
+      </figure>
+      <div>
+        <h3><span class="ch-no">第8章</span>近畿への旅</h3>
+        <div class="body">
+          <p>『おくのほそ道』の後も、曽良の旅は続きます。芭蕉が上方へ向かう旅にも関わり、近畿の地を巡りました。</p>
+          <p>やがて芭蕉は元禄7年（1694年）に大坂で没します。師を失った後の曽良の歩みと、最期の地とされる壱岐へ向かう晩年の旅については、次の章（未受領分）で語られています。</p>
+        </div>
+      </div>
+    </article>
+
+    <div class="notice">
+      <h3>パンフレットの未受領分について</h3>
+      <p>パンフレットは全12項目ですが、このページで紹介できているのは8ページ「近畿への旅」までです。9ページ「芭蕉の死」、10ページ「曽良終焉の地 壱岐」、11ページ「曽良没後の諏訪俳壇」、12ページ「略年表」の4項目は、写真がまだ手元に届いていないため未収録です。届き次第、ここに追加します。</p>
+    </div>
+  </section>
+
+  <!-- 3. 正願寺 -->
+  <section id="shoganji">
+    <div class="sec-head">
+      <p class="no">三</p>
+      <h2>正願寺と曽良顕彰像</h2>
+      <p>正願寺は諏訪市にある浄土宗の寺で、曽良の故郷の墓がある場所です。参百回忌にあたる平成21年（2009年）には顕彰像が建立され、記念誌『曽良物語』（河合曽良参百回忌・曽良顕彰像建立記念）が刊行されました。ここではその写真記録を紹介します。</p>
+    </div>
+
+    <figure class="wide-fig">
+      <img src="assets/a011.jpg" alt="記念誌『曽良物語』の表紙。河合曽良参百回忌・曽良顕彰像建立記念の文字と曽良像の写真" width="1206" height="1608" loading="lazy">
+      <figcaption><b>『曽良物語』表紙</b> — 河合曽良参百回忌・曽良顕彰像建立記念として刊行された一冊。</figcaption>
+    </figure>
+
+    <div class="prose">
+      <p>曽良の故郷の墓碑は、元文5年（1740年）に曽良の甥・河西周徳が建立した宝篋印塔（ほうきょういんとう）です。故郷の人々による顕彰はその後も続き、200回忌の記念碑や門碑「曽良叟故郷之墓（そらそう こきょうのはか）」、昭和38年（1963年）の250回忌には句碑が建てられました。</p>
+      <p>句碑に刻まれたのは「ゑりわりて古き住家の月見かな」。故郷の古い住まいでの月見を詠んだ句です。そして参百回忌（2009年）には、笈（おい）を背負い筆を手に随行記を記す姿の顕彰像が建立されました。顔は、山形・立石寺にある曽良像を参考に作られています。寺には遺品収蔵室も設けられ、曽良愛用の硯箱や笈、文台が収められています。</p>
+    </div>
+
+    <dl class="facts">
+      <div class="fact"><dt>故郷の墓碑</dt><dd>1740年、甥の河西周徳が建立した宝篋印塔</dd></div>
+      <div class="fact"><dt>門碑</dt><dd>「曽良叟故郷之墓」と刻まれた門碑と、200回忌記念碑</dd></div>
+      <div class="fact"><dt>250回忌句碑</dt><dd>昭和38年（1963年）建立。「ゑりわりて古き住家の月見かな」</dd></div>
+      <div class="fact"><dt>顕彰像</dt><dd>参百回忌（2009年）建立。笈を背負い筆を手に随行記を記す姿。顔は立石寺の曽良像が参考</dd></div>
+    </dl>
+
+    <figure class="wide-fig">
+      <img src="assets/a012.jpg" alt="正願寺本堂と境内。本堂の左側に曽良顕彰像と250回忌記念句碑が建ち、下の写真は顕彰像の後ろ姿から境内を望む" width="1206" height="1608" loading="lazy">
+      <figcaption><b>正願寺本堂と顕彰像</b> — 本堂に向かって左側に曽良顕彰像と250回忌記念句碑が建つ。下は顕彰像の後方から境内を望んだ姿で、山門と新築の鐘楼が見える。</figcaption>
+    </figure>
+
+    <figure class="wide-fig">
+      <img src="assets/a013.jpg" alt="正願寺の曽良顕彰像と250回忌記念句碑。笈を背負った曽良像の全体と顔の拡大" width="905" height="1206" loading="lazy">
+      <figcaption><b>曽良顕彰像と句碑</b> — 参百回忌に合わせて建立された顕彰像と、右隣に並ぶ250回忌記念句碑・曽良翁碑。顔は山形県・立石寺にある曽良像を参考にし、笈を背負い筆を手に『奥の細道』随行記を記す姿をイメージして作られた。</figcaption>
+    </figure>
+
+    <div class="grid">
+      <figure>
+        <img src="assets/a014.jpg" alt="曽良の句碑、故郷の墓碑、門碑の写真ページ" width="1206" height="1608" loading="lazy">
+        <figcaption><b>句碑・墓碑・門碑</b>曽良の句碑、故郷の墓碑、門碑「曽良叟故郷之墓」など、正願寺に残る石碑の記録。</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/a015.jpg" alt="曽良愛用の硯箱・笈・文台と遺品収蔵室の写真ページ" width="1206" height="1608" loading="lazy">
+        <figcaption><b>愛用の品々と遺品収蔵室</b>曽良が使ったと伝わる硯箱・笈・文台。正願寺の遺品収蔵室に収められている。</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/a016.jpg" alt="顕彰像の製作過程。下絵と原型の写真" width="1206" height="1608" loading="lazy">
+        <figcaption><b>顕彰像の製作 1</b>下絵と原型づくりの段階。旅姿の形が少しずつ立ち上がっていく。</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/a017.jpg" alt="顕彰像の製作過程。鋳造・仕上げ・研磨着色の写真" width="1206" height="1608" loading="lazy">
+        <figcaption><b>顕彰像の製作 2</b>鋳造から仕上げ、研磨・着色までの工程。ブロンズ像が完成へ向かう記録。</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/a018.jpg" alt="正願寺の境内見取図。本堂・顕彰像・墓碑などの配置が描かれている" width="1206" height="1608" loading="lazy">
+        <figcaption><b>正願寺 境内見取図</b>本堂、顕彰像、句碑、墓碑の位置関係が分かる見取図。</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/a019.jpg" alt="『曽良物語』の扉ページ" width="1206" height="1608" loading="lazy">
+        <figcaption><b>『曽良物語』扉</b>記念誌の扉ページ。</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/a020.jpg" alt="『曽良物語』の「はじめに」のページ" width="905" height="1206" loading="lazy">
+        <figcaption><b>はじめに</b>参百回忌と顕彰像建立に寄せて、記念誌刊行の趣旨が記されている。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 4. 曽良物語 -->
+  <section id="monogatari">
+    <div class="sec-head">
+      <p class="no">四</p>
+      <h2>『曽良物語』の二つの文章</h2>
+      <p>記念誌『曽良物語』には、曽良を読み解く二つの文章が収められています。ここでは要点だけを短く紹介します。本文そのものの転載はしていません。</p>
+    </div>
+
+    <figure class="wide-fig">
+      <img src="assets/a021.jpg" alt="『曽良物語』の目次ページ" width="905" height="1206" loading="lazy">
+      <figcaption><b>『曽良物語』目次</b> — 本編は55ページほど。宮澤説雄「曽良と『奥の細道』」と、太田浪舟「曽良物語」を中心に構成されている。</figcaption>
+    </figure>
+
+    <div class="duo">
+      <div class="essay">
+        <h3>曽良と『奥の細道』</h3>
+        <p class="author">宮澤説雄（正願寺）</p>
+        <p>正願寺の宮澤説雄さんによる論考です。曽良が残した随行の日記と芭蕉の『おくのほそ道』（奥の細道）を重ねて読み、作品の文章の背後にある実際の旅の姿をたどります。日付や道程の記録が、名作の成立をどう支えたかを示す読み解きです。正願寺に曽良の墓と顕彰像を守る立場からの、顕彰への思いもにじみます。</p>
+      </div>
+      <div class="essay">
+        <h3>曽良物語</h3>
+        <p class="author">太田浪舟</p>
+        <p>曽良の生涯を物語として描いた読み物です。諏訪に生まれ、長島に仕え、芭蕉と出会い、みちのくを歩くまでの一生を、師弟の句を交えながら時代順にたどります。山中で芭蕉と別れる場面の「萩の原」の句や、旅先々での芭蕉・曽良の応答の句が物語の節目に置かれ、二人の旅の呼吸が伝わってきます。</p>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top:20px">
+      <figure>
+        <img src="assets/a022.jpg" alt="宮澤説雄「曽良と『奥の細道』」の扉ページ" width="1206" height="1608" loading="lazy">
+        <figcaption><b>「曽良と『奥の細道』」扉</b>宮澤説雄さんの論考の始まり。</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/a023.jpg" alt="「曽良と『奥の細道』」本文16ページ" width="905" height="1206" loading="lazy">
+        <figcaption><b>本文 p.16</b>曽良の随行記録と『奥の細道』の記述を重ねる読み解き。</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/a024.jpg" alt="「曽良と『奥の細道』」本文17ページ" width="905" height="1206" loading="lazy">
+        <figcaption><b>本文 p.17</b>旅の日付と行程をめぐる考察が続く。</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/a025.jpg" alt="「曽良と『奥の細道』」本文18ページ" width="905" height="1206" loading="lazy">
+        <figcaption><b>本文 p.18</b>記録者としての曽良の姿が論じられる。</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/a026.jpg" alt="太田浪舟「曽良物語」の扉ページ" width="1206" height="1608" loading="lazy">
+        <figcaption><b>「曽良物語」扉</b>太田浪舟さんの物語の始まり。</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/a027.jpg" alt="「曽良物語」本文20ページ" width="905" height="1206" loading="lazy">
+        <figcaption><b>本文 p.20</b>曽良の前半生が物語として語られる。</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/a028.jpg" alt="「曽良物語」本文21ページ" width="905" height="1206" loading="lazy">
+        <figcaption><b>本文 p.21</b>芭蕉との出会いへ物語が進む。</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/a029.jpg" alt="「曽良物語」本文22ページ" width="905" height="1206" loading="lazy">
+        <figcaption><b>本文 p.22</b>旅立ちを前にした師弟の様子。</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/a030.jpg" alt="「曽良物語」本文23ページ" width="905" height="1206" loading="lazy">
+        <figcaption><b>本文 p.23</b>みちのくへの旅が始まる。</figcaption>
+      </figure>
+    </div>
+
+    <div class="sec-head" style="margin-top:44px">
+      <h2 style="font-size:1.35rem">旅の句と本文 — p.26〜34</h2>
+      <p>物語の後半は、旅の各地で詠まれた芭蕉と曽良の句を本文に織り交ぜながら進みます。別れの「萩の原」の句をはじめ、道中の一句一句が旅の記録そのものになっています。</p>
+    </div>
+
+    <div class="grid">
+      <figure>
+        <img src="assets/a031.jpg" alt="「曽良物語」本文26ページ。旅の句が並ぶ" width="905" height="1206" loading="lazy">
+        <figcaption><b>本文 p.26</b>旅の前半、芭蕉・曽良の句を交えた叙述。</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/a032.jpg" alt="「曽良物語」本文27ページ" width="905" height="1206" loading="lazy">
+        <figcaption><b>本文 p.27</b>松島方面の旅と句。</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/a033.jpg" alt="「曽良物語」本文28ページ" width="905" height="1206" loading="lazy">
+        <figcaption><b>本文 p.28</b>山寺・出羽方面への道中。</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/a034.jpg" alt="「曽良物語」本文29ページ" width="905" height="1206" loading="lazy">
+        <figcaption><b>本文 p.29</b>象潟や日本海側の旅の句。</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/a035.jpg" alt="「曽良物語」本文30ページ" width="905" height="1206" loading="lazy">
+        <figcaption><b>本文 p.30</b>北陸へ入る旅の叙述。</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/a036.jpg" alt="「曽良物語」本文31ページ" width="905" height="1206" loading="lazy">
+        <figcaption><b>本文 p.31</b>山中での別れに近づく場面。</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/a037.jpg" alt="「曽良物語」本文32ページ。芭蕉と曽良の消息をめぐる叙述" width="905" height="1206" loading="lazy">
+        <figcaption><b>本文 p.32</b>別れた後の芭蕉と曽良、それぞれの消息。</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/a038.jpg" alt="「曽良物語」本文33ページ。若狭・近江方面の句" width="905" height="1206" loading="lazy">
+        <figcaption><b>本文 p.33</b>若狭・近江方面の句の記録。</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/a039.jpg" alt="「曽良物語」本文34ページ。最期の合戦の記録と曽良の句" width="905" height="1206" loading="lazy">
+        <figcaption><b>本文 p.34</b>旅の終盤と曽良の句。</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/a040.jpg" alt="曽良物語の句のページ。はせを・曽良らの句が並ぶ" width="905" height="1206" loading="lazy">
+        <figcaption><b>句のページ</b>芭蕉（はせを）や曽良、同時代の人々の句が並ぶページ。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 読み解く -->
+  <section id="yomidoku">
+    <div class="sec-head">
+      <p class="no">読み解き</p>
+      <h2>『曽良物語』を読み解く ― 何が書いてあるか、やさしい言葉で</h2>
+    </div>
+
+    <div class="subsec">
+      <h3>この本について（「はじめに」<span class="pg">p.10</span>に書いてあること）</h3>
+      <div class="prose">
+        <p>この本が作られた理由が書いてあります。曽良の没後300年（参百回忌）にあわせて、故郷・諏訪の正願寺に曽良の銅像を建て、昭和39年に出た『曽良物語』を直して出し直した記念の本です。曽良は諏訪の下桑原（今の岡村）の生まれで、墓は正願寺の本堂の真裏にあり、毎年あじさいの咲く頃に供養が行われること、銅像は江戸・深川の芭蕉庵と、みちのくの方を眺める姿で建てられたことも書いてあります。</p>
+      </div>
+    </div>
+
+    <div class="subsec">
+      <h3>宮澤説雄「曽良と『奥の細道』」<span class="pg">（p.16〜18）</span></h3>
+      <div class="prose">
+        <p>『奥の細道』とはどんな旅で、どんな本なのかを説明した文章です。</p>
+      </div>
+      <ul class="plain-list">
+        <li>旅は元禄2年（1689年）3月27日に江戸・深川を出発し、10月3日までの150日間。全行程600里（約2,400キロ）を歩いた、命がけの旅でした。芭蕉46歳、曽良41歳。</li>
+        <li>『奥の細道』はただの旅行記ではなく、昔の歌に詠まれた名所や古人の心に触れながら、出会いと別れを文章と俳句で綴った作品だと書いてあります。</li>
+        <li>本文には「西村本」と「曽良本」の2種類があり、曽良自身が記録した『曽良旅日記』が昭和18年に発見されたこと、『奥の細道』は曽良の人生の集大成ともいえる作品だとも書いてあります。</li>
+        <li>結びには「病弱な師（芭蕉）を助け、師に従い、師に随行し、芭蕉なくして曽良の生涯はなく、曽良なくして『奥の細道』は存在しなかったかもしれません」とあります。</li>
+      </ul>
+
+      <p class="ku-head">この文章で紹介されている句と意味：</p>
+      <ul class="ku-list">
+        <li><span class="ku">閑さや岩にしみ入る蝉の聲</span>（芭蕉／山寺）…静けさの中で、蝉の声だけが岩にしみ込むように響く。</li>
+        <li><span class="ku">五月雨をあつめて早し最上川</span>（芭蕉／最上川）…梅雨の雨を集めて、最上川の流れが速くなっている。</li>
+        <li><span class="ku">荒海や佐渡によこたう天の川</span>（芭蕉／出雲崎）…荒れる日本海の向こう、佐渡島の上に天の川が横たわっている。</li>
+        <li><span class="ku">かさねとは八重撫子の名なるべし</span>（曽良／那須野）…「かさね」という可愛い子どもの名前は、花びらが八重に重なる撫子の花の名前だろう、という意味。本の中にも同じ説明が付いています。</li>
+        <li><span class="ku">卯の花をかざして関の晴れ着かな</span>（曽良／白川の関）…立派な服を持たない旅の自分たちは、道ばたの卯の花を頭に挿して、それを晴れ着の代わりにして関所を越えた、という意味。本の中にも同じ説明が付いています。</li>
+        <li><span class="ku">松島や鶴に身を借れほととぎす</span>（曽良／松島）…松島の絶景には、ほととぎすの姿のままでは釣り合わない。鶴の姿を借りて鳴いてほしい、という意味。本の中にも同じ説明が付いています。</li>
+      </ul>
+    </div>
+
+    <div class="subsec">
+      <h3>太田浪舟「曽良物語」<span class="pg">（p.20〜34）</span></h3>
+      <div class="prose">
+        <p>曽良の一生を物語のように書いた文章です。見出しごとに内容を紹介します。</p>
+      </div>
+
+      <ul class="topic-list">
+        <li><span class="t">曽良故郷の墓 <span class="pg">（p.20）</span></span>…正願寺の本堂の真裏、角間川のせせらぎが聞こえる場所に石塔があり、これが曽良の故郷の墓です。1740年（元文5年）に、甥の周徳が追善のために建てました。</li>
+        <li><span class="t">曽良の生い立ち <span class="pg">（p.20）</span></span>…曽良は慶安2年（1649年）、上諏訪の下桑原・岡村で、高野七兵衛の子どもとして生まれました。姉の利鏡（りきょう）は小平家へ嫁いでいます。幼名は与左衛門。長男でしたが、母の里の河西家で育ち、さらに岩波家へもらわれて育ちました。</li>
+        <li><span class="t">大智院 <span class="pg">（p.20）</span></span>…勉強が好きで百姓を嫌い、13歳のとき、伊勢・長島の大智院にいた伯父を頼って家を出ました。</li>
+        <li><span class="t">俳号のゆわれ <span class="pg">（p.21）</span></span>…「河合」は母方の河西家の旧姓から。「曽良」の「曽」は木曽川、「良」は長良川から取りました。長島はこの2つの川が合流する場所だった、という面白い偶然を喜んだ名前です。</li>
+        <li><span class="t">故郷の正月風景 <span class="pg">（p.21）</span></span>…28歳の元旦、故郷・諏訪の正月の様子を書いた俳文があります。句は「袂（たもと）から春は出たり松葉銭」。松葉に小銭を挿したお年玉など、諏訪の正月の風習が描かれています。</li>
+        <li><span class="t">修行のため江戸に上る <span class="pg">（p.22）</span></span>…長島藩の勤めを辞めて江戸・深川へ出て、吉川惟足の門で地理・歴史・和歌を学びました。深川の芭蕉庵の近くに住みました。</li>
+        <li><span class="t">芭蕉庵入門 <span class="pg">（p.22）</span></span>…ある日、芭蕉庵を訪ねるとすぐに意気投合し、毎日のように通う固い交わりになりました。芭蕉の句「君火を焚けよきもの見せん雪まるけ」は、曽良を迎えたときの句です。</li>
+        <li><span class="t">鹿島紀行 <span class="pg">（p.22〜23）</span></span>…貞享4年の秋、芭蕉と2人で鹿島へ月見の旅に出ました。句は「月はやし梢は雨をもちながら」（芭蕉）、「寺に寝てまこと顔なる月見哉」（芭蕉）、「膝折やかしこまりなく鹿の声」（曽良／鹿の声に思わず膝を折ってかしこまってしまう、という意味）。</li>
+        <li>
+          <span class="t">『奥の細道』の旅 <span class="pg">（p.26〜31）</span></span>…旅立ちの朝、曽良は髪を剃って墨染めの姿に改め「宗悟（そうご）」と名乗りました。各地の句が旅の順に紹介されています。
+          <ul class="travel-ku">
+            <li>―<span class="ku">「夏草やつはものどもが夢の跡」</span>（芭蕉／平泉）…かつての武士たちの栄華は、今は夏草の生い茂る夢の跡。</li>
+            <li>―<span class="ku">「五月雨のふり残してや光堂」</span>（芭蕉／平泉）…五月雨も、金色堂だけは濡らさずに残してくれたようだ。</li>
+            <li>―<span class="ku">「蚤虱馬の尿するまくらもと」</span>（芭蕉／岩手の里）…ノミやシラミ、馬が小便をする枕元。旅の苦労を笑いに変えた句です。</li>
+            <li>―<span class="ku">「涼しさを我宿にしてねまるなり」</span>（芭蕉／尾花沢）…涼しさそのものを宿にして、寝転んでいる。</li>
+            <li>―<span class="ku">「蚕飼する人は古代のすがたかな」</span>（曽良／尾花沢）…蚕を飼う人の姿は、昔の人のようだ。</li>
+            <li>―<span class="ku">「湯殿山銭ふむ道の泪かな」</span>（曽良／湯殿山）…ありがたさのあまり、お賽銭を踏んでしまうほどの道に涙が出る。</li>
+            <li>―<span class="ku">「象潟や雨に西施がねぶの花」</span>（芭蕉／象潟）…雨に濡れた象潟のねぶの花は、美女・西施が眠る姿のようだ。</li>
+            <li>―<span class="ku">「一家に遊女もねたり萩と月」</span>（芭蕉／市振）…同じ宿に遊女たちも泊まっていて、萩と月を眺めた。</li>
+            <li>―<span class="ku">「ゆきゆきてたふれ伏すとも萩の原」</span>（曽良）…曽良は腹を病んで伊勢長島へ先に帰ることになり、芭蕉と別れました。「行ける所まで行って、倒れるなら萩の原で倒れたい」という、師への思いを込めた別れの句です。</li>
+            <li>―<span class="ku">「蛤のふたみにわかれ行く秋ぞ」</span>（芭蕉／大垣）…蛤の貝殻が二つに分かれるように、人と別れて秋が過ぎていく。旅の終わりの句です。</li>
+          </ul>
+        </li>
+        <li><span class="t">曽良随行日記と笈 <span class="pg">（p.32）</span></span>…芭蕉が紀行文を書くそばで、曽良は『旅日記』『名称備忘録』『俳諧覚書』をまとめました。これが『奥の細道』の裏付けとなり、曽良の名を後世に残しました。曽良の大きな笈（旅の荷物箱）は、今も正願寺に保存されています。</li>
+        <li><span class="t">猿蓑と曽良の伊賀行 <span class="pg">（p.32〜33）</span></span>…その後、曽良は伊賀上野で兄たちと旧交を温め、句集『猿蓑』の編集に心を傾けました。そのために元禄4年3月に京都へ上り、「芳野紀行」や「熊野詣」の旅のもとになりました。</li>
+        <li><span class="t">芳野紀行・熊野詣の句 <span class="pg">（p.33）</span></span>…「なつかしや奈良の隣の一時雨」（伊賀の境で。奈良の隣というだけで懐かしい、にわか雨）、「破れ垣やわざと鹿の子の通ひ道」（破れた垣根は、わざと鹿の通る道にしてある）など。</li>
+        <li><span class="t">新しく芭蕉庵を結ぶ <span class="pg">（p.34）</span></span>…元禄5年、深川に新しい芭蕉庵を結び直しました。杉風と曽良が最も苦労したことが書いてあります。「さし引の汐にながれぬ望月夜」（曽良）…満ち引きの汐にも流されない、満月の夜。</li>
+        <li><span class="t">歌仙附合 <span class="pg">（p.34〜）</span></span>…歌仙（36句をつなぐ連句）は当時の俳諧の常道で、曽良の名を連ねるものが五十巻にも及びます。那須での歌仙の句に「村雨に市のかりやを吹とりて」（曽良／にわか雨が市場の仮小屋を吹き飛ばす）などがあります。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 5. 小平家 -->
+  <section id="kodaira">
+    <div class="sec-head">
+      <p class="no">五</p>
+      <h2>小平家とのつながり</h2>
+    </div>
+    <div class="callout">
+      <h3>「遠いおじいちゃん」と呼ばれるわけ</h3>
+      <p>『曽良物語』には、曽良の姉・利鏡が小平家へ嫁いだと書かれています（「『曽良物語』を読み解く」の「曽良の生い立ち」参照）。平本さんの母方・小平家に伝わる巻物の家系図でも同じ流れが伝えられており、そのため平本さんにとって曽良は「遠いおじいちゃん」にあたる存在です。ただし、姉の嫁ぎ先から現在の家へつながる系譜の細部は家系図と家の伝承によるもので、確定した史実として断定できるものではないため、このページでも留保を付けて記しています。</p>
+      <p style="margin-top:12px">小平家代々の墓は、正願寺（諏訪市岡村1丁目15-3）にあります。曽良の故郷の墓と顕彰像が立つその同じ寺に、小平家の墓もある——曽良と小平家の縁は、諏訪の正願寺という場所で静かに重なり合っています。</p>
+    </div>
+    <div class="prose">
+      <p><strong>曽良自身も、養子に出された人でした。</strong>生まれは高野家で、伯母の嫁ぎ先である岩波家へ養子に入り、「岩波庄右衛門」を名乗ったことがパンフレットにも記されています。生家を離れて他家に入り、その家の名を名乗る——曽良の姉が小平家に入ったという家の伝承と重ねると、江戸時代の家のつながり方がうかがえます。</p>
+      <p><strong>根拠と、その限界について、正直に書いておきます。</strong>「曽良の姉が小平家に入った」という話は、『曽良物語』（太田浪舟）の「曽良の生い立ち」（p.20）にも「姉の利鏡は小平家へ嫁いでいます」と書かれており、平本さんの祖母の家にあった巻物の家系図の伝承とも重なります。ただし、本に書かれているのは「姉が小平家へ嫁いだ」という点までで、そこから現在の小平家・平本家へどうつながるかの系譜は、巻物の家系図と家の伝承によるものです。また、本の側から確認できるもう一つの重なりとして、曽良の故郷の墓と顕彰像が立つ正願寺は、小平家代々の墓のある寺でもあります。つながりの細部は、あくまで「巻物の家系図によれば」「本人の家の伝承では」という形で受け取ってください。</p>
+      <p><strong>実家には、まだ巻物がたくさん残っています。</strong>家系図の巻物以外にも多くの巻物が実家に残されており、今後、平本さんが実家で写真を撮って、このスペースにも順次追加していく予定です。その中には小平俊吉の北辰一刀流免許の巻物のように、家の来歴を裏付ける資料が含まれている可能性があります。曽良と小平家のつながりについても、新しい資料が出てくれば、このページに追記していきます。</p>
+      <p>家系図の原図と小平家の詳しい記録は、家系図のページ（スペース「家系図」）にまとめられています。曽良との関係をさらにたどる場合は、そちらとあわせてご覧ください。</p>
+    </div>
+  </section>
+
+  <!-- 資料 -->
+  <section id="sources">
+    <div class="sec-head">
+      <p class="no">資料</p>
+      <h2>資料について</h2>
+    </div>
+    <div class="prose">
+      <p>このページの写真はすべて、平本さんが手元の本を撮影して送ったものです。掲載した写真は全40枚（パンフレット10枚、『曽良物語』30枚）で、文章は本の丸写しではなく、内容を要約して新たに書き起こしました。俳句の引用は、曽良の代表句など短いものにとどめています。</p>
+      <p>『曽良物語』は全55ページほどの本で、今回収録できたのは目次と本文34ページ付近までです。残りのページは未受領のため、今後写真が届けば追加できます。</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="src"><b>出典資料</b></p>
+    <ul class="src">
+      <li>『河合曽良』パンフレット（諏訪市教育委員会）— 表紙・目次・p.1〜8を撮影</li>
+      <li>『曽良物語』（河合曽良参百回忌・曽良顕彰像建立記念）— 表紙・顕彰像・正願寺・製作過程・境内見取図・目次・本文 p.16〜34 ほか</li>
+      <li>小平家との関係は、『曽良物語』の記述と平本家の巻物の家系図に基づく伝承として記載</li>
+    </ul>
+    <p class="src" style="margin-top:16px">写真：平本さんが撮影した本のページ（全40枚）。本文は要約による再構成です。</p>
+  </div>
+</footer>
+
+<dialog id="lb" aria-label="写真の拡大表示">
+  <div id="lb-slot"></div>
+  <p class="lb-cap" id="lb-cap"></p>
+  <button id="lb-close" type="button">閉じる</button>
+</dialog>
+
+<script>
+(function(){
+  var dlg = document.getElementById('lb');
+  var slot = document.getElementById('lb-slot');
+  var img = document.createElement('img');
+  img.id = 'lb-img';
+  slot.appendChild(img);
+  var cap = document.getElementById('lb-cap');
+  var closeBtn = document.getElementById('lb-close');
+  function captionFor(el){
+    var fig = el.closest('figure');
+    if(fig){
+      var fc = fig.querySelector('figcaption');
+      if(fc) return fc.textContent.trim();
+    }
+    return el.getAttribute('alt') || '';
+  }
+  document.querySelectorAll('main img, .hero img').forEach(function(el){
+    el.addEventListener('click', function(){
+      img.src = el.getAttribute('src');
+      img.alt = el.getAttribute('alt') || '';
+      cap.textContent = captionFor(el);
+      if(typeof dlg.showModal === 'function'){ dlg.showModal(); }
+    });
+  });
+  closeBtn.addEventListener('click', function(){ dlg.close(); });
+  dlg.addEventListener('click', function(e){ if(e.target === dlg) dlg.close(); });
+})();
+</script>
+</body>
+</html>
