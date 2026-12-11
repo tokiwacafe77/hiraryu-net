@@ -1,0 +1,1181 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+<meta name="robots" content="noindex,nofollow">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>祖父の戦争体験 ― 瀧本長敏の記録</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    </style>
+    <style>
+      :root {
+        --bg: #f4f2ec;
+        --surface: #fbfaf6;
+        --ink: #23211c;
+        --ink-soft: #55524a;
+        --ink-faint: #8a8578;
+        --rule: #d9d4c7;
+        --accent: #6e2b23;
+        --accent-soft: #f0e3df;
+        --chip-bg: #ece8dd;
+        --video-bg: #1c1a16;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #171713;
+          --surface: #201f1b;
+          --ink: #ece8de;
+          --ink-soft: #b8b3a6;
+          --ink-faint: #8a8578;
+          --rule: #3a382f;
+          --accent: #d99a8d;
+          --accent-soft: #33231f;
+          --chip-bg: #2a2924;
+          --video-bg: #000;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
+        font-size: 16px;
+        line-height: 1.85;
+      }
+      .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px 64px; }
+
+      /* ---------- ヘッダー ---------- */
+      header { padding: 44px 0 30px; border-bottom: 2px solid var(--ink); }
+      .header-label {
+        font-size: 0.82rem; letter-spacing: 0.18em; color: var(--accent);
+        font-weight: 700; margin: 0 0 10px;
+      }
+      h1 {
+        font-family: "Shippori Mincho", "Hiragino Mincho ProN", serif;
+        font-size: clamp(1.9rem, 6vw, 2.7rem); line-height: 1.3;
+        margin: 0 0 14px; font-weight: 700;
+      }
+      .header-lead { color: var(--ink-soft); margin: 0; font-size: 1rem; }
+      .profile-card {
+        margin-top: 26px; background: var(--surface); border: 1px solid var(--rule);
+        border-radius: 6px; padding: 20px 22px;
+      }
+      .profile-name {
+        font-family: "Shippori Mincho", "Hiragino Mincho ProN", serif;
+        font-size: 1.45rem; font-weight: 700; margin: 0 0 4px;
+      }
+      .profile-dates { color: var(--ink-soft); margin: 0 0 14px; font-size: 0.95rem; }
+      dl.profile { margin: 0; display: grid; grid-template-columns: 6.5em 1fr; row-gap: 6px; column-gap: 12px; }
+      dl.profile dt { color: var(--ink-faint); font-size: 0.88rem; padding-top: 2px; }
+      dl.profile dd { margin: 0; }
+
+      /* ---------- セクション ---------- */
+      section { padding: 36px 0 4px; }
+      h2 {
+        font-family: "Shippori Mincho", "Hiragino Mincho ProN", serif;
+        font-size: 1.35rem; font-weight: 700; margin: 0 0 18px;
+        padding-bottom: 8px; border-bottom: 1px solid var(--rule);
+        display: flex; align-items: baseline; gap: 12px;
+      }
+      h2 .h2-note { font-family: "Noto Sans JP", sans-serif; font-size: 0.8rem; font-weight: 400; color: var(--ink-faint); }
+      p { margin: 0 0 14px; }
+      p:last-child { margin-bottom: 0; }
+
+      /* ---------- 年表 ---------- */
+      .timeline { list-style: none; margin: 0; padding: 0; }
+      .timeline li {
+        position: relative; padding: 0 0 22px 26px;
+        border-left: 2px solid var(--rule); margin-left: 6px;
+      }
+      .timeline li:last-child { padding-bottom: 4px; }
+      .timeline li::before {
+        content: ""; position: absolute; left: -7px; top: 9px;
+        width: 12px; height: 12px; border-radius: 50%;
+        background: var(--bg); border: 3px solid var(--accent);
+      }
+      .tl-date { font-weight: 700; font-size: 0.95rem; }
+      .tl-body { color: var(--ink-soft); }
+      .tl-body strong { color: var(--ink); }
+
+      /* ---------- 伝える活動 ---------- */
+      .activity {
+        background: var(--surface); border: 1px solid var(--rule);
+        border-radius: 6px; padding: 20px 22px; margin-bottom: 16px;
+      }
+      .activity h3 {
+        font-family: "Shippori Mincho", "Hiragino Mincho ProN", serif;
+        font-size: 1.12rem; margin: 0 0 8px; font-weight: 700;
+      }
+      .activity p { color: var(--ink-soft); font-size: 0.96rem; }
+      .count-badge {
+        display: inline-block; background: var(--accent); color: #fff;
+        border-radius: 999px; padding: 1px 12px; font-size: 0.82rem; font-weight: 700;
+        margin-left: 8px; vertical-align: middle;
+      }
+      @media (prefers-color-scheme: dark) { .count-badge { color: #1c130f; } }
+
+      /* ---------- 動画 ---------- */
+      .video-frame {
+        position: relative; aspect-ratio: 16 / 9; background: var(--video-bg);
+        border-radius: 6px; overflow: hidden; border: 1px solid var(--rule);
+      }
+      .video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+      .video-link { margin-top: 10px; font-size: 0.92rem; }
+      a { color: var(--accent); text-underline-offset: 3px; }
+      a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+      /* ---------- 資料 ---------- */
+      .materials-empty {
+        border: 1.5px dashed var(--ink-faint); border-radius: 6px;
+        padding: 30px 22px; text-align: center; background: var(--surface);
+      }
+      .materials-empty .big { font-family: "Shippori Mincho", serif; font-size: 1.15rem; font-weight: 700; margin: 0 0 8px; }
+      .materials-empty p { color: var(--ink-soft); font-size: 0.94rem; }
+      .cat-chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 18px; }
+      .cat-chips span {
+        background: var(--chip-bg); color: var(--ink-soft); border-radius: 999px;
+        padding: 4px 14px; font-size: 0.85rem;
+      }
+      .materials-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+      @media (min-width: 620px) { .materials-grid { grid-template-columns: 1fr 1fr; } }
+
+      /* ---------- 部隊の行方 ---------- */
+      .material {
+        background: var(--surface); border: 1px solid var(--rule);
+        border-radius: 6px; padding: 22px 22px 10px; margin-bottom: 16px;
+      }
+      .material h3 {
+        font-family: "Shippori Mincho", "Hiragino Mincho ProN", serif;
+        font-size: 1.15rem; font-weight: 700; margin: 0 0 6px;
+      }
+      .src-note { color: var(--ink-faint); font-size: 0.85rem; margin: 0 0 18px; }
+      .route { margin-top: 4px; }
+      .route li { padding-bottom: 18px; }
+      .route .tl-body { font-size: 0.96rem; }
+      .figures { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 16px; }
+      @media (min-width: 620px) { .figures { grid-template-columns: 1fr 1fr; } }
+      .figure-card {
+        background: var(--surface); border: 1px solid var(--rule);
+        border-radius: 6px; padding: 18px 20px;
+      }
+      .figure-card h3 {
+        font-family: "Shippori Mincho", "Hiragino Mincho ProN", serif;
+        font-size: 1.05rem; font-weight: 700; margin: 0 0 10px;
+      }
+      .figure-card p { color: var(--ink-soft); font-size: 0.95rem; }
+      .figure-card .big-num {
+        font-family: "Shippori Mincho", serif; font-size: 1.5rem; font-weight: 700;
+        color: var(--ink); line-height: 1.4;
+      }
+      dl.fig-list { margin: 0; display: grid; grid-template-columns: 1fr auto; row-gap: 4px; column-gap: 14px; font-size: 0.95rem; }
+      dl.fig-list dt { color: var(--ink-soft); }
+      dl.fig-list dd { margin: 0; font-weight: 700; text-align: right; }
+      .materials-more { color: var(--ink-soft); font-size: 0.94rem; }
+      .archive-note {
+        margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--rule);
+        color: var(--ink-soft); font-size: 0.94rem;
+      }
+      .source-block { margin-top: 24px; }
+      .source-block h4 {
+        font-family: "Shippori Mincho", "Hiragino Mincho ProN", serif;
+        font-size: 1.02rem; font-weight: 700; line-height: 1.6; margin: 0 0 10px;
+      }
+      .detail-list { margin: 0 0 12px; padding-left: 1.35em; color: var(--ink-soft); font-size: 0.96rem; }
+      .detail-list li { margin-bottom: 8px; padding-left: 0.15em; }
+      .detail-list li:last-child { margin-bottom: 0; }
+      .detail-list strong { color: var(--ink); }
+      .source-link { color: var(--ink-faint); font-size: 0.88rem; overflow-wrap: anywhere; }
+
+      /* ---------- 詩「弔 戦友」 ---------- */
+      .poem {
+        font-family: "Shippori Mincho", "Hiragino Mincho ProN", serif;
+        background: var(--accent-soft); border-radius: 6px;
+        padding: 22px 24px 14px; margin: 0 0 18px;
+      }
+      .poem-title { font-size: 1.18rem; font-weight: 700; margin: 0 0 2px; }
+      .poem-editor { color: var(--ink-soft); font-size: 0.95rem; margin: 0 0 16px; }
+      .poem .waka { margin: 0 0 16px; line-height: 2; }
+      .poem .verse { margin: 0 0 8px; line-height: 1.9; }
+      .poem .verse-main { font-size: 1.06rem; letter-spacing: 0.06em; }
+      .poem .verse-read { color: var(--ink-soft); font-size: 0.94rem; }
+      .poem .verse-note {
+        font-family: "Noto Sans JP", sans-serif; color: var(--accent);
+        font-size: 0.82rem; font-weight: 700; white-space: nowrap;
+      }
+      .poem-verses { margin-bottom: 16px; }
+      .poem-verses .verse:last-child { margin-bottom: 0; }
+      .poem-explain {
+        border-top: 1px solid var(--rule); padding-top: 16px; margin-top: 4px;
+      }
+      .poem-explain h4 {
+        font-family: "Noto Sans JP", sans-serif; font-size: 0.92rem; font-weight: 700;
+        margin: 0 0 8px; color: var(--ink);
+      }
+      .poem-explain p { color: var(--ink-soft); font-size: 0.96rem; line-height: 1.95; }
+      @media (max-width: 480px) {
+        .poem { padding: 18px 16px 10px; }
+        .poem .verse-read { display: block; padding-left: 1em; }
+      }
+
+      /* ---------- 地図 ---------- */
+      .map-fig { margin: 0 0 8px; }
+      .map-fig + .map-fig { margin-top: 22px; }
+      .map-fig a.map-img-link { display: block; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; line-height: 0; }
+      .map-fig img { width: 100%; height: auto; display: block; }
+      .map-fig figcaption { color: var(--ink-soft); font-size: 0.9rem; margin-top: 8px; }
+      .map-fig figcaption .map-title { color: var(--ink); font-weight: 700; }
+      .route-list { margin: 6px 0 0; font-size: 0.92rem; color: var(--ink-soft); }
+      .map-credit { font-size: 0.78rem; color: var(--ink-faint); margin-top: 6px; }
+      .map-credit a { color: var(--ink-faint); }
+
+
+      /* ---------- 卒業アルバム（昭和16年） ---------- */
+      .album-group {
+        font-family: "Shippori Mincho", "Hiragino Mincho ProN", serif;
+        font-size: 1.02rem; font-weight: 700; margin: 26px 0 12px;
+      }
+      .album-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 8px; }
+      @media (min-width: 620px) { .album-grid { grid-template-columns: repeat(3, 1fr); } }
+      .album-fig { margin: 0; }
+      .album-fig.wide { grid-column: 1 / -1; }
+      .album-fig a.map-img-link { display: block; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; line-height: 0; }
+      .album-fig img { width: 100%; height: auto; display: block; }
+      .album-fig figcaption { color: var(--ink-soft); font-size: 0.86rem; line-height: 1.6; margin-top: 6px; }
+      .school-song {
+        font-family: "Shippori Mincho", "Hiragino Mincho ProN", serif;
+        background: var(--accent-soft); border-radius: 6px;
+        padding: 20px 24px 8px; margin: 18px 0 6px; line-height: 1.95;
+      }
+      .school-song h4 { font-size: 1.05rem; margin: 0 0 4px; }
+      .school-song .song-note {
+        font-family: "Noto Sans JP", sans-serif; color: var(--ink-soft);
+        font-size: 0.86rem; margin: 0 0 16px;
+      }
+      .school-song p { margin: 0 0 16px; }
+
+      footer {
+        margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--rule);
+        color: var(--ink-faint); font-size: 0.85rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <header>
+        <p class="header-label">戦争体験の記録</p>
+        <h1>祖父・瀧本長敏の<br />ラバウル</h1>
+        <p class="header-lead">
+          元陸軍兵士としてラバウル（現・パプアニューギニア）で戦った祖父が、
+          その体験を筆談で孫に伝えた。その記録を、ここに残していく。
+        </p>
+
+        <div class="profile-card">
+          <p class="profile-name">瀧本 長敏（たきもと ながとし）</p>
+          <p class="profile-dates">1922年7月1日生 ─ 2019年4月10日没（享年96歳9ヶ月）</p>
+          <dl class="profile">
+            <dt>軍歴</dt>
+            <dd>元陸軍兵士。第22飛行場大隊に所属し、ラバウル（現・パプアニューギニア）など各地で従軍。昭和21年（1946年）に帰国</dd>
+            <dt>階級の歩み</dt>
+            <dd>兵長（昭和17年4月1日）→ 伍長（同年9月1日）→ 軍曹（昭和18年10月1日）→ 曹長（昭和20年）。履歴書によるもので、この履歴書には昭和41年11月15日付の熊本県民生労働部援護課長の証明がある。履歴書には「第三一八九部隊」への編入の記載もある（判読は照合中）</dd>
+            <dt>学校歴</dt>
+            <dd>東京陸軍航空学校で1年学んだのち、所沢陸軍航空整備学校を卒業（本人の直筆メモによる）</dd>
+            <dt>体験の伝承</dt>
+            <dd>戦争体験を、孫の大介（平本龍之介）に筆談で伝えた</dd>
+            <dt>備考</dt>
+            <dd>被爆者ではない（講演は祖父の戦争体験がテーマ）</dd>
+          </dl>
+        </div>
+      </header>
+
+      <section aria-labelledby="about-h">
+        <h2 id="about-h">戦争体験について</h2>
+        <p>
+          瀧本長敏は陸軍兵士として、太平洋戦争の激戦地となったラバウルへ渡った。
+          戦後、その体験を孫の大介に<strong>筆談</strong>で伝えた。耳の聞こえない孫と祖父のあいだで、
+          紙とペンを通して交わされた戦争の記憶である。
+        </p>
+        <p>
+          所属した第22飛行場大隊の移動の記録は、下の「資料」に年表としてまとめた。
+          体験の詳しい内容は、これからも資料をもとに整理して追加していく。
+        </p>
+      </section>
+
+      <section aria-labelledby="timeline-h">
+        <h2 id="timeline-h">年表 <span class="h2-note">確定している出来事のみ。詳細は資料の追加にあわせて増やしていく</span></h2>
+        <ol class="timeline">
+          <li>
+            <div class="tl-date">1922年7月1日</div>
+            <div class="tl-body">瀧本長敏、生まれる。</div>
+          </li>
+          <li>
+            <div class="tl-date">昭和16年（1941年）1月10日</div>
+            <div class="tl-body">東京陸軍航空学校で1年学んだのち所沢陸軍航空整備学校を卒業し、<strong>第22飛行場大隊</strong>に配属される（学校歴は本人の直筆メモによる）。</div>
+          </li>
+          <li>
+            <div class="tl-date">昭和17年（1942年）12月25日</div>
+            <div class="tl-body"><strong>ラバウル</strong>（現・パプアニューギニア）に到着。以後の部隊の移動は「資料」の年表にまとめた。</div>
+          </li>
+          <li>
+            <div class="tl-date">昭和21年（1946年）6月16日</div>
+            <div class="tl-body">サルミから帰国の途につき、名古屋港に帰国。</div>
+          </li>
+          <li>
+            <div class="tl-date">戦後</div>
+            <div class="tl-body">戦争体験を、孫の大介に<strong>筆談</strong>で伝える。</div>
+          </li>
+          <li>
+            <div class="tl-date">2019年4月10日</div>
+            <div class="tl-body">逝去。享年96歳9ヶ月。</div>
+          </li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="tell-h">
+        <h2 id="tell-h">体験を伝える活動</h2>
+
+        <div class="activity">
+          <h3>講演「じいちゃんを追いかけて遥かなる地へ」<span class="count-badge">これまで11回実施</span></h3>
+          <p>
+            孫の平本龍之介が、祖父から筆談で受け取った戦争体験を手話で伝える講演。
+            祖父の体験を次の世代へつなぐため、各地で続けている。
+          </p>
+        </div>
+
+        <div class="activity">
+          <h3>記録映画『ラバウルが呼んでいる』</h3>
+          <p>
+            平本龍之介が、祖父の戦地ラバウルを自ら訪ねて作った記録映画。
+          </p>
+        </div>
+      </section>
+
+      <section aria-labelledby="video-h">
+        <h2 id="video-h">紹介動画</h2>
+        <p>祖父のラバウルでの戦争体験と、それを手話で伝える講演を紹介したテレビ番組。</p>
+        <div class="video-frame">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/uRr6tjFKky8"
+            title="祖父の戦争体験と講演を紹介したテレビ番組"
+            loading="lazy"
+            allow="accelerometer; encrypted-media; picture-in-picture"
+            allowfullscreen
+            referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+        <p class="video-link">
+          動画が表示されない場合はこちら：
+          <a href="https://youtu.be/uRr6tjFKky8" target="_blank" rel="noopener">YouTubeで開く</a>
+        </p>
+      </section>
+
+      <section aria-labelledby="materials-h">
+        <h2 id="materials-h">資料</h2>
+
+        <div class="material">
+          <h3>部隊の行方 ― 第22飛行場大隊の移動</h3>
+          <p class="src-note">出典：講演資料「じいちゃんを追いかけて」（平本龍之介作成）</p>
+
+          <figure class="map-fig">
+            <a class="map-img-link" href="assets/a001.png" target="_blank" rel="noopener" aria-label="移動ルートの広域地図を拡大表示">
+              <img src="assets/a001.png" width="760" height="780" loading="lazy"
+                alt="第22飛行場大隊の移動ルートを示すアジア・太平洋の広域地図。下関から大連・ハルビンを経て東南アジア各地、ラバウル、ニューギニアへ進み、サルミから名古屋へ帰国する経路を線で結んでいる" />
+            </a>
+            <figcaption>
+              <span class="map-title">移動ルート（広域図）</span> ― 画像をタップすると拡大表示します。線は移動の順序を示す概略です。
+              <p class="route-list">下関 → 大連 → ハルビン → 大連 → バンコク → コタバル → シンガポール → パレンバン → ラングーン → パレンバン → シンガポール → ラバウル → バラレ島 → ラバウル → ブカ島 → ラバウル → ホーランジア → サルミ → 名古屋（帰国）</p>
+              <p class="map-credit"><a href="https://www.facebook.com/maps/attribution_terms" target="_blank" rel="noopener">© OpenStreetMap contributors, Map Data Legal Notices</a></p>
+            </figcaption>
+          </figure>
+
+          <ol class="timeline route">
+            <li>
+              <div class="tl-date">昭和16年（1941年）1月10日</div>
+              <div class="tl-body">所沢陸軍航空整備学校を卒業し、<strong>第22飛行場大隊</strong>に配属。のちの大隊長は<strong>天口伊兵衛</strong>少佐（山形県出身）。</div>
+            </li>
+            <li>
+              <div class="tl-date">昭和16年1月12日</div>
+              <div class="tl-body">下関港を出発。1月15日に大連、1月19日にハルビンへ。ハルビンに約10ヶ月滞在した。</div>
+            </li>
+            <li>
+              <div class="tl-date">昭和16年12月</div>
+              <div class="tl-body">12月1日に大連を出て、12月25日にバンコクへ。</div>
+            </li>
+            <li>
+              <div class="tl-date">昭和17年（1942年）</div>
+              <div class="tl-body">1月15日にコタバル、3月10日にシンガポール、5月5日にパレンバン（約4ヶ月滞在）。9月18日にラングーンへ出て、パレンバンに戻り約6ヶ月。シンガポールを経て、<strong>12月25日にラバウルに到着</strong>した。部隊の略歴によれば、この時期にはビルマのミンガラドン飛行場とメーミョウ飛行場への転進もあった。</div>
+            </li>
+            <li>
+              <div class="tl-date">昭和18年（1943年）1月5日</div>
+              <div class="tl-body">部隊の主力はニューギニア島<strong>ラエ</strong>へ上陸した。長敏のいた派遣隊はラバウルに残留した（防衛研究所の回答による）。</div>
+            </li>
+            <li>
+              <div class="tl-date">昭和18年（1943年）1月17日</div>
+              <div class="tl-body">バラレ島（ソロモン諸島）へ。長敏の直筆メモでは、1月20日にバラレ島で作戦、3月12日にラバウルへ帰還、6月にブカ島へ出て7月にラバウルへ戻ったとある。</div>
+            </li>
+            <li>
+              <div class="tl-date">昭和18年（1943年）9月7日</div>
+              <div class="tl-body">戦史叢書『東部ニューギニア方面陸軍航空作戦』には、この日夜半、第四航空軍司令部に第六飛行師団から届いた軍機電報の中に、ラエの第22飛行場大隊に触れた記述が残っている。</div>
+            </li>
+            <li>
+              <div class="tl-date">昭和18年9月〜10月</div>
+              <div class="tl-body">ラエ撤退で、主力は標高約4,100mの<strong>サラワケット山系</strong>を越えた。283名のうち207名がキアリに到着し、76名が山越えで亡くなった。この山越えは第51師団などを含む総勢約8,500名の転進で、夜間は0度近くまで冷え込み、凍死した者もいたとされる（Wikipedia「サラワケット越え」）。</div>
+            </li>
+            <li>
+              <div class="tl-date">昭和18年（1943年）12月</div>
+              <div class="tl-body">ラバウルを出発した。長敏の履歴書にはパラオ経由とあり、部隊の略歴では、マダン、ウエワクを経てホーランジアへ転進したとある（ラバウル派遣隊も主力に追及した）。</div>
+            </li>
+            <li>
+              <div class="tl-date">昭和19年（1944年）1月2日</div>
+              <div class="tl-body">ホーランジア（ニューギニア島）へ。祖父はこの地について「ここからが地獄」だったと語った。</div>
+            </li>
+            <li>
+              <div class="tl-date">昭和19年2月</div>
+              <div class="tl-body">第四航空軍の配置要図（昭和19年2月）に、第22大隊主力のホーランジア展開が記録されている。</div>
+            </li>
+            <li>
+              <div class="tl-date">昭和19年4月21日・22日</div>
+              <div class="tl-body">4月21日、600機による大空襲があり、日本軍機288機を失った。翌22日に米軍約4万人が上陸した。ホーランジアの日本軍兵力は約14,600名で、戦死・戦病死は1万名を超えたとされる（Wikipedia「ホーランジアの戦い」）。</div>
+            </li>
+            <li>
+              <div class="tl-date">昭和19年4月25日</div>
+              <div class="tl-body">ホーランジアからサルミへ撤退を開始。約250km、道路はなく、川は100以上あった。約14,600名は、飢餓・マラリア・栄養失調により約500名にまで減った。トル河では多くの部隊が渡河を許されなかったが、第22大隊は師団長の推薦で例外的に渡河を許された部隊の一つだった。</div>
+            </li>
+            <li>
+              <div class="tl-date">昭和19年7月〜昭和21年</div>
+              <div class="tl-body">部隊解散ののち、逃亡生活を送った。</div>
+            </li>
+            <li>
+              <div class="tl-date">昭和20年（1945年）8月</div>
+              <div class="tl-body">サルミ付近に残っていた将校以下60名は、<strong>第38飛行場大隊</strong>へ転属した。第38大隊は第36師団の指揮下に入り、終戦後はわずかな補給品で現地の物資調達や農耕により自活し、昭和21年6月に復員した。</div>
+            </li>
+            <li>
+              <div class="tl-date">昭和21年（1946年）2月</div>
+              <div class="tl-body">サルミ到着後、大隊長以下22名は第六飛行師団長の命令で師団長直衛として転進していた（部隊の略歴による。転進先の地名の読みは未確定）。大隊の残りは2月8日にバボ（ニューギニア島の西の端、鳥頭半島の南側でビントゥニ湾に面した地）へ転進し、南部セレベスのマリンプンを経て、5月30日に名古屋港へ上陸、31日に復員した（部隊の略歴による）。</div>
+            </li>
+            <li>
+              <div class="tl-date">昭和21年（1946年）6月</div>
+              <div class="tl-body">6月3日にサルミを出発し、6月16日に名古屋港へ帰国。18歳から23歳まで、5年5ヶ月の軍隊生活だった。</div>
+            </li>
+          </ol>
+
+          <figure class="map-fig">
+            <a class="map-img-link" href="assets/a002.png" target="_blank" rel="noopener" aria-label="ホーランジアからサルミへの撤退路の拡大地図を拡大表示">
+              <img src="assets/a002.png" width="700" height="460" loading="lazy"
+                alt="ニューギニア島北岸の拡大地図。ホーランジア（現・ジャヤプラ）から西へ約250km、サルミへ撤退した経路を線で示している" />
+            </a>
+            <figcaption>
+              <span class="map-title">ホーランジアからサルミへの撤退路（拡大図）</span> ― 昭和19年4月25日に始まった、道路のない約250kmの撤退。右のピンがホーランジア（現・ジャヤプラ）、左のピンがサルミ。画像をタップすると拡大表示します。
+              <p class="map-credit"><a href="https://www.facebook.com/maps/attribution_terms" target="_blank" rel="noopener">© OpenStreetMap contributors, Map Data Legal Notices</a></p>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="material">
+          <h3>第22飛行場大隊について ― 公式資料で裏付けられたこと</h3>
+          <p class="src-note">出典：防衛省防衛研究所の回答（令和2年2月13日付・令和3年7月1日付）、偕行社提供の部隊履歴表・略歴、熊本県の軍歴回答、長敏本人の履歴書と直筆メモ</p>
+
+          <p>
+            <strong>編成と任務。</strong>第22飛行場大隊は昭和13年（1938年）8月、満州のハルビンで編成を完結した。
+            編制は本部、整備中隊2個、警備中隊1個、材料班で、人員は約500〜600名。
+            飛行場大隊の主な任務は、飛行部隊への給養・衛生、飛行機の中間整備、飛行場の対空・対地警備、飛行場内の有線通信の配備などだった。
+            昭和14年にはノモンハン事件に参加し、その後、中国の漢口・武昌へ出動してハルビンへ帰還した。
+            なお防衛研究所の回答によれば、終戦時の陸軍航空部隊員は約70万名で、そのうち約50万名が第22大隊のような整備・補給などの地上勤務要員だった。
+          </p>
+          <p>
+            <strong>歴代の大隊長。</strong>初代・新保稔中佐、二代・島田千三郎中佐、三代・天口伊兵衛少佐。
+            天口伊兵衛は明治36年（1903年）7月10日生まれ、山形県出身、少尉候補者第13期。
+            任官の歩みは、少尉（昭和9年2月28日）、中尉（昭和11年10月1日）、大尉（昭和14年8月1日）、少佐（昭和19年8月1日）で、
+            昭和17年9月21日付で第22飛行場大隊長となった（防衛研究所の回答）。
+          </p>
+          <p>
+            <strong>師団長の日記の評価。</strong>第6飛行師団長の日記には
+            「第二十二飛大の天口伊兵衛大尉以下、ラエより山越えの経験者にて行軍力旺盛なり。糧食の収集また期待すべし」
+            と、第22大隊を高く評価する記述がある。
+          </p>
+          <p>
+            <strong>資料の出どころ。</strong>このページの部隊の記録は、防衛省防衛研究所戦史研究センターからの回答2回、
+            公益財団法人偕行社から提供された部隊履歴表・略歴（令和元年12月11日付の送付状）、
+            熊本県健康福祉部からの軍歴事項の回答（令和2年1月16日付）、
+            アジア歴史資料センターで公開されている部隊履歴表・略歴の写しをもとにしている。
+            あわせて、戦史叢書『東部ニューギニア方面陸軍航空作戦』（朝雲新聞社、1967年）の関係ページと、
+            「サラワケット越え」「ホーランジアの戦い」の概説資料も照合に使っている。
+          </p>
+          <p>
+            <strong>周辺の戦況。</strong>ホーランジアに連合軍が上陸したことで、東のウエワクにいた第18軍は孤立した。
+            孤立した第18軍へ、ビアク島西方のヌンホル島（現・ヌムフォア島）のカメリー飛行場から、
+            重爆撃機1機による薬品や乾電池などを届ける連絡飛行が4回行われ、いずれも成功したと資料に残っている。
+          </p>
+          <p>
+            <strong>所沢陸軍航空整備学校について。</strong>長敏が学んだ所沢の整備学校は、昭和13年（1938年）に所沢陸軍飛行学校から
+            下士官と幹部候補生の整備教育を分離・独立させて生まれた学校で、「陸軍航空整備学校令」（昭和13年勅令第470号、6月30日）に基づく。
+            同時に所沢陸軍飛行学校は、操縦教育を他校へ移して廃止された（防衛研究所の第1回回答による）。
+          </p>
+          <p>
+            <strong>防衛研究所でも分からなかったこと。</strong>照会への回答では、「史料がなく分からない」とされた項目もあった。
+            長敏個人の軍歴資料そのもの（防衛研究所にはなく、終戦時本籍地の都道府県が継承していたため、熊本県への照会につながった）、
+            部隊の移動の細部、昭和17年9月18日のラングーン上陸の詳しい事情、大連からハルビンへの移動手段、
+            そして第22飛行場大隊の写真（防衛研究所に所蔵なし）である。分からないことは、分からないままここに残しておく。
+          </p>
+          <p>
+            <strong>まだ照合中の点。</strong>第6飛行師団長の名前は、資料によって「福田正純」と「稲田正純」の2通りがある。
+            また、長敏の名古屋港上陸の日は、履歴書では昭和21年6月16日、第38飛行場大隊の略歴では6月17日と、1日の差がある。
+            バンコク到着の日も、資料によって12月25日・26日・28日の3通りがあり、ラバウル到着には12月25日と28日の読みがある。
+            いずれも確定するまでは、両方の説があるものとして扱う。
+          </p>
+        </div>
+
+        <div class="material">
+          <h3>第38飛行場大隊について ― 長敏が転属した部隊</h3>
+          <p class="src-note">出典：アジア歴史資料センターで公開されている「第38飛行場大隊 略歴」、防衛省防衛研究所の回答</p>
+
+          <p>
+            <strong>編成と歩み。</strong>第38飛行場大隊は昭和16年（1941年）7月26日、静岡県浜松で飛行第七戦隊において編成を完結した。
+            大阪港を出て大連に上陸し、満州の公主嶺で関東軍特種演習（関特演）に参加した。
+            その後南方へ転進し、昭和17年9月にジャワ島のタンジョンプリオク港へ上陸してカリヂャチ飛行場で作戦に参加。
+            スラバヤを経て、昭和18年にはアンボン島（リアン飛行場）とモラタイ島（アマハイ飛行場）へ進んだ。
+          </p>
+          <p>
+            <strong>ニューギニアへ。</strong>昭和18年7月22日にアンボンを出発し、ウエワク、ブーツを経てホールランヂア（ホーランジア）で
+            東部ニューギニア航空作戦に参加した。昭和19年4月に米軍が上陸すると航空作戦と地上戦闘に参加し、
+            4月21日にサルミへの転進を命じられて出発、4月25日にサルミへ到着した。同年7月1日、第36師団（雪兵団）の隷下に入った。
+          </p>
+          <p>
+            <strong>終戦と復員。</strong>昭和20年8月、サルミに残っていた第22飛行場大隊の将校以下60名がこの第38大隊へ転属し、長敏もその一人だった。
+            停戦に伴い昭和20年9月2日に戦闘行動を停止し、生存者は武装解除ののち米軍の収容所へ入った。
+            昭和21年6月3日にサルミを出発し、6月17日に名古屋港へ上陸、18日に復員した（略歴による。
+            長敏の履歴書の6月16日とは1日の差があり、照合中の点として「第22飛行場大隊について」に記した）。
+          </p>
+        </div>
+
+        <div class="material">
+          <h3>卒業アルバム ― 陸軍航空学校の記録</h3>
+          <p class="src-note">出典：瀧本家に残る陸軍航空学校の卒業アルバム</p>
+
+          <figure class="map-fig">
+            <a class="map-img-link" href="assets/a003.jpg" target="_blank" rel="noopener" aria-label="卒業アルバムの表紙を拡大表示">
+              <img src="assets/a003.jpg" width="1133" height="786" loading="lazy"
+                alt="陸軍航空学校の卒業アルバムの表紙。紺色の布表紙の左上に飛行機の絵、右下に銀文字で「2600」「東京陸軍航空學校」と記されている" />
+            </a>
+            <figcaption>
+              <span class="map-title">卒業アルバムの表紙</span> ― 紺色の布表紙に飛行機の絵と銀文字。下段の文字は「第三中隊」と読めるが薄く、読み取り中。画像をタップすると拡大表示します。
+            </figcaption>
+          </figure>
+
+          <figure class="map-fig">
+            <a class="map-img-link" href="assets/a004.jpg" target="_blank" rel="noopener" aria-label="卒業アルバムの区隊集合写真を拡大表示">
+              <img src="assets/a004.jpg" width="1206" height="870" loading="lazy"
+                alt="卒業アルバムに収められた一区隊と二区隊の集合写真。制服姿の生徒たちが校舎の前に並んでいる" />
+            </a>
+            <figcaption>
+              <span class="map-title">一区隊・二区隊の集合写真</span> ― 画像をタップすると拡大表示します。
+            </figcaption>
+          </figure>
+
+          <p>
+            紺色の布表紙に飛行機の絵と銀文字で「2600」「東京陸軍航空學校」と記された卒業アルバムが残っている。
+            中には、校長（名は「川原」と読める）と教育隊長の坂本大佐の肖像、教官と中隊幹部の集合写真、一区隊・二区隊の集合写真が収められている。
+            製作と写真撮影は立川町の村井寫眞館、印刷は東京の秀巧社だった。
+          </p>
+          <p>
+            アルバムには、後年の調査メモとみられる赤インクの手書きもある。第三中隊の九州出身者は40名で、
+            県別の内訳は鹿児島県15名、熊本県9名、大分県6名、福岡県5名、長崎県3名、佐賀県1名、沖縄県1名、宮崎県0名と書き込まれている。
+          </p>
+          <p>
+            長敏の直筆メモの学校歴（東京陸軍航空学校で1年学び、所沢の整備学校へ）と合わせると、
+            表紙の「東京陸軍航空學校」と「所沢陸軍航空整備学校を卒業」という記録は、矛盾なくつながる。
+          </p>
+        </div>
+
+        <div class="figures">
+          <div class="figure-card">
+            <h3>部隊の数字 ― 祖父の証言</h3>
+            <p class="big-num">約200名のうち、生還は12名</p>
+            <p>祖父の証言では、約200名の部隊で生き残ったのは、自分を含めて12名だった。</p>
+          </div>
+          <div class="figure-card">
+            <h3>部隊の数字 ― 『幻 ニューギニア航空戦の実相』</h3>
+            <p>同書の生死一覧表（昭和20年10月1日時点）による第22飛行場大隊の記録。</p>
+            <dl class="fig-list">
+              <dt>出発時</dt><dd>380人</dd>
+              <dt>戦病死者</dt><dd>206人</dd>
+              <dt>生死不明者</dt><dd>94人</dd>
+              <dt>転進者</dt><dd>21人</dd>
+              <dt>現存者</dt><dd>59人</dd>
+            </dl>
+          </div>
+          <div class="figure-card">
+            <h3>ホーランジアの数字 ― Wikipedia「ホーランジアの戦い」</h3>
+            <p>昭和19年4月のホーランジアの戦い全体の記録。ホーランジアにいた約14,600名のうち、日本へ帰還できたのは143名だけだったとされる。</p>
+            <dl class="fig-list">
+              <dt>日本軍の兵力</dt><dd>約14,600名</dd>
+              <dt>戦死・戦病死</dt><dd>1万名超</dd>
+              <dt>日本へ帰還</dt><dd>143名</dd>
+              <dt>米軍の上陸兵力</dt><dd>約4万名</dd>
+            </dl>
+          </div>
+        </div>
+
+        <div class="material">
+          <h3>背景の記録 ― ブログ・概説資料から</h3>
+          <p class="src-note">ここからは公式資料ではなく、戦史叢書などをもとに個人が整理したブログ記事と、Wikipediaの概説による背景の記録。出典を分けて記す</p>
+
+          <p>
+            <strong>ラエ進出の輸送（ブログ「読書放浪記録」2018年、戦史叢書などをもとに整理）。</strong>
+            昭和18年1月5日、部隊は「十八号作戦」で輸送船5隻・護衛の駆逐艦5隻によりラエへ進出した。
+            大隊本隊に第6飛行師団関係の部隊を加え、合計約400名。途中で輸送船1隻（日隈丸）が撃沈され45名が戦死し、残りは1月8日にラエへ上陸した。
+            同年11月には、猛烈な空襲のもとでラエ飛行場の維持に奮闘したことに対し、第四航空軍司令官から感謝電報と賞詞が与えられたという。
+          </p>
+          <p>
+            <strong>サラワケット越えの背景（Wikipedia「サラワケット越え」）。</strong>
+            転進に先立ち、昭和18年3〜4月、北本正路少尉（1932年ロサンゼルス五輪の陸上10,000m日本代表で、箱根駅伝の優勝選手でもあった）の
+            特別工作隊50名が22日間かけて山系を踏破し、「兵隊が越えられない道ではない」と報告していた。
+            ラエからキアリまで直線で約120kmだが、道なき道で実際はその2〜3倍。携行した食糧は10日分だった。
+            10月末までにキアリへ到着したのは陸軍5,565名・海軍1,762名で、うち987名は直ちに入院・後送を要した。
+            第51師団は編成時15,996名だったが、終戦時の生存者は2,754名だった。
+            この転進を歌った「サラワケット越え」という歌が、第51師団の下士官の作と伝わっている。
+          </p>
+          <p>
+            <strong>ホーランジアの戦いの背景（Wikipedia「ホーランジアの戦い」）。</strong>
+            日本軍約14,600名の内訳は、第18軍関係約6,600名、第四航空軍関係約7,000名、海軍約1,000名で、後方部隊が中心だった。
+            この戦いでの日本軍の捕虜は611名。上陸前の昭和19年3月30日の大空襲では、130機余りの日本軍機が地上で撃破された。
+            4月23日夜には、日本軍機1機の爆弾が米軍の弾薬庫に命中して誘爆し、連合軍に死傷124人以上、揚陸物資の約60％が焼失する損害が出たという。
+          </p>
+          <p>
+            <strong>サルミのその後（ブログ「読書放浪記録」）。</strong>
+            トル河は「命とる河」、渡河を許されなかった部隊が集まったシハラ地区は「死原」と呼ばれた。
+            ホーランジアから転進を始めた53部隊のうち、全員が死亡した部隊が4つ、生存者が5名以下に減った部隊が25あった。
+            シハラで終戦を迎えて日本へ生還できた者は500名足らずだったとされる。
+            生還者たちは戦後、「白梅会」という戦友会を作った。第22大隊の曹長だった花輪久夫氏が、2003年当時その会長を務めていた。
+          </p>
+          <p>
+            <strong>元隊員の言葉（ブログ「パプアの戦い」2013年）。</strong>
+            福岡市在住の元隊員K氏は、第22大隊を「パプア戦で最初から最後まで地獄を見た陸軍航空隊で、一番長い距離を歩いた部隊。
+            食なし、薬なし、戦友の助けもなし」と語ったという。このブログは2019年5月に閉鎖されており、印刷された記事が手元に残っている。
+          </p>
+          <p>
+            <strong>ホーランジア防衛の配置（戦史叢書『西部ニューギニア方面陸軍航空作戦』の引用）。</strong>
+            ホーランジアの防衛では、「第二十二飛行場大隊長天口伊兵衛大尉の指揮する銃数約二〇〇の兵力をネタール付近に置く」
+            と配置されていた。飛行場の整備を担う部隊が、地上戦闘の配置についていたことが分かる記述である。
+            出典：ブログ記事
+            <a href="https://gbitokyo.seesaa.net/article/201208article_33.html" target="_blank" rel="noopener">「上杉重邦軍医少佐の戦没地はどこか？(21)」</a>
+          </p>
+          <p>
+            <strong>稲田正純少将の先行部隊と第22飛行場大隊（ブログ「神は中隊の数の多い方に居る 戦史」）。</strong>
+            稲田正純少将の先行部隊は164名で、内訳は司令部50名、天口大尉以下第22飛行場大隊110名、内田正之少佐以下5名だった。
+            転進の先陣を務めたのは第22飛行場大隊第一整備中隊で、帯剣でジャングルのツタを切り開いて進んだという。
+            昭和19年5月11日には、天口大尉の図嚢（地図入れ）が盗まれた。
+            ムミでは稲田少将が第22飛行場大隊に賞詞を与え、別れの言葉に皆涙ぐんでいたと伝えられている。
+            出典：ブログ記事
+            <a href="https://kkosl.blog.fc2.com/blog-category-1-2.html" target="_blank" rel="noopener">「神は中隊の数の多い方に居る 戦史」稲田正純と第六飛行師団</a>
+          </p>
+          <p>
+            <strong>参考手記 ― 平和祈念展示資料館「労苦体験手記」。</strong>
+            第51師団・歩兵第115連隊の人の手記で、八十一号作戦でラエへ向かい、サラワケット山越えをした記録である。
+            第22飛行場大隊とは別の部隊の記録だが、同じラエへ進み、同じサラワケット越えを経験した側の記録として参考になる。
+            <a href="https://www.heiwakinen.go.jp/wp-content/uploads/archive/library/roukunote/onketsu/12/O_12_483_1.pdf" target="_blank" rel="noopener">手記を読む（PDF）</a>
+          </p>
+
+          <p class="archive-note">
+            外部の記事やPDFが将来読めなくなっても内容をたどれるよう、参照した4件の要点を以下に詳しく残す。
+            リンクは出典としてそのまま残している。
+          </p>
+
+          <div class="source-block">
+            <h4>1. 「ニューギニア戦線・第２２飛行場大隊の苦難の転進」（読書放浪記録）の要点</h4>
+            <ul class="detail-list">
+              <li>第22飛行場大隊は<strong>昭和17年12月25日にラバウルへ到着</strong>した。大隊長は<strong>天口伊兵衛大尉</strong>で、少尉候補者第13期だった。</li>
+              <li><strong>昭和18年1月5日</strong>、十八号作戦によりラエへ向かった。輸送船1隻が撃沈され<strong>45名が戦死</strong>し、残りは<strong>1月8日にラエへ上陸</strong>した。部隊は合計約400名だった。</li>
+              <li><strong>サラワケット越え</strong>では、ラエ出発時の283名のうちキアリへ到着したのは207名で、76名が死亡した。昭和18年9月14日にラエを出発し、10月中旬にキアリへ到着した。寺本熊市中将から、天口大尉と大隊へ感謝電報と賞詞が送られた。</li>
+              <li>11月までにマダンへ到着した。マダンからホーランジアへの移動時期は文献では不明だが、<strong>昭和19年2月にはすでにホーランジアへ配置</strong>されていた。</li>
+              <li>ホーランジアからサルミへの転進では、稲田正純少将が第22飛行場大隊など771名からなる第5梯団を率い、<strong>5月3日に出発</strong>した。稲田の日記には、天口大尉以下を高く評価する記述がある。</li>
+              <li>5月9日、稲田は師団司令部50名と第22飛行場大隊110名など総勢165名で先行し、<strong>5月31日にサルミへ到着</strong>した。6月12日には天口大尉以下20数名の護衛でマノクワリへ向かい、第22飛行場大隊の将兵はバボ付近で終戦を迎えた。</li>
+              <li>トル河を渡れなかった転進部隊には大きな悲劇があった。第22飛行場大隊は例外的に渡河を許可され、第36師団の指揮下で終戦まで任務に就いた。</li>
+              <li>シハラで終戦を迎え、生還できたのは約14,600名中500名足らずだった。戦友会「白梅会」の名には、雪（第36師団）に耐え、春に白い花を咲かせるという意味がある。2003年当時の白梅会会長は、第22飛行場大隊の曹長だった花輪久夫氏だった。</li>
+            </ul>
+            <p class="source-link">出典：ブログ「読書放浪記録」<a href="https://yryk.seesaa.net/article/463335729.html" target="_blank" rel="noopener">「ニューギニア戦線・第２２飛行場大隊の苦難の転進」</a></p>
+          </div>
+
+          <div class="source-block">
+            <h4>2. 「上杉重邦軍医少佐の戦没地はどこか？(21)」の要点</h4>
+            <ul class="detail-list">
+              <li>戦史叢書『西部ニューギニア方面陸軍航空作戦』の引用として、ホーランジア防衛時に<strong>「第二十二飛行場大隊長天口伊兵衛大尉の指揮する銃数約二〇〇の兵力をネタール付近に置く」</strong>と記されている。</li>
+            </ul>
+            <p class="source-link">出典：ブログ記事<a href="https://gbitokyo.seesaa.net/article/201208article_33.html" target="_blank" rel="noopener">「上杉重邦軍医少佐の戦没地はどこか？(21)」</a></p>
+          </div>
+
+          <div class="source-block">
+            <h4>3. 「神は中隊の数の多い方に居る 戦史」稲田正純と第六飛行師団の要点</h4>
+            <ul class="detail-list">
+              <li>稲田正純少将の先行部隊164名の内訳は、司令部50名、天口大尉以下第22飛行場大隊110名、内田正之少佐以下5名とされている。</li>
+              <li>5月11日に天口大尉の図嚢（地図入れ）が盗まれた。5月15日には稲田の葉巻煙草が行方不明になり、全員の所持品検査が行われて3時間を費やした。</li>
+              <li>転進の先陣は第22飛行場大隊第一整備中隊で、帯剣でジャングルのツタを切り開いて進んだ。トル河の上流は急流で渡れなかったため、下流へ回って渡河した。</li>
+              <li>サルミ到着後、飢えていた兵の中には白米を食べ過ぎて重症になる者もいた。</li>
+              <li>ムミで稲田少将が第22飛行場大隊に賞詞を与え、別れの言葉に皆涙ぐんでいた。その後、第22飛行場大隊は第二軍の指揮下に入った。</li>
+            </ul>
+            <p class="source-link">出典：ブログ「神は中隊の数の多い方に居る 戦史」<a href="https://kkosl.blog.fc2.com/blog-category-1-2.html" target="_blank" rel="noopener">稲田正純と第六飛行師団</a></p>
+          </div>
+
+          <div class="source-block">
+            <h4>4. 平和祈念展示資料館「労苦体験手記」の要点</h4>
+            <ul class="detail-list">
+              <li>第51師団・歩兵第115連隊に所属した人の手記である。八十一号作戦でラエへ向かい、サラワケット山越えをした記録が残されている。</li>
+              <li>第22飛行場大隊とは別の部隊の記録だが、同じラエへ進み、同じサラワケット越えを経験した側の記録として参考になる。</li>
+            </ul>
+            <p class="source-link">出典：平和祈念展示資料館「労苦体験手記」<a href="https://www.heiwakinen.go.jp/wp-content/uploads/archive/library/roukunote/onketsu/12/O_12_483_1.pdf" target="_blank" rel="noopener">手記を読む（PDF）</a></p>
+          </div>
+        </div>
+
+        <div class="material">
+          <h3>詩「弔 戦友」― 白梅会編</h3>
+          <p class="src-note">出典：瀧本家に残る手書きの詩（2枚）と、それに添えられていたツカモト写真館の「御写真」封筒</p>
+
+          <p>
+            ニューギニア方面で亡くなった戦友を弔う詩「弔 戦友」の手書きが残っている。
+            添えられていた封筒は、ツカモト写真館（東京都世田谷区若林、靖国神社・九段会館指定）の「御写真」封筒で、
+            手書きで「S63. 5月頃 送付しきたる」と書かれている。昭和63年（1988年）5月頃に送られてきた、というメモである。
+          </p>
+          <p>
+            この手書きの書き手が誰かは、この資料には書かれておらず、未確認である。
+            以下、写真とあわせて読み取り文をそのまま載せる。
+          </p>
+          <p>
+            白梅会の由来が分かった。シハラから生きて還った人々が戦後つくった戦友会で、
+            「雪（第36師団）にどんなに痛めつけられ、迫害を受けても、それに耐え、やがて春には白い花を咲かせて見せる」
+            という意味だという（久山忍『西部ニューギニア戦線 極限の戦場』p154による）。
+            詩の「雪兵」は第36師団（雪兵団）のこと。トル河は「命とる河」、シハラは「死原」と呼ばれていた。
+            詩の「命取河」「死原湾」「雪兵冷酷」はこの体験を指す。
+          </p>
+          <p>
+            出典：ブログ記事
+            <a href="https://yryk.seesaa.net/article/463335729.html" target="_blank" rel="noopener">「ニューギニア戦線・第２２飛行場大隊の苦難の転進」（読書放浪記録）</a>
+          </p>
+
+          <figure class="map-fig">
+            <a class="map-img-link" href="assets/a005.jpg" target="_blank" rel="noopener" aria-label="ツカモト写真館の封筒を拡大表示">
+              <img src="assets/a005.jpg" width="1206" height="1608" loading="lazy"
+                alt="ツカモト写真館の「御写真」封筒。上部に手書きで「S63. 5月頃 送付しきたる」と書かれ、下部に「貴方の想い出をつくる 靖国神社・九段会館指定 ツカモト写真館 東京都世田谷区若林1—25—24」と印刷されている" />
+            </a>
+            <figcaption>
+              <span class="map-title">ツカモト写真館の「御写真」封筒</span> ― 手書きで「S63. 5月頃 送付しきたる」とある。画像をタップすると拡大表示します。
+            </figcaption>
+          </figure>
+
+          <figure class="map-fig">
+            <a class="map-img-link" href="assets/a006.jpg" target="_blank" rel="noopener" aria-label="詩「弔 戦友」1枚目を拡大表示">
+              <img src="assets/a006.jpg" width="904" height="1206" loading="lazy"
+                alt="詩「弔 戦友」1枚目の手書き。右上に題と「白梅会編」、和歌に続いて漢詩8句とその読み下し、左端に和歌が縦書きで記されている" />
+            </a>
+            <figcaption>
+              <span class="map-title">詩「弔 戦友」1枚目</span> ― 画像をタップすると拡大表示します。
+            </figcaption>
+          </figure>
+
+          <div class="poem">
+            <p class="poem-title">「弔 戦友」</p>
+            <p class="poem-editor">白梅会編</p>
+            <p class="waka">
+              今もなお柳子の葉末に吹く風は<br />
+              逝きにし戦友の咽々の声
+            </p>
+            <div class="poem-verses">
+              <p class="verse"><span class="verse-main">驕敵蔽空天日昏</span><span class="verse-read">（驕敵空を蔽て天日昏し）</span></p>
+              <p class="verse"><span class="verse-main">翼折弾尽我軍艱</span><span class="verse-read">（翼折れ弾尽き我軍艱む）</span></p>
+              <p class="verse"><span class="verse-main">向西転進樹海深</span><span class="verse-read">（西に向って転進するも樹海は深く）</span></p>
+              <p class="verse"><span class="verse-main">雪兵冷酷作戦山</span><span class="verse-read">（雪兵は冷酷なり作戦山）</span> <span class="verse-note">※「雪兵」は第36師団（雪兵団）を指す</span></p>
+              <p class="verse"><span class="verse-main">命取河渦巻渉阻</span><span class="verse-read">（命を取る河は渦巻き渉るを阻み）</span></p>
+              <p class="verse"><span class="verse-main">悲風惨憺死原湾</span><span class="verse-read">（悲風惨憺死原の湾）</span></p>
+              <p class="verse"><span class="verse-main">星霜四昔骨無収</span><span class="verse-read">（星霜四昔骨収むる無く）</span></p>
+              <p class="verse"><span class="verse-main">六千将士朽不還</span><span class="verse-read">（六千の将士朽ちて不還）</span></p>
+            </div>
+            <p class="waka">
+              遥かなり「パプア」の空を偲びつつ<br />
+              御魂弔う白梅の友
+            </p>
+          </div>
+
+          <figure class="map-fig">
+            <a class="map-img-link" href="assets/a007.jpg" target="_blank" rel="noopener" aria-label="詩「弔 戦友」2枚目を拡大表示">
+              <img src="assets/a007.jpg" width="1608" height="1206" loading="lazy"
+                alt="詩「弔 戦友」2枚目の手書き。右側に漢詩7句とその読み下しと和歌、左側に詩の由来を記した説明文が縦書きで記されている" />
+            </a>
+            <figcaption>
+              <span class="map-title">詩「弔 戦友」2枚目</span> ― 左側は詩の由来を記した説明文。画像をタップすると拡大表示します。
+            </figcaption>
+          </figure>
+
+          <div class="poem">
+            <div class="poem-verses">
+              <p class="verse"><span class="verse-main">英霊自南還</span><span class="verse-read">（英霊南より還る）</span></p>
+              <p class="verse"><span class="verse-main">異境曝骨十餘年</span><span class="verse-read">（異境に骨を曝す十余年）</span></p>
+              <p class="verse"><span class="verse-main">鬼哭啾啾誰不憐</span><span class="verse-read">（鬼哭啾々誰か憐まざらんや）</span></p>
+              <p class="verse"><span class="verse-main">勇躍曽上遠征旅</span><span class="verse-read">（勇躍曽て上る遠征の旅）</span></p>
+              <p class="verse"><span class="verse-main">無言今還故國天</span><span class="verse-read">（無言今還る故国の天）</span></p>
+              <p class="verse"><span class="verse-main">戦争末路何悲壮</span><span class="verse-read">（戦争の末路何ぞ悲壮なる）</span></p>
+              <p class="verse"><span class="verse-main">涙迸胸迫英霊前</span><span class="verse-read">（涙は迸り胸は迫る英霊の前）</span></p>
+            </div>
+            <p class="waka">
+              靖国の宮にみたまはしずまるも<br />
+              おりおりかえれ母の夢路に
+            </p>
+            <div class="poem-explain">
+              <h4>説明文（原文）</h4>
+              <p>
+                この詩は昭和三十一年厚生省派遣の遺骨収集船大成丸が「ニューギニア方面」及び「モルッカ諸島」より遺骨を奉還して千鳥ヶ淵墓苑に納め、昭和三十四年にその第一回目の慰霊祭を営むに際し厚生省の委嘱に依り福岡市の松口月城先生が作詩された詩であります。和歌は大江少尉作です。ちなみに九九会が富士山頂に建立せる鎮魂碑の碑下にこの詩が銅板に彫刻されて遺骨代りに埋めてあります。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="material">
+          <h3>『シンガポール ―運命の転機―』と附図の書き込み</h3>
+          <p class="src-note">出典：祖父・瀧本長敏から孫の平本龍之介がもらった本（辻政信著『シンガポール ―運命の転機―』）と、その附図</p>
+
+          <p>
+            辻政信著『シンガポール ―運命の転機―』は、祖父・瀧本長敏から孫がもらった本である。
+            本の中の附図「第二十五軍マレー作戦経過要図」には、赤鉛筆でルートが手書きされている。
+            長敏が実際に通った道筋を書き込んだものとみられるが、断定はできない。
+          </p>
+          <p>
+            附図には青鉛筆で「於クワンタン」「竹本戦死」「木南戦死」と書き込まれている。印刷文字にも「クワンタン占領」とある。クワンタンはマレー半島東海岸の町で、竹本・木南の二人はそこで戦死した記録とみられる。二人が誰かは未確認。
+          </p>
+
+          <figure class="map-fig">
+            <a class="map-img-link" href="assets/a008.jpg" target="_blank" rel="noopener" aria-label="『シンガポール ―運命の転機―』の表紙を拡大表示">
+              <img src="assets/a008.jpg" width="905" height="1206" loading="lazy"
+                alt="『シンガポール ―運命の転機―』の表紙。色あせた表紙に「SINGAPORE ―運命の転機―」と「辻 政信著」と記されている" />
+            </a>
+            <figcaption>
+              <span class="map-title">『シンガポール ―運命の転機―』の表紙</span> ― 祖父・長敏から孫がもらった本。画像をタップすると拡大表示します。
+            </figcaption>
+          </figure>
+
+          <figure class="map-fig">
+            <a class="map-img-link" href="assets/a009.jpg" target="_blank" rel="noopener" aria-label="附図「第二十五軍マレー作戦経過要図」を拡大表示">
+              <img src="assets/a009.jpg" width="905" height="1206" loading="lazy"
+                alt="附図「第二十五軍マレー作戦経過要図」。マレー半島の作戦図に、赤鉛筆でルートが手書きされ、右側には青鉛筆の書き込みがある" />
+            </a>
+            <figcaption>
+              <span class="map-title">附図「第二十五軍マレー作戦経過要図」</span> ― 赤鉛筆でルートが書き込まれている。長敏が通った道筋とみられるが、断定はできない。画像をタップすると拡大表示します。
+            </figcaption>
+          </figure>
+
+          <figure class="map-fig">
+            <a class="map-img-link" href="assets/a010.jpg" target="_blank" rel="noopener" aria-label="地図の青鉛筆の書き込みの拡大を拡大表示">
+              <img src="assets/a010.jpg" width="905" height="1206" loading="lazy"
+                alt="地図の青鉛筆の書き込みの拡大。「於クワンタン」「竹本戦死」「木南戦死」と書かれている" />
+            </a>
+            <figcaption>
+              <span class="map-title">青鉛筆の書き込み（拡大）</span> ― 「於クワンタン」「竹本戦死」「木南戦死」と書き込まれている。竹本・木南の二人が誰かは未確認。画像をタップすると拡大表示します。
+            </figcaption>
+          </figure>
+
+          <figure class="map-fig">
+            <a class="map-img-link" href="assets/a011.jpg" target="_blank" rel="noopener" aria-label="附図の青鉛筆書き込みの拡大写真を拡大表示">
+              <img src="assets/a011.jpg" width="572" height="602" loading="lazy"
+                alt="附図の青鉛筆書き込みの拡大写真。縦書きで「於クワンタン」「竹本戦死」「木南戦死」と書かれ、左側には印刷文字で「クワンタン占領」とある" />
+            </a>
+            <figcaption>
+              <span class="map-title">青鉛筆の書き込み（拡大写真）</span> ― 「於クワンタン」「竹本戦死」「木南戦死」。印刷文字にも「クワンタン占領」とある。画像をタップすると拡大表示します。
+            </figcaption>
+          </figure>
+
+          <p>
+            本の余白には、長敏の手書きで歌「遺骨を抱いて」の歌詞が書き写されている。
+            作詞は「現地生総理軍曹」と読める（要確認）。
+          </p>
+
+          <figure class="map-fig">
+            <a class="map-img-link" href="assets/a012.jpg" target="_blank" rel="noopener" aria-label="本の余白に長敏が手書きした歌「遺骨を抱いて」の歌詞を拡大表示">
+              <img src="assets/a012.jpg" width="1204" height="1606" loading="lazy"
+                alt="『シンガポール ―運命の転機―』の余白に、長敏の手書きで縦書きに書き写された歌「遺骨を抱いて」の歌詞。1番から5番までと、題名、作詞「現地生総理軍曹」と読める文字が記されている" />
+            </a>
+            <figcaption>
+              <span class="map-title">本の余白の手書き ― 歌「遺骨を抱いて」</span> ― 長敏の手書きで歌詞が書き写されている。画像をタップすると拡大表示します。
+            </figcaption>
+          </figure>
+
+          <div class="school-song">
+            <h4>歌「遺骨を抱いて」（歌詞の読み取り）</h4>
+            <p class="song-note">読み取り（不確かな字には（？）を付ける）。作詞は「現地生総理軍曹」と読める（要確認）。</p>
+            <p>1. 一番乗りをやるんだと<br />力で死んだ戦友の<br />遺骨を抱いて今入る<br />シンガポールの街の朝</p>
+            <p>2. 友よ見てくれあの凪だ<br />マラッカ海の十字星<br />夜に日についた進裏（？）に<br />君と歩がめた（？）あの日生を</p>
+            <p>3. 負けずぎらいの戦友（？）の<br />かたみの旗を取り出して<br />雨によごれたよせ書きを<br />山の頂上に立ててやる</p>
+            <p>4. 男で何で泣くものか<br />かんでこらえた感激も<br />山から起きる万歳に<br />思はず涙がぬれてくる</p>
+            <p>5. シンガポールは落ちしても<br />未だ進裏（？）はこれからだ<br />遺骨を抱いて我は行く<br />待ってくれよ戦友よ</p>
+          </div>
+        </div>
+
+        <div class="material">
+          <h3>卒業アルバム ― 陸軍航空整備学校（昭和16年11月）</h3>
+          <p class="src-note">出典：瀧本家に残る陸軍航空整備学校 第一教育隊の卒業アルバム（第八期少年飛行兵・整備、昭和16年11月）</p>
+          <p>
+            昭和16年（1941年）11月の卒業記念アルバムが残っている。表紙には「卒業記念 昭和十六年十一月
+            陸軍航空整備學校 第一教育隊」とある。校歌、記念塔、校長・教育隊長・教官ら、第一から第八までの内務班、
+            演習や行軍の様子、第八期少年飛行兵（整備）の卒業写真まで、全34枚をアルバムの順に載せる。
+            画像をタップすると拡大表示します。
+          </p>
+          <p>
+            長敏がどの内務班にいたか、集合写真の中のどの位置にいるかは、未確認である。
+            説明文の一部が切れて判読困難な写真、読みが要確認の写真は、その旨を各写真に記した。
+          </p>
+
+          <h4 class="album-group">表紙と校歌</h4>
+          <div class="album-grid">
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a013.jpg" target="_blank" rel="noopener" aria-label="卒業記念 昭和十六年十一月 陸軍航空整備學校 第一教育隊（表紙）を拡大表示">
+                <img src="assets/a013.jpg" width="1206" height="904" loading="lazy" alt="卒業記念 昭和十六年十一月 陸軍航空整備學校 第一教育隊（表紙）" />
+              </a>
+              <figcaption>卒業記念 昭和十六年十一月 陸軍航空整備學校 第一教育隊（表紙）</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a014.jpg" target="_blank" rel="noopener" aria-label="陸軍航空技術學校々歌（陸軍戸山学校軍楽隊作曲）を拡大表示">
+                <img src="assets/a014.jpg" width="1206" height="1608" loading="lazy" alt="陸軍航空技術學校々歌（陸軍戸山学校軍楽隊作曲）" />
+              </a>
+              <figcaption>陸軍航空技術學校々歌（陸軍戸山学校軍楽隊作曲）</figcaption>
+            </figure>
+          </div>
+          <div class="school-song">
+            <h4>陸軍航空技術學校々歌（歌詞の読み取り）</h4>
+            <p class="song-note">作曲：陸軍戸山学校軍楽隊。以下は写真からの読み取りで、一部は判読できていない。</p>
+            <p>一、飛ぶや萬里の大空遠く<br />軍機に編隊機翼を並べ<br />戦闘偵察爆撃共に<br />雄姿は堂々爆音高く<br />儼たり皇國空軍威容</p>
+            <p>二、空の活動地上の整備<br />神技の操縦完備の機能<br />雙輪等しく進むが如し<br />徐に勝利の素地を</p>
+            <p>三、航空技術の精華を究め<br />器材の整備に魂込めて<br />制空覇権の基を開き<br />空中戦闘王者の誉<br />われ等は眺めて心に誇る</p>
+            <p>四、武蔵野原頭若草萌えて<br />白雪萬古の霊峰仰ぎ<br />皇國航空発祥の地に</p>
+            <p>五、世界に冠たるわが皇軍に<br />華と咲きたる航空兵の<br />基幹を育む学の庭に<br />畏し五條の聖旨を守り<br />精神を鍛えて伎倆を磨く</p>
+          </div>
+
+          <h4 class="album-group">記念塔と先生方</h4>
+          <div class="album-grid">
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a015.jpg" target="_blank" rel="noopener" aria-label="木村徳田両中尉記念塔を拡大表示">
+                <img src="assets/a015.jpg" width="1206" height="1608" loading="lazy" alt="木村徳田両中尉記念塔" />
+              </a>
+              <figcaption>木村徳田両中尉記念塔</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a016.jpg" target="_blank" rel="noopener" aria-label="校長閣下 中富少将を拡大表示">
+                <img src="assets/a016.jpg" width="1206" height="1608" loading="lazy" alt="校長閣下 中富少将" />
+              </a>
+              <figcaption>校長閣下 中富少将</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a017.jpg" target="_blank" rel="noopener" aria-label="教育隊長 加藤大佐を拡大表示">
+                <img src="assets/a017.jpg" width="1206" height="1608" loading="lazy" alt="教育隊長 加藤大佐" />
+              </a>
+              <figcaption>教育隊長 加藤大佐</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a018.jpg" target="_blank" rel="noopener" aria-label="教育隊長 青柳中佐を拡大表示">
+                <img src="assets/a018.jpg" width="1206" height="1608" loading="lazy" alt="教育隊長 青柳中佐" />
+              </a>
+              <figcaption>教育隊長 青柳中佐</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a019.jpg" target="_blank" rel="noopener" aria-label="大塚大尉を拡大表示">
+                <img src="assets/a019.jpg" width="1206" height="1608" loading="lazy" alt="大塚大尉" />
+              </a>
+              <figcaption>大塚大尉</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a020.jpg" target="_blank" rel="noopener" aria-label="中隊長 中村大尉を拡大表示">
+                <img src="assets/a020.jpg" width="1206" height="1608" loading="lazy" alt="中隊長 中村大尉" />
+              </a>
+              <figcaption>中隊長 中村大尉</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a021.jpg" target="_blank" rel="noopener" aria-label="平山少尉を拡大表示">
+                <img src="assets/a021.jpg" width="1206" height="1608" loading="lazy" alt="平山少尉" />
+              </a>
+              <figcaption>平山少尉</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a022.jpg" target="_blank" rel="noopener" aria-label="長嶺少尉を拡大表示">
+                <img src="assets/a022.jpg" width="1206" height="1608" loading="lazy" alt="長嶺少尉" />
+              </a>
+              <figcaption>長嶺少尉</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a023.jpg" target="_blank" rel="noopener" aria-label="増村少尉を拡大表示">
+                <img src="assets/a023.jpg" width="1206" height="1608" loading="lazy" alt="増村少尉" />
+              </a>
+              <figcaption>増村少尉</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a024.jpg" target="_blank" rel="noopener" aria-label="梶見習士官・江口見習士官を拡大表示">
+                <img src="assets/a024.jpg" width="1206" height="904" loading="lazy" alt="梶見習士官・江口見習士官" />
+              </a>
+              <figcaption>梶見習士官・江口見習士官</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a025.jpg" target="_blank" rel="noopener" aria-label="将校2名（説明文は一部切れて判読困難）を拡大表示">
+                <img src="assets/a025.jpg" width="1206" height="904" loading="lazy" alt="将校2名（説明文は一部切れて判読困難）" />
+              </a>
+              <figcaption>将校2名（説明文は一部切れて判読困難）</figcaption>
+            </figure>
+          </div>
+
+          <h4 class="album-group">内務班</h4>
+          <p>第一内務班から第八内務班までの集合写真。長敏がどの内務班にいたか、写真の中の位置は未確認である。</p>
+          <div class="album-grid">
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a026.jpg" target="_blank" rel="noopener" aria-label="第一内務班を拡大表示">
+                <img src="assets/a026.jpg" width="1206" height="904" loading="lazy" alt="第一内務班" />
+              </a>
+              <figcaption>第一内務班</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a027.jpg" target="_blank" rel="noopener" aria-label="第二内務班を拡大表示">
+                <img src="assets/a027.jpg" width="1206" height="904" loading="lazy" alt="第二内務班" />
+              </a>
+              <figcaption>第二内務班</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a028.jpg" target="_blank" rel="noopener" aria-label="第三内務班を拡大表示">
+                <img src="assets/a028.jpg" width="1206" height="904" loading="lazy" alt="第三内務班" />
+              </a>
+              <figcaption>第三内務班</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a029.jpg" target="_blank" rel="noopener" aria-label="第四内務班を拡大表示">
+                <img src="assets/a029.jpg" width="1206" height="904" loading="lazy" alt="第四内務班" />
+              </a>
+              <figcaption>第四内務班</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a030.jpg" target="_blank" rel="noopener" aria-label="第五内務班を拡大表示">
+                <img src="assets/a030.jpg" width="1206" height="904" loading="lazy" alt="第五内務班" />
+              </a>
+              <figcaption>第五内務班</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a031.jpg" target="_blank" rel="noopener" aria-label="第六内務班を拡大表示">
+                <img src="assets/a031.jpg" width="1206" height="904" loading="lazy" alt="第六内務班" />
+              </a>
+              <figcaption>第六内務班</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a032.jpg" target="_blank" rel="noopener" aria-label="第七内務班を拡大表示">
+                <img src="assets/a032.jpg" width="1206" height="904" loading="lazy" alt="第七内務班" />
+              </a>
+              <figcaption>第七内務班</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a033.jpg" target="_blank" rel="noopener" aria-label="第八内務班を拡大表示">
+                <img src="assets/a033.jpg" width="1206" height="904" loading="lazy" alt="第八内務班" />
+              </a>
+              <figcaption>第八内務班</figcaption>
+            </figure>
+          </div>
+
+          <h4 class="album-group">演習と行軍</h4>
+          <div class="album-grid">
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a034.jpg" target="_blank" rel="noopener" aria-label="愛機ト共ニ（其三）を拡大表示">
+                <img src="assets/a034.jpg" width="1206" height="904" loading="lazy" alt="愛機ト共ニ（其三）" />
+              </a>
+              <figcaption>愛機ト共ニ（其三）</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a035.jpg" target="_blank" rel="noopener" aria-label="愛機ト共ニ（其四）を拡大表示">
+                <img src="assets/a035.jpg" width="1206" height="904" loading="lazy" alt="愛機ト共ニ（其四）" />
+              </a>
+              <figcaption>愛機ト共ニ（其四）</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a036.jpg" target="_blank" rel="noopener" aria-label="鉾田演習中ノ一時（其一〜其四）を拡大表示">
+                <img src="assets/a036.jpg" width="1206" height="904" loading="lazy" alt="鉾田演習中ノ一時（其一〜其四）" />
+              </a>
+              <figcaption>鉾田演習中ノ一時（其一〜其四）</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a037.jpg" target="_blank" rel="noopener" aria-label="鉾田演習中ノ一時（其五）・小田原行軍（其一〜其五）を拡大表示">
+                <img src="assets/a037.jpg" width="1206" height="904" loading="lazy" alt="鉾田演習中ノ一時（其五）・小田原行軍（其一〜其五）" />
+              </a>
+              <figcaption>鉾田演習中ノ一時（其五）・小田原行軍（其一〜其五）</figcaption>
+            </figure>
+          </div>
+
+          <h4 class="album-group">中尉・班長・区隊長と鎌倉大佛</h4>
+          <div class="album-grid">
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a038.jpg" target="_blank" rel="noopener" aria-label="石井中尉を拡大表示">
+                <img src="assets/a038.jpg" width="1206" height="1608" loading="lazy" alt="石井中尉" />
+              </a>
+              <figcaption>石井中尉</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a039.jpg" target="_blank" rel="noopener" aria-label="小野中尉を拡大表示">
+                <img src="assets/a039.jpg" width="1206" height="1608" loading="lazy" alt="小野中尉" />
+              </a>
+              <figcaption>小野中尉</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a040.jpg" target="_blank" rel="noopener" aria-label="班長（説明文の読みは要確認）を拡大表示">
+                <img src="assets/a040.jpg" width="1206" height="1608" loading="lazy" alt="班長（説明文の読みは要確認）" />
+              </a>
+              <figcaption>班長（説明文の読みは要確認）</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a041.jpg" target="_blank" rel="noopener" aria-label="班長（説明文の読みは要確認）を拡大表示">
+                <img src="assets/a041.jpg" width="1206" height="1608" loading="lazy" alt="班長（説明文の読みは要確認）" />
+              </a>
+              <figcaption>班長（説明文の読みは要確認）</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a042.jpg" target="_blank" rel="noopener" aria-label="小田原演習（帰途 鎌倉大佛前にて）を拡大表示">
+                <img src="assets/a042.jpg" width="1206" height="904" loading="lazy" alt="小田原演習（帰途 鎌倉大佛前にて）" />
+              </a>
+              <figcaption>小田原演習（帰途 鎌倉大佛前にて）</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a043.jpg" target="_blank" rel="noopener" aria-label="区隊長を拡大表示">
+                <img src="assets/a043.jpg" width="1206" height="1608" loading="lazy" alt="区隊長" />
+              </a>
+              <figcaption>区隊長</figcaption>
+            </figure>
+          </div>
+
+          <h4 class="album-group">戦友と卒業写真</h4>
+          <div class="album-grid">
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a044.jpg" target="_blank" rel="noopener" aria-label="山口尚貴君。写真に「friend of mine」「yamaguchi」の書き込み。説明：「軍航校を通じての戦友 山口尚貴君」「ラングーン爆撃にて散華する」を拡大表示">
+                <img src="assets/a044.jpg" width="1206" height="904" loading="lazy" alt="山口尚貴君。写真に「friend of mine」「yamaguchi」の書き込み。説明：「軍航校を通じての戦友 山口尚貴君」「ラングーン爆撃にて散華する」" />
+              </a>
+              <figcaption>山口尚貴君。写真に「friend of mine」「yamaguchi」の書き込み。説明：「軍航校を通じての戦友 山口尚貴君」「ラングーン爆撃にて散華する」</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a045.jpg" target="_blank" rel="noopener" aria-label="整備演習（其二）を拡大表示">
+                <img src="assets/a045.jpg" width="1206" height="904" loading="lazy" alt="整備演習（其二）" />
+              </a>
+              <figcaption>整備演習（其二）</figcaption>
+            </figure>
+            <figure class="album-fig wide">
+              <a class="map-img-link" href="assets/a046.jpg" target="_blank" rel="noopener" aria-label="第八期少年飛行兵（整備）卒業写真、昭和十六年十一月を拡大表示">
+                <img src="assets/a046.jpg" width="1206" height="904" loading="lazy" alt="第八期少年飛行兵（整備）卒業写真、昭和十六年十一月" />
+              </a>
+              <figcaption>第八期少年飛行兵（整備）卒業写真、昭和十六年十一月</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <p class="materials-more">
+          手紙、日記、写真、軍の記録、筆談の記録などの資料は、これから順に追加していく。
+        </p>
+      </section>
+
+      <footer>
+        <p>瀧本長敏の戦争体験の記録ページ。内容は資料の追加にあわせて随時更新する。</p>
+      </footer>
+
+    </div>
+  </body>
+</html>
