@@ -1,7 +1,6 @@
 <!doctype html>
 <html lang="ja">
 <head>
-<meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
@@ -292,6 +291,11 @@
   .fam .kin-label,.tl-item .kin-label{margin:0 2px 0 7px;vertical-align:2px;white-space:nowrap}
   .tl-item h3 .kin-label{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans",sans-serif}
   #shinichiSelf{white-space:nowrap}
+
+  /* all person (face) photos are shown as circles */
+  .face,.gl-face,.face-inline,.fam-face,.vp-face,.vp-btn img,img[src*="assets/face-"]{
+    border-radius:50%;object-fit:cover;aspect-ratio:1/1;flex:none;
+  }
 </style>
 </head>
 <body>
@@ -309,12 +313,12 @@
   </header>
 
   <div class="viewpoint viewpoint-fixed">
-    <img class="vp-face" src="assets/a6486331407bc.png" alt="小平慎一の顔写真" width="240" height="240">
+    <img class="vp-face" src="assets/a6ee034ca7923.png" alt="小平慎一の顔写真" width="240" height="240">
     <div class="vp-main">
       <div class="vp-head"><span class="vp-title">あなたは小平慎一さんです</span></div>
       <p class="vp-status">この家系図の続柄は、すべて<b>慎一さんから見た言い方</b>（父・母・姉・祖父・おじ・いとこ等）で表示しています。慎一さんの場所は、金色で囲んで「あなたはここ」と示しています。</p>
       <p class="vp-position"><b>あなたの位置：</b>小平欽之輔・永子の子で、寛子の弟です。</p>
-      <p class="vp-close"><b>近い家族：</b><b>父</b>・欽之輔（故人）　<b>母</b>・永子（故人）　<b>姉</b>・寛子　<b>祖父</b>・邦之輔　<b>祖母</b>・もとい　<b>母方の祖父</b>・倉澤美徳（故人）　<b>母方の祖母</b>・ゆきえ（故人）</p>
+      <p class="vp-close"><b>近い家族：</b><b>父</b>・欽之輔（故人）　<b>母</b>・永子（故人）　<b>姉</b>・<img class="face-inline" src="assets/a28728767811d.png" alt="小平寛子の顔写真" width="240" height="240" loading="lazy"><b>寛子</b>　<b>祖父</b>・邦之輔　<b>祖母</b>・もとい　<b>母方の祖父</b>・倉澤美徳（故人）　<b>母方の祖母</b>・ゆきえ（故人）</p>
       <button type="button" class="vp-jump" id="vpJump">系図の中で本人を見る</button>
     </div>
   </div>
@@ -325,7 +329,7 @@
     <p class="sec-lead">慎一さんの実家。戦国期に諏訪・武田に仕えた信州の武士の家で、その系譜は家に伝わる巻物の家系図に残されています。続柄はすべて、慎一さんから見た言い方で表示しています。</p>
 
     <div class="kamon">
-      <img src="assets/aa13a23b0e020.jpg" alt="小平家代々之墓に彫られた桐紋（紋名は未確定）" width="240" height="240">
+      <img src="assets/a3f6c63c327e9.jpg" alt="小平家代々之墓に彫られた桐紋（紋名は未確定）" width="240" height="240">
       <div>
         <div class="kamon-name">小平家の家紋：未確定（葉だけの桐紋）</div>
         <p>小平家代々之墓の上部に彫られた紋です。花はなく、桐の葉3枚が丸に収まった形をしていますが、葉だけの桐紋には似た紋名が複数あり、まだ断定できていません。候補は「丸に三つ桐」「桐車」「頭合せ三つ桐」で、「丸に巴三つ桐」は図版と形が違うため除外できます。決め手は葉の間に小さな花があるかどうかですが、風化した彫りからは確認できず、未確定のままにしています。</p>
@@ -334,8 +338,8 @@
 
     <div class="grave-photos single">
       <figure>
-        <button type="button" class="thumb-btn photo-open" data-full="assets/a936cce4348bb.png" data-cap="小平家代々之墓 ─ 信州・諏訪の正願寺。墓石の上部には桐紋が彫られています（紋名は未確定）" aria-label="小平家代々之墓の写真を拡大表示する">
-          <img src="assets/a936cce4348bb.png" alt="小平家代々之墓（正願寺）" width="1052" height="1871" loading="lazy">
+        <button type="button" class="thumb-btn photo-open" data-full="assets/afef8b5446326.jpg" data-cap="小平家代々之墓 ─ 信州・諏訪の正願寺。墓石の上部には桐紋が彫られています（紋名は未確定）" aria-label="小平家代々之墓の写真を拡大表示する">
+          <img src="assets/afef8b5446326.jpg" alt="小平家代々之墓（正願寺）" width="900" height="1601" loading="lazy">
         </button>
         <figcaption>小平家代々之墓 ─ 信州・諏訪の正願寺にあります。墓石の上部には桐紋が彫られています（紋名は未確定です）。 <span class="tap-hint">タップで拡大</span></figcaption>
       </figure>
@@ -345,7 +349,7 @@
       <h3>小平家の墓 ─ 正願寺</h3>
       <p class="grave-addr"><b>正願寺（浄土宗・桑原山不断院正願寺）</b> ─ 河合曽良の菩提寺<br>〒392-0005 長野県諏訪市岡村1丁目15-3<br>小平家代々之墓はこの境内にあります。</p>
       <a class="map-embed" href="https://www.google.com/maps/search/?api=1&query=36.0417139,138.1242531" target="_blank" rel="noopener" aria-label="正願寺の地図をGoogleマップで開く">
-        <img src="assets/a80066fc38547.jpg" alt="正願寺（長野県諏訪市岡村1丁目15-3）の地図。中央の赤い丸が正願寺の位置" width="720" height="480" loading="lazy">
+        <img src="assets/a1084fb43d484.jpg" alt="正願寺（長野県諏訪市岡村1丁目15-3）の地図。中央の赤い丸が正願寺の位置" width="720" height="480" loading="lazy">
       </a>
       <p class="map-credit">地図：© OpenStreetMap contributors</p>
       <div class="map-actions">
@@ -409,9 +413,9 @@
         <p>父・欽之輔は<b>諏訪</b>の人、母・永子は<b>別所温泉（長野県上田市）</b>の人。母・永子は諏訪で眠っています。巻物は永子さんの家にありました。</p>
       </div>
       <div class="tl-item">
-        <div class="era">現代</div>
-        <h3>寛子<span class="kin-label">姉</span></h3>
-        <p>慎一さんの姉です。小平家から嫁ぎました。</p>
+        <div class="era">現代 ・ 1950年11月6日生</div>
+        <h3><img class="face-inline" src="assets/a28728767811d.png" alt="小平寛子の顔写真" width="240" height="240" loading="lazy">小平 寛子<span class="kin-label">姉</span></h3>
+        <p>父・<b>欽之輔</b>と母・<b>永子</b>の娘で、<b>慎一さんの姉</b>です。</p>
       </div>
     </div>
 
@@ -424,11 +428,12 @@
           <h3>小平家</h3>
           <p class="fam-lead">祖父・邦之輔から、父・欽之輔、姉・寛子と慎一さんへ</p>
           <ul>
-            <li><img class="face-inline" src="assets/a5b92da5866d5.png" alt="きしの顔写真" width="600" height="600" loading="lazy"><span class="nm">きし</span><span class="kin-label">父方曾祖母</span> <span class="dt">慶応3年（1867年）生まれ ・ 99歳で死去 ・ 邦之輔の母</span></li>
-            <li><img class="face-inline" src="assets/adb41180f9246.png" alt="小平邦之輔の顔写真" width="600" height="600" loading="lazy"><span class="nm">小平 邦之輔</span><span class="kin-label">祖父（父方）</span> <span class="dt">くにのすけ ・ 長男（7人兄妹）</span> ― 妻・<img class="face-inline" src="assets/a29853331433e.png" alt="小平もといの顔写真" width="600" height="600" loading="lazy"><b>池内 もとい</b><span class="kin-label">祖母（父方）</span></li>
-            <li><img class="face-inline" src="assets/af952a24dc30c.png" alt="小平欽之輔の顔写真" width="600" height="600" loading="lazy"><span class="nm">小平 欽之輔</span><span class="kin-label">父</span> <span class="dt">読み未確認</span> ― 妻・<img class="face-inline" src="assets/ac459b320ceab.png" alt="小平永子の顔写真" width="240" height="240" loading="lazy"><b>永子</b><span class="kin-label">母</span>（旧姓・倉澤）
+            <li><img class="face-inline" src="assets/a64585e2533b3.png" alt="きしの顔写真" width="240" height="240" loading="lazy"><span class="nm">きし</span><span class="kin-label">父方曾祖母</span> <span class="dt">慶応3年（1867年）生まれ ・ 99歳で死去 ・ 邦之輔の母</span></li>
+            <li><img class="face-inline" src="assets/a19d57c1bb181.png" alt="小平邦之輔の顔写真" width="240" height="240" loading="lazy"><span class="nm">小平 邦之輔</span><span class="kin-label">祖父（父方）</span> <span class="dt">くにのすけ ・ 長男（7人兄妹）</span> ― 妻・<img class="face-inline" src="assets/a558bd50747e9.png" alt="小平もといの顔写真" width="240" height="240" loading="lazy"><b>池内 もとい</b><span class="kin-label">祖母（父方）</span></li>
+            <li><img class="face-inline" src="assets/a1e16a8168fe2.png" alt="小平欽之輔の顔写真" width="240" height="240" loading="lazy"><span class="nm">小平 欽之輔</span><span class="kin-label">父</span> <span class="dt">読み未確認</span> ― 妻・<img class="face-inline" src="assets/ae245e6f3c48a.png" alt="小平永子の顔写真" width="240" height="240" loading="lazy"><b>永子</b><span class="kin-label">母</span>（旧姓・倉澤）
               <ul>
-                <li>子：<b>寛子</b><span class="kin-label">姉</span>（1950年11月6日生）、<span class="person-inline viewpoint-self" id="shinichiSelf"><img class="face-inline" src="assets/a6486331407bc.png" alt="小平慎一の顔写真" width="240" height="240" loading="lazy"><b>慎一</b>（寛子の弟）</span><span class="self-badge">あなたはここ</span></li>
+                <li>子：<img class="face-inline" src="assets/a28728767811d.png" alt="小平寛子の顔写真" width="240" height="240" loading="lazy"><b>寛子</b><span class="kin-label">姉</span>（1950年11月6日生）<span class="dt">欽之輔・永子の娘、慎一さんの姉</span></li>
+                <li>子：<span class="person-inline viewpoint-self" id="shinichiSelf"><img class="face-inline" src="assets/a6ee034ca7923.png" alt="小平慎一の顔写真" width="240" height="240" loading="lazy"><b>慎一</b>（寛子の弟）</span><span class="self-badge">あなたはここ</span></li>
               </ul>
             </li>
           </ul>
@@ -437,12 +442,12 @@
           <h3>倉澤家</h3>
           <p class="fam-lead">母・永子の実家 ─ 「倉澤」は母・永子の旧姓です</p>
           <ul>
-            <li><img class="face-inline" src="assets/a4ef57c6fea89.png" alt="倉澤美徳の顔写真" width="600" height="600" loading="lazy"><span class="nm">倉澤 美徳</span><span class="kin-label">母方祖父</span> <span class="dt">よしのり ・ メモには「つるつるのおじいちゃん」</span> ― 妻・<img class="face-inline" src="assets/ac602f2499301.png" alt="ゆきえの顔写真" width="600" height="600" loading="lazy"><b>ゆきえ</b><span class="kin-label">母方祖母</span>（旧姓・池内）
+            <li><img class="face-inline" src="assets/a555a8912497a.png" alt="倉澤美徳の顔写真" width="240" height="240" loading="lazy"><span class="nm">倉澤 美徳</span><span class="kin-label">母方祖父</span> <span class="dt">よしのり ・ メモには「つるつるのおじいちゃん」</span> ― 妻・<img class="face-inline" src="assets/a4e9a4f719f11.png" alt="ゆきえの顔写真" width="240" height="240" loading="lazy"><b>ゆきえ</b><span class="kin-label">母方祖母</span>（旧姓・池内）
               <ul>
                 <li>子：<b>永子</b><span class="kin-label">母</span>（父・欽之輔へ嫁ぎました）、<b>昭</b><span class="kin-label">母の弟（おじ）</span></li>
               </ul>
             </li>
-            <li><img class="face-inline" src="assets/a66e03c26c981.png" alt="倉澤昭の顔写真" width="600" height="600" loading="lazy"><span class="nm">倉澤 昭</span><span class="kin-label">おじ（母の弟）</span> ― 妻・<b>翠</b><span class="kin-label">おじ・昭の妻</span> <span class="dt">みどり</span>
+            <li><img class="face-inline" src="assets/a849c474d80d7.png" alt="倉澤昭の顔写真" width="240" height="240" loading="lazy"><span class="nm">倉澤 昭</span><span class="kin-label">おじ（母の弟）</span> ― 妻・<b>翠</b><span class="kin-label">おじ・昭の妻</span> <span class="dt">みどり</span>
               <ul><li>子：里佳、直ゆき<span class="kin-label">いとこ</span></li></ul>
             </li>
           </ul>
@@ -451,7 +456,7 @@
           <h3>池内家</h3>
           <p class="fam-lead">医者の家 ─ 祖母・もといと母方祖母・ゆきえ姉妹の実家</p>
           <ul>
-            <li>子：<img class="face-inline" src="assets/ac602f2499301.png" alt="ゆきえの顔写真" width="600" height="600" loading="lazy"><b>ゆきえ</b><span class="kin-label">母方祖母</span>（倉澤美徳へ）、<img class="face-inline" src="assets/a29853331433e.png" alt="小平もといの顔写真" width="600" height="600" loading="lazy"><b>もとい</b><span class="kin-label">祖母（父方）</span>（小平邦之輔へ）、<b>兄</b><span class="kin-label">祖母たちの兄（大おじ）</span>（軍人）、<b>弟</b><span class="kin-label">祖母たちの弟（大おじ）</span>（医者）
+            <li>子：<img class="face-inline" src="assets/a4e9a4f719f11.png" alt="ゆきえの顔写真" width="240" height="240" loading="lazy"><b>ゆきえ</b><span class="kin-label">母方祖母</span>（倉澤美徳へ）、<img class="face-inline" src="assets/a558bd50747e9.png" alt="小平もといの顔写真" width="240" height="240" loading="lazy"><b>もとい</b><span class="kin-label">祖母（父方）</span>（小平邦之輔へ）、<b>兄</b><span class="kin-label">祖母たちの兄（大おじ）</span>（軍人）、<b>弟</b><span class="kin-label">祖母たちの弟（大おじ）</span>（医者）
               <ul><li>弟の息子が<b>孝夫さん</b><span class="kin-label">父・母のいとこ</span>です</li></ul>
             </li>
           </ul>
@@ -465,16 +470,16 @@
           <h3>倉澤家の墓誌</h3>
           <p class="fam-lead">倉澤家の墓誌に刻まれた記録です</p>
           <ul>
-            <li><img class="fam-face" src="assets/a4ef57c6fea89.png" alt="倉澤美徳の顔写真" width="600" height="600" loading="lazy"><span class="nm">倉澤 美徳</span><span class="kin-label">母方祖父</span> <span class="dt">昭和60年（1985年）10月24日没、94才</span><br>戒名 ─ 普門院徳園慧正居士</li>
-            <li><img class="fam-face" src="assets/ac602f2499301.png" alt="ゆきえの顔写真" width="600" height="600" loading="lazy"><span class="nm">ゆきえ</span><span class="kin-label">母方祖母</span> <span class="dt">美徳の妻 ・ 昭和52年（1977年）9月13日没、77才</span><br>戒名 ─ 信解院徳室昌廣大姉</li>
+            <li><img class="fam-face" src="assets/a555a8912497a.png" alt="倉澤美徳の顔写真" width="240" height="240" loading="lazy"><span class="nm">倉澤 美徳</span><span class="kin-label">母方祖父</span> <span class="dt">昭和60年（1985年）10月24日没、94才</span><br>戒名 ─ 普門院徳園慧正居士</li>
+            <li><img class="fam-face" src="assets/a4e9a4f719f11.png" alt="ゆきえの顔写真" width="240" height="240" loading="lazy"><span class="nm">ゆきえ</span><span class="kin-label">母方祖母</span> <span class="dt">美徳の妻 ・ 昭和52年（1977年）9月13日没、77才</span><br>戒名 ─ 信解院徳室昌廣大姉</li>
             <li><span class="nm">俊</span><span class="kin-label">母の兄（伯父）</span> <span class="dt">長男 ・ 昭和13年（1938年）5月18日没、17才</span><br>戒名 ─ 俊岳泰温居士</li>
-            <li><img class="fam-face" src="assets/a66e03c26c981.png" alt="倉澤昭の顔写真" width="600" height="600" loading="lazy"><span class="nm">昭</span><span class="kin-label">おじ（母の弟）</span> <span class="dt">次男 ・ 平成31年（2019年）1月19日没、85才</span><br>戒名 ─ 圓通院法眼昭弘居士</li>
+            <li><img class="fam-face" src="assets/a849c474d80d7.png" alt="倉澤昭の顔写真" width="240" height="240" loading="lazy"><span class="nm">昭</span><span class="kin-label">おじ（母の弟）</span> <span class="dt">次男 ・ 平成31年（2019年）1月19日没、85才</span><br>戒名 ─ 圓通院法眼昭弘居士</li>
             <li><span class="nm">翠</span><span class="kin-label">おじ・昭の妻</span> <span class="dt">昭の妻 ・ 令和7年（2025年）3月1日没、89才</span><br>戒名 ─ 圓明院昭室翠寂大姉</li>
             <li><span class="nm">倉太郎の二女</span> <span class="dt">明治30年（1897年）10月9日没、10才</span><span class="reading">名前は要確認</span></li>
           </ul>
           <p class="grave-loc">倉澤家の墓は、<b>安楽寺（曹洞宗・崇福山安楽寺）</b>の墓地にあります。<br>〒386-1431 長野県上田市別所温泉2361<br>国宝の<b>八角三重塔</b>がある寺です。墓のそばに立つ卒塔婆は、翠さん（圓明院昭室翠寂大姉）のものです。</p>
           <a class="map-embed" href="https://www.google.com/maps/search/?api=1&query=36.3521797,138.1531444" target="_blank" rel="noopener" aria-label="安楽寺の地図をGoogleマップで開く">
-            <img src="assets/afe61ec275924.jpg" alt="安楽寺（長野県上田市別所温泉2361）の地図。中央の赤い丸が安楽寺の位置" width="720" height="480" loading="lazy">
+            <img src="assets/aeaf66edd4593.jpg" alt="安楽寺（長野県上田市別所温泉2361）の地図。中央の赤い丸が安楽寺の位置" width="720" height="480" loading="lazy">
           </a>
           <p class="map-credit">地図：© OpenStreetMap contributors</p>
           <div class="map-actions">
@@ -483,20 +488,20 @@
           </div>
           <div class="grave-photos">
             <figure>
-              <button type="button" class="thumb-btn photo-open" data-full="assets/ad4d449d535a8.jpg" data-cap="倉澤家の墓と墓誌。手前の卒塔婆は翠さんのもの" aria-label="倉澤家の墓の写真を拡大表示する">
-                <img src="assets/ad4d449d535a8.jpg" alt="安楽寺の墓地にある倉澤家の墓と墓誌" width="2494" height="1871" loading="lazy">
+              <button type="button" class="thumb-btn photo-open" data-full="assets/a12f32613096c.jpg" data-cap="倉澤家の墓と墓誌。手前の卒塔婆は翠さんのもの" aria-label="倉澤家の墓の写真を拡大表示する">
+                <img src="assets/a12f32613096c.jpg" alt="安楽寺の墓地にある倉澤家の墓と墓誌" width="1400" height="1050" loading="lazy">
               </button>
               <figcaption>倉澤家の墓と墓誌 <span class="tap-hint">タップで拡大</span></figcaption>
             </figure>
             <figure>
-              <button type="button" class="thumb-btn photo-open" data-full="assets/a9c076df6939e.png" data-cap="安楽寺の国宝・八角三重塔と、その前の墓地" aria-label="安楽寺の八角三重塔の写真を拡大表示する">
-                <img src="assets/a9c076df6939e.png" alt="安楽寺の国宝・八角三重塔と墓地" width="1170" height="1559" loading="lazy">
+              <button type="button" class="thumb-btn photo-open" data-full="assets/a1585978393c5.jpg" data-cap="安楽寺の国宝・八角三重塔と、その前の墓地" aria-label="安楽寺の八角三重塔の写真を拡大表示する">
+                <img src="assets/a1585978393c5.jpg" alt="安楽寺の国宝・八角三重塔と墓地" width="900" height="1199" loading="lazy">
               </button>
               <figcaption>八角三重塔と墓地 <span class="tap-hint">タップで拡大</span></figcaption>
             </figure>
             <figure>
-              <button type="button" class="thumb-btn photo-open" data-full="assets/a4a594c117246.jpg" data-cap="安楽寺の案内図 ─ 八角三重塔は境内の奥にあります" aria-label="安楽寺の案内図を拡大表示する">
-                <img src="assets/a4a594c117246.jpg" alt="曹洞宗・崇福山安楽寺の案内図" width="2494" height="1871" loading="lazy">
+              <button type="button" class="thumb-btn photo-open" data-full="assets/a34d481ea3408.jpg" data-cap="安楽寺の案内図 ─ 八角三重塔は境内の奥にあります" aria-label="安楽寺の案内図を拡大表示する">
+                <img src="assets/a34d481ea3408.jpg" alt="曹洞宗・崇福山安楽寺の案内図" width="1400" height="1050" loading="lazy">
               </button>
               <figcaption>安楽寺の案内図 <span class="tap-hint">タップで拡大</span></figcaption>
             </figure>
@@ -506,9 +511,9 @@
           <h3>小平家の墓誌</h3>
           <p class="fam-lead">小平家代々之墓の墓誌に刻まれた記録です。読み切れていない部分は「読み取り中」と明記しています</p>
           <ul>
-            <li><img class="fam-face" src="assets/ac459b320ceab.png" alt="小平永子の顔写真" width="240" height="240" loading="lazy"><span class="nm">小平 永子</span><span class="kin-label">母</span> <span class="dt">平成28年（2016年）4月18日没、90才</span><br>戒名 ─ 真明院寶誉書光永和大姉</li>
-            <li><img class="fam-face" src="assets/af952a24dc30c.png" alt="小平欽之輔の顔写真" width="600" height="600" loading="lazy"><span class="nm">小平 欽之輔</span><span class="kin-label">父</span><span class="reading">没年月日は読み取り中</span><br>戒名 ─ 真光院実信誠照欽心居士</li>
-            <li><img class="fam-face" src="assets/adb41180f9246.png" alt="小平邦之輔の顔写真" width="600" height="600" loading="lazy"><span class="nm">小平 邦之輔</span><span class="kin-label">祖父（父方）</span><span class="reading">詳細は読み取り中</span><br>戒名は「喜正院邦誉静信…居士」と読めます</li>
+            <li><img class="fam-face" src="assets/ae245e6f3c48a.png" alt="小平永子の顔写真" width="240" height="240" loading="lazy"><span class="nm">小平 永子</span><span class="kin-label">母</span> <span class="dt">平成28年（2016年）4月18日没、90才</span><br>戒名 ─ 真明院寶誉書光永和大姉</li>
+            <li><img class="fam-face" src="assets/a1e16a8168fe2.png" alt="小平欽之輔の顔写真" width="240" height="240" loading="lazy"><span class="nm">小平 欽之輔</span><span class="kin-label">父</span><span class="reading">没年月日は読み取り中</span><br>戒名 ─ 真光院実信誠照欽心居士</li>
+            <li><img class="fam-face" src="assets/a19d57c1bb181.png" alt="小平邦之輔の顔写真" width="240" height="240" loading="lazy"><span class="nm">小平 邦之輔</span><span class="kin-label">祖父（父方）</span><span class="reading">詳細は読み取り中</span><br>戒名は「喜正院邦誉静信…居士」と読めます</li>
           </ul>
         </div>
       </div>
