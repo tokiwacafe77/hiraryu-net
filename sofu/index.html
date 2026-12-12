@@ -1,7 +1,6 @@
 <!doctype html>
 <html lang="ja">
   <head>
-<meta name="robots" content="noindex,nofollow">
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
@@ -250,6 +249,14 @@
       .album-fig a.map-img-link { display: block; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; line-height: 0; }
       .album-fig img { width: 100%; height: auto; display: block; }
       .album-fig figcaption { color: var(--ink-soft); font-size: 0.86rem; line-height: 1.6; margin-top: 6px; }
+      .album-fig a.has-badge { position: relative; }
+      .nagatoshi-badge {
+        position: absolute; top: 8px; left: 8px; z-index: 1;
+        background: var(--accent); color: #fff; border-radius: 999px;
+        padding: 2px 12px; font-size: 0.8rem; font-weight: 700; line-height: 1.6;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+      }
+      @media (prefers-color-scheme: dark) { .nagatoshi-badge { color: #1c130f; } }
       .school-song {
         font-family: "Shippori Mincho", "Hiragino Mincho ProN", serif;
         background: var(--accent-soft); border-radius: 6px;
@@ -261,6 +268,66 @@
         font-size: 0.86rem; margin: 0 0 16px;
       }
       .school-song p { margin: 0 0 16px; }
+
+      /* ---------- 階級の階段 ---------- */
+      .rank-intro { color: var(--ink-soft); }
+      .rank-intro strong { color: var(--ink); }
+      .rank-ladder { margin: 22px 0 14px; }
+      .rank-axis {
+        color: var(--accent); font-weight: 700; font-size: 0.88rem;
+        margin: 0 0 10px; text-align: right;
+      }
+      .rank-axis.bottom { margin: 10px 0 0; text-align: left; color: var(--ink-faint); }
+      .rank-group {
+        margin: 16px 0 6px; margin-left: calc(var(--lvl) * 10px);
+        font-size: 0.82rem; font-weight: 700; letter-spacing: 0.14em;
+        color: var(--ink-faint);
+      }
+      .rank-group:first-of-type { margin-top: 0; }
+      .rank-row {
+        display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 14px;
+        margin-left: calc(var(--lvl) * 10px);
+        background: var(--surface); border: 1px solid var(--rule);
+        border-bottom: none; padding: 7px 16px;
+      }
+      .rank-row.last { border-bottom: 1px solid var(--rule); }
+      .rank-name {
+        font-family: "Shippori Mincho", "Hiragino Mincho ProN", serif;
+        font-weight: 700; font-size: 1.08rem; min-width: 3.4em;
+      }
+      .rank-desc { color: var(--ink-soft); font-size: 0.94rem; flex: 1 1 12em; }
+      .rank-row.nagatoshi {
+        background: var(--accent-soft); border-color: var(--accent);
+        box-shadow: inset 4px 0 0 var(--accent);
+      }
+      .rank-row.nagatoshi .rank-desc { color: var(--ink); }
+      .rank-mark {
+        background: var(--accent); color: #fff; border-radius: 999px;
+        padding: 0 12px; font-size: 0.8rem; font-weight: 700; white-space: nowrap;
+      }
+      @media (prefers-color-scheme: dark) { .rank-mark { color: #1c130f; } }
+      .rank-note { color: var(--ink-faint); font-size: 0.88rem; }
+      .rank-meter { margin: 20px 0 4px; }
+      .rank-meter-title { font-weight: 700; margin: 0 0 8px; }
+      .rank-meter-title .now { color: var(--accent); }
+      .rank-pips {
+        display: flex; justify-content: space-between; gap: 2px;
+        font-size: clamp(0.85rem, 4.2vw, 1.35rem); line-height: 1.2;
+      }
+      .rank-pips .pip { color: var(--rule); }
+      .rank-pips .pip.on { color: var(--accent); }
+      .rank-pips .pip.top { color: var(--accent); font-size: 1.25em; }
+      .rank-meter-ends {
+        display: flex; justify-content: space-between;
+        color: var(--ink-faint); font-size: 0.82rem; margin-top: 4px;
+      }
+      .rank-star { color: var(--ink-faint); font-size: 1.05rem; }
+      .rank-row.nagatoshi .rank-star { color: var(--accent); }
+      @media (max-width: 620px) {
+        .rank-row, .rank-group { margin-left: calc(var(--lvl) * 4px); }
+        .rank-row { padding: 7px 12px; }
+        .rank-desc { flex-basis: 9em; }
+      }
 
       footer {
         margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--rule);
@@ -307,6 +374,70 @@
         <p>
           所属した第22飛行場大隊の移動の記録は、下の「資料」に年表としてまとめた。
           体験の詳しい内容は、これからも資料をもとに整理して追加していく。
+        </p>
+      </section>
+
+      <section aria-labelledby="rank-h">
+        <h2 id="rank-h">階級の階段 <span class="h2-note">旧日本陸軍の階級を、下から上へ</span></h2>
+        <p class="rank-intro">
+          軍隊の階級は、階段のように一段ずつ上がっていく。下が入口で、<strong>上に行くほど階級が高い</strong>。
+          大きく分けると、下から<strong>兵</strong>（二等兵〜兵長）、<strong>下士官</strong>（伍長〜曹長）、
+          その上の<strong>准尉</strong>、そして部隊を指揮する側の<strong>士官</strong>（少尉〜大将）になる。
+          色の付いた段が、資料で確認できる長敏さんの歩みである。
+        </p>
+
+        <div class="rank-meter" role="img" aria-label="階級17段のうち、長敏さんは7段目の曹長まで到達したことを示す星のメーター">
+          <p class="rank-meter-title">長敏さんの到達点：17段のうち<span class="now">7段目・曹長</span>まで</p>
+          <div class="rank-pips" aria-hidden="true">
+            <span class="pip on">★</span><span class="pip on">★</span><span class="pip on">★</span><span class="pip on">★</span><span class="pip on">★</span><span class="pip on">★</span><span class="pip top">★</span><span class="pip">★</span><span class="pip">★</span><span class="pip">★</span><span class="pip">★</span><span class="pip">★</span><span class="pip">★</span><span class="pip">★</span><span class="pip">★</span><span class="pip">★</span><span class="pip">★</span>
+          </div>
+          <div class="rank-meter-ends" aria-hidden="true"><span>二等兵（入口）</span><span>大将（一番上）</span></div>
+        </div>
+
+        <div class="rank-ladder">
+          <p class="rank-axis">↑ 上に行くほど階級が高い</p>
+
+          <p class="rank-group" style="--lvl:14">将官（士官）</p>
+          <div class="rank-row" style="--lvl:16"><span class="rank-star" aria-hidden="true">☆</span><span class="rank-name">大将</span><span class="rank-desc">将官の一番上</span></div>
+          <div class="rank-row" style="--lvl:15"><span class="rank-star" aria-hidden="true">☆</span><span class="rank-name">中将</span><span class="rank-desc">師団長クラス</span></div>
+          <div class="rank-row last" style="--lvl:14"><span class="rank-star" aria-hidden="true">☆</span><span class="rank-name">少将</span><span class="rank-desc">師団長クラス</span></div>
+
+          <p class="rank-group" style="--lvl:11">佐官（士官）</p>
+          <div class="rank-row" style="--lvl:13"><span class="rank-star" aria-hidden="true">☆</span><span class="rank-name">大佐</span><span class="rank-desc">連隊長クラス</span></div>
+          <div class="rank-row" style="--lvl:12"><span class="rank-star" aria-hidden="true">☆</span><span class="rank-name">中佐</span><span class="rank-desc">大隊長クラス</span></div>
+          <div class="rank-row last" style="--lvl:11"><span class="rank-star" aria-hidden="true">☆</span><span class="rank-name">少佐</span><span class="rank-desc">大隊長クラス</span></div>
+
+          <p class="rank-group" style="--lvl:8">尉官（士官）</p>
+          <div class="rank-row" style="--lvl:10"><span class="rank-star" aria-hidden="true">☆</span><span class="rank-name">大尉</span><span class="rank-desc">中隊長クラス</span></div>
+          <div class="rank-row" style="--lvl:9"><span class="rank-star" aria-hidden="true">☆</span><span class="rank-name">中尉</span><span class="rank-desc">小隊長から中隊の幹部クラス</span></div>
+          <div class="rank-row last" style="--lvl:8"><span class="rank-star" aria-hidden="true">☆</span><span class="rank-name">少尉</span><span class="rank-desc">ここから士官。部隊を指揮する側に入る</span></div>
+
+          <p class="rank-group" style="--lvl:7">准尉</p>
+          <div class="rank-row last" style="--lvl:7"><span class="rank-star" aria-hidden="true">☆</span><span class="rank-name">准尉</span><span class="rank-desc">下士官と士官のあいだ</span></div>
+
+          <p class="rank-group" style="--lvl:4">下士官</p>
+          <div class="rank-row nagatoshi" style="--lvl:6"><span class="rank-star" aria-hidden="true">★</span><span class="rank-name">曹長</span><span class="rank-desc">下士官の一番上</span><span class="rank-mark">長敏さん・昭和20年</span></div>
+          <div class="rank-row nagatoshi" style="--lvl:5"><span class="rank-star" aria-hidden="true">★</span><span class="rank-name">軍曹</span><span class="rank-desc">班をまとめる下士官</span><span class="rank-mark">長敏さん・昭和18年10月1日</span></div>
+          <div class="rank-row nagatoshi last" style="--lvl:4"><span class="rank-star" aria-hidden="true">★</span><span class="rank-name">伍長</span><span class="rank-desc">小さな班のリーダー</span><span class="rank-mark">長敏さん・昭和17年9月1日</span></div>
+
+          <p class="rank-group" style="--lvl:0">兵</p>
+          <div class="rank-row nagatoshi" style="--lvl:3"><span class="rank-star" aria-hidden="true">★</span><span class="rank-name">兵長</span><span class="rank-desc">兵士の中で一番上</span><span class="rank-mark">長敏さん・昭和17年4月1日</span></div>
+          <div class="rank-row" style="--lvl:2"><span class="rank-star" aria-hidden="true">☆</span><span class="rank-name">上等兵</span><span class="rank-desc">慣れた兵士</span></div>
+          <div class="rank-row" style="--lvl:1"><span class="rank-star" aria-hidden="true">☆</span><span class="rank-name">一等兵</span><span class="rank-desc">少し慣れてきた兵士</span></div>
+          <div class="rank-row last" style="--lvl:0"><span class="rank-star" aria-hidden="true">☆</span><span class="rank-name">二等兵</span><span class="rank-desc">入ったばかりの兵士</span></div>
+
+          <p class="rank-axis bottom">↓ 階段の入口</p>
+        </div>
+
+        <p>
+          つまり長敏さんは、兵士の一番上である<strong>兵長</strong>から、班のリーダー<strong>伍長</strong>、
+          班をまとめる<strong>軍曹</strong>を経て、<strong>下士官の一番上・曹長</strong>まで上がった。
+          士官ではないが、下士官としては最上位まで進んだことになる。
+        </p>
+        <p class="rank-note">
+          長敏さんの印と日付は、熊本県民生労働部援護課長の証明がある履歴書による。
+          兵長より前の階級は、確認できる資料がないため印を付けていない。
+          星のメーターは、階段全体の中で曹長がどの位置にあるかを示すものである。
         </p>
       </section>
 
@@ -385,8 +516,8 @@
           <p class="src-note">出典：講演資料「じいちゃんを追いかけて」（平本龍之介作成）</p>
 
           <figure class="map-fig">
-            <a class="map-img-link" href="assets/a001.png" target="_blank" rel="noopener" aria-label="移動ルートの広域地図を拡大表示">
-              <img src="assets/a001.png" width="760" height="780" loading="lazy"
+            <a class="map-img-link" href="assets/a48fe2b3c2b6a.png" target="_blank" rel="noopener" aria-label="移動ルートの広域地図を拡大表示">
+              <img src="assets/a48fe2b3c2b6a.png" width="760" height="780" loading="lazy"
                 alt="第22飛行場大隊の移動ルートを示すアジア・太平洋の広域地図。下関から大連・ハルビンを経て東南アジア各地、ラバウル、ニューギニアへ進み、サルミから名古屋へ帰国する経路を線で結んでいる" />
             </a>
             <figcaption>
@@ -468,8 +599,8 @@
           </ol>
 
           <figure class="map-fig">
-            <a class="map-img-link" href="assets/a002.png" target="_blank" rel="noopener" aria-label="ホーランジアからサルミへの撤退路の拡大地図を拡大表示">
-              <img src="assets/a002.png" width="700" height="460" loading="lazy"
+            <a class="map-img-link" href="assets/a0e94b2295841.png" target="_blank" rel="noopener" aria-label="ホーランジアからサルミへの撤退路の拡大地図を拡大表示">
+              <img src="assets/a0e94b2295841.png" width="700" height="460" loading="lazy"
                 alt="ニューギニア島北岸の拡大地図。ホーランジア（現・ジャヤプラ）から西へ約250km、サルミへ撤退した経路を線で示している" />
             </a>
             <figcaption>
@@ -561,18 +692,18 @@
           <p class="src-note">出典：瀧本家に残る陸軍航空学校の卒業アルバム</p>
 
           <figure class="map-fig">
-            <a class="map-img-link" href="assets/a003.jpg" target="_blank" rel="noopener" aria-label="卒業アルバムの表紙を拡大表示">
-              <img src="assets/a003.jpg" width="1133" height="786" loading="lazy"
+            <a class="map-img-link" href="assets/a270f6793ee23.jpg" target="_blank" rel="noopener" aria-label="卒業アルバムの表紙を拡大表示">
+              <img src="assets/a270f6793ee23.jpg" width="1133" height="786" loading="lazy"
                 alt="陸軍航空学校の卒業アルバムの表紙。紺色の布表紙の左上に飛行機の絵、右下に銀文字で「2600」「東京陸軍航空學校」と記されている" />
             </a>
             <figcaption>
-              <span class="map-title">卒業アルバムの表紙</span> ― 紺色の布表紙に飛行機の絵と銀文字。下段の文字は「第三中隊」と読めるが薄く、読み取り中。画像をタップすると拡大表示します。
+              <span class="map-title">卒業アルバムの表紙</span> ― 紺色の布表紙に飛行機の絵と銀文字。下段の文字は「第三中隊」。この写真帖の全41枚は、下の「卒業記念写真帖 ― 東京陸軍航空学校 第三中隊（昭和15年）」に載せた。画像をタップすると拡大表示します。
             </figcaption>
           </figure>
 
           <figure class="map-fig">
-            <a class="map-img-link" href="assets/a004.jpg" target="_blank" rel="noopener" aria-label="卒業アルバムの区隊集合写真を拡大表示">
-              <img src="assets/a004.jpg" width="1206" height="870" loading="lazy"
+            <a class="map-img-link" href="assets/a2e6c5b43a2bf.jpg" target="_blank" rel="noopener" aria-label="卒業アルバムの区隊集合写真を拡大表示">
+              <img src="assets/a2e6c5b43a2bf.jpg" width="1206" height="870" loading="lazy"
                 alt="卒業アルバムに収められた一区隊と二区隊の集合写真。制服姿の生徒たちが校舎の前に並んでいる" />
             </a>
             <figcaption>
@@ -760,8 +891,8 @@
           </p>
 
           <figure class="map-fig">
-            <a class="map-img-link" href="assets/a005.jpg" target="_blank" rel="noopener" aria-label="ツカモト写真館の封筒を拡大表示">
-              <img src="assets/a005.jpg" width="1206" height="1608" loading="lazy"
+            <a class="map-img-link" href="assets/a581cb4fc3b14.jpg" target="_blank" rel="noopener" aria-label="ツカモト写真館の封筒を拡大表示">
+              <img src="assets/a581cb4fc3b14.jpg" width="1206" height="1608" loading="lazy"
                 alt="ツカモト写真館の「御写真」封筒。上部に手書きで「S63. 5月頃 送付しきたる」と書かれ、下部に「貴方の想い出をつくる 靖国神社・九段会館指定 ツカモト写真館 東京都世田谷区若林1—25—24」と印刷されている" />
             </a>
             <figcaption>
@@ -770,8 +901,8 @@
           </figure>
 
           <figure class="map-fig">
-            <a class="map-img-link" href="assets/a006.jpg" target="_blank" rel="noopener" aria-label="詩「弔 戦友」1枚目を拡大表示">
-              <img src="assets/a006.jpg" width="904" height="1206" loading="lazy"
+            <a class="map-img-link" href="assets/a496d0903bab4.jpg" target="_blank" rel="noopener" aria-label="詩「弔 戦友」1枚目を拡大表示">
+              <img src="assets/a496d0903bab4.jpg" width="904" height="1206" loading="lazy"
                 alt="詩「弔 戦友」1枚目の手書き。右上に題と「白梅会編」、和歌に続いて漢詩8句とその読み下し、左端に和歌が縦書きで記されている" />
             </a>
             <figcaption>
@@ -803,8 +934,8 @@
           </div>
 
           <figure class="map-fig">
-            <a class="map-img-link" href="assets/a007.jpg" target="_blank" rel="noopener" aria-label="詩「弔 戦友」2枚目を拡大表示">
-              <img src="assets/a007.jpg" width="1608" height="1206" loading="lazy"
+            <a class="map-img-link" href="assets/a79f98c5caa8f.jpg" target="_blank" rel="noopener" aria-label="詩「弔 戦友」2枚目を拡大表示">
+              <img src="assets/a79f98c5caa8f.jpg" width="1608" height="1206" loading="lazy"
                 alt="詩「弔 戦友」2枚目の手書き。右側に漢詩7句とその読み下しと和歌、左側に詩の由来を記した説明文が縦書きで記されている" />
             </a>
             <figcaption>
@@ -849,8 +980,8 @@
           </p>
 
           <figure class="map-fig">
-            <a class="map-img-link" href="assets/a008.jpg" target="_blank" rel="noopener" aria-label="『シンガポール ―運命の転機―』の表紙を拡大表示">
-              <img src="assets/a008.jpg" width="905" height="1206" loading="lazy"
+            <a class="map-img-link" href="assets/aa4b5fc660093.jpg" target="_blank" rel="noopener" aria-label="『シンガポール ―運命の転機―』の表紙を拡大表示">
+              <img src="assets/aa4b5fc660093.jpg" width="905" height="1206" loading="lazy"
                 alt="『シンガポール ―運命の転機―』の表紙。色あせた表紙に「SINGAPORE ―運命の転機―」と「辻 政信著」と記されている" />
             </a>
             <figcaption>
@@ -859,8 +990,8 @@
           </figure>
 
           <figure class="map-fig">
-            <a class="map-img-link" href="assets/a009.jpg" target="_blank" rel="noopener" aria-label="附図「第二十五軍マレー作戦経過要図」を拡大表示">
-              <img src="assets/a009.jpg" width="905" height="1206" loading="lazy"
+            <a class="map-img-link" href="assets/a9677d8ac59d3.jpg" target="_blank" rel="noopener" aria-label="附図「第二十五軍マレー作戦経過要図」を拡大表示">
+              <img src="assets/a9677d8ac59d3.jpg" width="905" height="1206" loading="lazy"
                 alt="附図「第二十五軍マレー作戦経過要図」。マレー半島の作戦図に、赤鉛筆でルートが手書きされ、右側には青鉛筆の書き込みがある" />
             </a>
             <figcaption>
@@ -869,8 +1000,8 @@
           </figure>
 
           <figure class="map-fig">
-            <a class="map-img-link" href="assets/a010.jpg" target="_blank" rel="noopener" aria-label="地図の青鉛筆の書き込みの拡大を拡大表示">
-              <img src="assets/a010.jpg" width="905" height="1206" loading="lazy"
+            <a class="map-img-link" href="assets/a8555e8b80ef1.jpg" target="_blank" rel="noopener" aria-label="地図の青鉛筆の書き込みの拡大を拡大表示">
+              <img src="assets/a8555e8b80ef1.jpg" width="905" height="1206" loading="lazy"
                 alt="地図の青鉛筆の書き込みの拡大。「於クワンタン」「竹本戦死」「木南戦死」と書かれている" />
             </a>
             <figcaption>
@@ -879,8 +1010,8 @@
           </figure>
 
           <figure class="map-fig">
-            <a class="map-img-link" href="assets/a011.jpg" target="_blank" rel="noopener" aria-label="附図の青鉛筆書き込みの拡大写真を拡大表示">
-              <img src="assets/a011.jpg" width="572" height="602" loading="lazy"
+            <a class="map-img-link" href="assets/a7dfbaba6ded2.jpg" target="_blank" rel="noopener" aria-label="附図の青鉛筆書き込みの拡大写真を拡大表示">
+              <img src="assets/a7dfbaba6ded2.jpg" width="572" height="602" loading="lazy"
                 alt="附図の青鉛筆書き込みの拡大写真。縦書きで「於クワンタン」「竹本戦死」「木南戦死」と書かれ、左側には印刷文字で「クワンタン占領」とある" />
             </a>
             <figcaption>
@@ -894,8 +1025,8 @@
           </p>
 
           <figure class="map-fig">
-            <a class="map-img-link" href="assets/a012.jpg" target="_blank" rel="noopener" aria-label="本の余白に長敏が手書きした歌「遺骨を抱いて」の歌詞を拡大表示">
-              <img src="assets/a012.jpg" width="1204" height="1606" loading="lazy"
+            <a class="map-img-link" href="assets/add16207646eb.jpg" target="_blank" rel="noopener" aria-label="本の余白に長敏が手書きした歌「遺骨を抱いて」の歌詞を拡大表示">
+              <img src="assets/add16207646eb.jpg" width="1204" height="1606" loading="lazy"
                 alt="『シンガポール ―運命の転機―』の余白に、長敏の手書きで縦書きに書き写された歌「遺骨を抱いて」の歌詞。1番から5番までと、題名、作詞「現地生総理軍曹」と読める文字が記されている" />
             </a>
             <figcaption>
@@ -915,111 +1046,430 @@
         </div>
 
         <div class="material">
+          <h3>卒業記念写真帖 ― 東京陸軍航空学校 第三中隊（昭和15年）</h3>
+          <p class="src-note">出典：瀧本家に残る東京陸軍航空学校 第三中隊の卒業記念写真帖（全41枚）</p>
+          <p>
+            表紙に「<strong>2600 東京陸軍航空学校 第三中隊</strong>」とある卒業記念写真帖である。
+            「2600」は<strong>皇紀2600年、すなわち昭和15年（1940年）</strong>のこと。
+            このあとに載せる<strong>陸軍航空整備学校（昭和16年11月）の卒業アルバムとは別の、もう一冊のアルバム</strong>で、
+            長敏が整備学校へ進む前に東京陸軍航空学校で学んだ時期の記録である。
+            表紙から裏表紙まで全41枚がそろい、写真帖の順に載せる。画像をタップすると拡大表示します。
+          </p>
+          <p>
+            いくつかのページには、鉛筆書きで「<strong>瀧本君</strong>」と印が付けられている。
+            集合写真や教練の写真の中で、長敏がどこにいるかを示す手がかりとみられ、印のあるページにはその旨を各写真に記した。
+            説明文の読みが要確認のページも、その旨を記している。
+          </p>
+          <h4 class="album-group">表紙と校舎</h4>
+          <div class="album-grid">
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a62c459ba8d25.jpg" target="_blank" rel="noopener" aria-label="表紙（紺の布張り、飛行機の絵。「2600 東京陸軍航空学校 第三中隊」）を拡大表示">
+                <img src="assets/a62c459ba8d25.jpg" width="1206" height="904" loading="lazy" alt="表紙（紺の布張り、飛行機の絵。「2600 東京陸軍航空学校 第三中隊」）" />
+              </a>
+              <figcaption>表紙（紺の布張り、飛行機の絵。「2600 東京陸軍航空学校 第三中隊」）</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a6a9e13636afd.jpg" target="_blank" rel="noopener" aria-label="扉「卒業記念写真帖 2600 東京陸軍航空学校 第三中隊」を拡大表示">
+                <img src="assets/a6a9e13636afd.jpg" width="1206" height="904" loading="lazy" alt="扉「卒業記念写真帖 2600 東京陸軍航空学校 第三中隊」" />
+              </a>
+              <figcaption>扉「卒業記念写真帖 2600 東京陸軍航空学校 第三中隊」</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/afa9a16febe7b.jpg" target="_blank" rel="noopener" aria-label="門柱（東京陸軍航空学校の表札）と手書きの詩文（読みは要確認）を拡大表示">
+                <img src="assets/afa9a16febe7b.jpg" width="1206" height="904" loading="lazy" alt="門柱（東京陸軍航空学校の表札）と手書きの詩文（読みは要確認）" />
+              </a>
+              <figcaption>門柱（東京陸軍航空学校の表札）と手書きの詩文（読みは要確認）</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/adba55f0a471a.jpg" target="_blank" rel="noopener" aria-label="「思い出の庭」― 校舎・正門などのコラージュ。中央の看板に手書き文（読みは要確認）を拡大表示">
+                <img src="assets/adba55f0a471a.jpg" width="1206" height="904" loading="lazy" alt="「思い出の庭」― 校舎・正門などのコラージュ。中央の看板に手書き文（読みは要確認）" />
+              </a>
+              <figcaption>「思い出の庭」― 校舎・正門などのコラージュ。中央の看板に手書き文（読みは要確認）</figcaption>
+            </figure>
+          </div>
+          <h4 class="album-group">校長・教官と区隊</h4>
+          <div class="album-grid">
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a8efbf74bf525.jpg" target="_blank" rel="noopener" aria-label="校長 川原閣下（右）、教官隊長 坂本大佐殿（左）※説明は右から左に書かれているを拡大表示">
+                <img src="assets/a8efbf74bf525.jpg" width="1206" height="904" loading="lazy" alt="校長 川原閣下（右）、教官隊長 坂本大佐殿（左）※説明は右から左に書かれている" />
+              </a>
+              <figcaption>校長 川原閣下（右）、教官隊長 坂本大佐殿（左）※説明は右から左に書かれている</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a3ac2cdfab616.jpg" target="_blank" rel="noopener" aria-label="中隊長 島田少佐殿（右）、一区隊長 庄司中尉殿（中央上）、二区隊長 星野大尉殿（中央下）、四区隊長 相内少尉殿（左）（読みは一部要確認）を拡大表示">
+                <img src="assets/a3ac2cdfab616.jpg" width="1206" height="904" loading="lazy" alt="中隊長 島田少佐殿（右）、一区隊長 庄司中尉殿（中央上）、二区隊長 星野大尉殿（中央下）、四区隊長 相内少尉殿（左）（読みは一部要確認）" />
+              </a>
+              <figcaption>中隊長 島田少佐殿（右）、一区隊長 庄司中尉殿（中央上）、二区隊長 星野大尉殿（中央下）、四区隊長 相内少尉殿（左）（読みは一部要確認）</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a273cd491aa7c.jpg" target="_blank" rel="noopener" aria-label="教官の集合写真（上、「防火用水」の文字）、中隊将校（下）を拡大表示">
+                <img src="assets/a273cd491aa7c.jpg" width="1206" height="904" loading="lazy" alt="教官の集合写真（上、「防火用水」の文字）、中隊将校（下）" />
+              </a>
+              <figcaption>教官の集合写真（上、「防火用水」の文字）、中隊将校（下）</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a0bcf61e539ce.jpg" target="_blank" rel="noopener" aria-label="一区隊（上）・二区隊（下）の集合写真を拡大表示">
+                <img src="assets/a0bcf61e539ce.jpg" width="1206" height="904" loading="lazy" alt="一区隊（上）・二区隊（下）の集合写真" />
+              </a>
+              <figcaption>一区隊（上）・二区隊（下）の集合写真</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a5c3d52319fdc.jpg" target="_blank" rel="noopener" aria-label="三区隊（上）・四区隊（下）の集合写真。左端に鉛筆書き「瀧本…」と読める書き込みがあり、長敏の位置の手がかりかもしれない（要確認）を拡大表示">
+                <img src="assets/a5c3d52319fdc.jpg" width="1206" height="904" loading="lazy" alt="三区隊（上）・四区隊（下）の集合写真。左端に鉛筆書き「瀧本…」と読める書き込みがあり、長敏の位置の手がかりかもしれない（要確認）" />
+              </a>
+              <figcaption>三区隊（上）・四区隊（下）の集合写真。左端に鉛筆書き「瀧本…」と読める書き込みがあり、長敏の位置の手がかりかもしれない（要確認）</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a0605f50aa880.jpg" target="_blank" rel="noopener" aria-label="中隊長の訓話。左に「至誠奉公 昭和十五年三月 中隊長 島田少佐」の書を拡大表示">
+                <img src="assets/a0605f50aa880.jpg" width="1206" height="904" loading="lazy" alt="中隊長の訓話。左に「至誠奉公 昭和十五年三月 中隊長 島田少佐」の書" />
+              </a>
+              <figcaption>中隊長の訓話。左に「至誠奉公 昭和十五年三月 中隊長 島田少佐」の書</figcaption>
+            </figure>
+          </div>
+          <h4 class="album-group">入校式と礼式・教練</h4>
+          <div class="album-grid">
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a67da23937daa.jpg" target="_blank" rel="noopener" aria-label="入校式。河原閣下着校（右下）、山口閣下送別（左下）※説明は右から左を拡大表示">
+                <img src="assets/a67da23937daa.jpg" width="1206" height="904" loading="lazy" alt="入校式。河原閣下着校（右下）、山口閣下送別（左下）※説明は右から左" />
+              </a>
+              <figcaption>入校式。河原閣下着校（右下）、山口閣下送別（左下）※説明は右から左</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a48e4f0137d23.jpg" target="_blank" rel="noopener" aria-label="不動の姿勢、敬礼、礼式の進行、室内敬礼（右から左に読む）を拡大表示">
+                <img src="assets/a48e4f0137d23.jpg" width="1206" height="904" loading="lazy" alt="不動の姿勢、敬礼、礼式の進行、室内敬礼（右から左に読む）" />
+              </a>
+              <figcaption>不動の姿勢、敬礼、礼式の進行、室内敬礼（右から左に読む）</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a9181817cb7bc.jpg" target="_blank" rel="noopener" aria-label="室内敬礼、行進、点呼、整頓（読みは要確認）。行進の写真に鉛筆書き「瀧本君」と矢印があるを拡大表示">
+                <img src="assets/a9181817cb7bc.jpg" width="1206" height="904" loading="lazy" alt="室内敬礼、行進、点呼、整頓（読みは要確認）。行進の写真に鉛筆書き「瀧本君」と矢印がある" />
+              </a>
+              <figcaption>室内敬礼、行進、点呼、整頓（読みは要確認）。行進の写真に鉛筆書き「瀧本君」と矢印がある</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a5d44e88d2355.jpg" target="_blank" rel="noopener" aria-label="基本体操、遊戯。鉛筆書き「瀧本君」の印があるを拡大表示">
+                <img src="assets/a5d44e88d2355.jpg" width="1206" height="904" loading="lazy" alt="基本体操、遊戯。鉛筆書き「瀧本君」の印がある" />
+              </a>
+              <figcaption>基本体操、遊戯。鉛筆書き「瀧本君」の印がある</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/af637931d2103.jpg" target="_blank" rel="noopener" aria-label="立射、膝射、伏射、戦闘間の状況指示を拡大表示">
+                <img src="assets/af637931d2103.jpg" width="1206" height="904" loading="lazy" alt="立射、膝射、伏射、戦闘間の状況指示" />
+              </a>
+              <figcaption>立射、膝射、伏射、戦闘間の状況指示</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a0b2de6c5567a.jpg" target="_blank" rel="noopener" aria-label="銃剣教練、休銃、着剣、送射、捧銃。左上に矢印と丸印があり、長敏の位置を示す印かもしれないを拡大表示">
+                <img src="assets/a0b2de6c5567a.jpg" width="1206" height="904" loading="lazy" alt="銃剣教練、休銃、着剣、送射、捧銃。左上に矢印と丸印があり、長敏の位置を示す印かもしれない" />
+              </a>
+              <figcaption>銃剣教練、休銃、着剣、送射、捧銃。左上に矢印と丸印があり、長敏の位置を示す印かもしれない</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a9bd6e752ba90.jpg" target="_blank" rel="noopener" aria-label="陣中勤務、歩哨の動作、集合。鉛筆書き「瀧本君」の印があるを拡大表示">
+                <img src="assets/a9bd6e752ba90.jpg" width="1206" height="904" loading="lazy" alt="陣中勤務、歩哨の動作、集合。鉛筆書き「瀧本君」の印がある" />
+              </a>
+              <figcaption>陣中勤務、歩哨の動作、集合。鉛筆書き「瀧本君」の印がある</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a47591a1ef46d.jpg" target="_blank" rel="noopener" aria-label="携帯天幕建設、戦闘教練を拡大表示">
+                <img src="assets/a47591a1ef46d.jpg" width="1206" height="904" loading="lazy" alt="携帯天幕建設、戦闘教練" />
+              </a>
+              <figcaption>携帯天幕建設、戦闘教練</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/ac65d7f7d8cc2.jpg" target="_blank" rel="noopener" aria-label="普通学（座学）。下に鉛筆書きがある（読みは要確認）を拡大表示">
+                <img src="assets/ac65d7f7d8cc2.jpg" width="1206" height="904" loading="lazy" alt="普通学（座学）。下に鉛筆書きがある（読みは要確認）" />
+              </a>
+              <figcaption>普通学（座学）。下に鉛筆書きがある（読みは要確認）</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a161a7b571ae9.jpg" target="_blank" rel="noopener" aria-label="三区隊剣道、一二区隊図嚢（読みは要確認。聴音訓練の写真）を拡大表示">
+                <img src="assets/a161a7b571ae9.jpg" width="1206" height="904" loading="lazy" alt="三区隊剣道、一二区隊図嚢（読みは要確認。聴音訓練の写真）" />
+              </a>
+              <figcaption>三区隊剣道、一二区隊図嚢（読みは要確認。聴音訓練の写真）</figcaption>
+            </figure>
+          </div>
+          <h4 class="album-group">游泳・開校記念日と野外演習</h4>
+          <div class="album-grid">
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a5d77b69e29a1.jpg" target="_blank" rel="noopener" aria-label="游泳演習、中隊全員。鉛筆書き「瀧本君」と丸印があるを拡大表示">
+                <img src="assets/a5d77b69e29a1.jpg" width="1206" height="904" loading="lazy" alt="游泳演習、中隊全員。鉛筆書き「瀧本君」と丸印がある" />
+              </a>
+              <figcaption>游泳演習、中隊全員。鉛筆書き「瀧本君」と丸印がある</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/aa1b9686d9b94.jpg" target="_blank" rel="noopener" aria-label="開校記念日（綱登り・運動会）を拡大表示">
+                <img src="assets/aa1b9686d9b94.jpg" width="1206" height="904" loading="lazy" alt="開校記念日（綱登り・運動会）" />
+              </a>
+              <figcaption>開校記念日（綱登り・運動会）</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a77cba75c96a6.jpg" target="_blank" rel="noopener" aria-label="開校記念日、優勝第三中隊（読みは要確認）を拡大表示">
+                <img src="assets/a77cba75c96a6.jpg" width="1206" height="904" loading="lazy" alt="開校記念日、優勝第三中隊（読みは要確認）" />
+              </a>
+              <figcaption>開校記念日、優勝第三中隊（読みは要確認）</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a9c97b9750d9e.jpg" target="_blank" rel="noopener" aria-label="開校記念日（運動会）を拡大表示">
+                <img src="assets/a9c97b9750d9e.jpg" width="1206" height="904" loading="lazy" alt="開校記念日（運動会）" />
+              </a>
+              <figcaption>開校記念日（運動会）</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/ac184aa5a7f5e.jpg" target="_blank" rel="noopener" aria-label="野外演習、行進を拡大表示">
+                <img src="assets/ac184aa5a7f5e.jpg" width="1206" height="904" loading="lazy" alt="野外演習、行進" />
+              </a>
+              <figcaption>野外演習、行進</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a6e7387469bb6.jpg" target="_blank" rel="noopener" aria-label="作戦中の朝、突撃を拡大表示">
+                <img src="assets/a6e7387469bb6.jpg" width="1206" height="904" loading="lazy" alt="作戦中の朝、突撃" />
+              </a>
+              <figcaption>作戦中の朝、突撃</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/af9e5f27d294d.jpg" target="_blank" rel="noopener" aria-label="野外演習、対射・交戦・煙幕渡河を拡大表示">
+                <img src="assets/af9e5f27d294d.jpg" width="1206" height="904" loading="lazy" alt="野外演習、対射・交戦・煙幕渡河" />
+              </a>
+              <figcaption>野外演習、対射・交戦・煙幕渡河</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/aa94af63daf97.jpg" target="_blank" rel="noopener" aria-label="野外演習。鉛筆書き「瀧本君」の印があるを拡大表示">
+                <img src="assets/aa94af63daf97.jpg" width="1206" height="904" loading="lazy" alt="野外演習。鉛筆書き「瀧本君」の印がある" />
+              </a>
+              <figcaption>野外演習。鉛筆書き「瀧本君」の印がある</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/aa77c6c58d2c4.jpg" target="_blank" rel="noopener" aria-label="野外演習、待機・射撃。鉛筆書き「瀧本君」と線があるを拡大表示">
+                <img src="assets/aa77c6c58d2c4.jpg" width="1206" height="904" loading="lazy" alt="野外演習、待機・射撃。鉛筆書き「瀧本君」と線がある" />
+              </a>
+              <figcaption>野外演習、待機・射撃。鉛筆書き「瀧本君」と線がある</figcaption>
+            </figure>
+          </div>
+          <h4 class="album-group">記念日と内務生活</h4>
+          <div class="album-grid">
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/add1317a13f72.jpg" target="_blank" rel="noopener" aria-label="陸軍記念日（三月十日。中隊長の文と会食）を拡大表示">
+                <img src="assets/add1317a13f72.jpg" width="1206" height="904" loading="lazy" alt="陸軍記念日（三月十日。中隊長の文と会食）" />
+              </a>
+              <figcaption>陸軍記念日（三月十日。中隊長の文と会食）</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a637622eb7517.jpg" target="_blank" rel="noopener" aria-label="内務生活、点呼・起床・就寝・銃の手入れを拡大表示">
+                <img src="assets/a637622eb7517.jpg" width="1206" height="904" loading="lazy" alt="内務生活、点呼・起床・就寝・銃の手入れ" />
+              </a>
+              <figcaption>内務生活、点呼・起床・就寝・銃の手入れ</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a9c78b16b090b.jpg" target="_blank" rel="noopener" aria-label="内務生活・入浴。左端に手書きで「瀧本君の内務班員一同」とあるを拡大表示">
+                <img src="assets/a9c78b16b090b.jpg" width="1206" height="904" loading="lazy" alt="内務生活・入浴。左端に手書きで「瀧本君の内務班員一同」とある" />
+              </a>
+              <figcaption>内務生活・入浴。左端に手書きで「瀧本君の内務班員一同」とある</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a0cca61e8ce34.jpg" target="_blank" rel="noopener" aria-label="内務生活、靴の手入、洗濯を拡大表示">
+                <img src="assets/a0cca61e8ce34.jpg" width="1206" height="904" loading="lazy" alt="内務生活、靴の手入、洗濯" />
+              </a>
+              <figcaption>内務生活、靴の手入、洗濯</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a615eb5a1d1ba.jpg" target="_blank" rel="noopener" aria-label="宮城遥拝、外出前の服装検査、理髪を拡大表示">
+                <img src="assets/a615eb5a1d1ba.jpg" width="1206" height="904" loading="lazy" alt="宮城遥拝、外出前の服装検査、理髪" />
+              </a>
+              <figcaption>宮城遥拝、外出前の服装検査、理髪</figcaption>
+            </figure>
+          </div>
+          <h4 class="album-group">人名表と奥付</h4>
+          <p>人名表は、関係幹部、第一・第二内務班、第三内務班、第七内務班、第八内務班のページが残っている。第四・第五・第六内務班の人名ページは、まだ受け取れていない可能性がある。</p>
+          <div class="album-grid">
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a59d51a20f187.jpg" target="_blank" rel="noopener" aria-label="第三中隊人名表・関係幹部（校長 河原利明陸軍少将、前校長 山口直人陸軍航空兵大佐、教育隊長 坂本千三郎中佐、中隊長 島田三子夫少佐ほか。読みは要確認）を拡大表示">
+                <img src="assets/a59d51a20f187.jpg" width="1206" height="904" loading="lazy" alt="第三中隊人名表・関係幹部（校長 河原利明陸軍少将、前校長 山口直人陸軍航空兵大佐、教育隊長 坂本千三郎中佐、中隊長 島田三子夫少佐ほか。読みは要確認）" />
+              </a>
+              <figcaption>第三中隊人名表・関係幹部（校長 河原利明陸軍少将、前校長 山口直人陸軍航空兵大佐、教育隊長 坂本千三郎中佐、中隊長 島田三子夫少佐ほか。読みは要確認）</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a8537d1f65a94.jpg" target="_blank" rel="noopener" aria-label="第一内務班・第二内務班の人名と住所を拡大表示">
+                <img src="assets/a8537d1f65a94.jpg" width="1206" height="904" loading="lazy" alt="第一内務班・第二内務班の人名と住所" />
+              </a>
+              <figcaption>第一内務班・第二内務班の人名と住所</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/abc8081850793.jpg" target="_blank" rel="noopener" aria-label="第三内務班の人名と住所を拡大表示">
+                <img src="assets/abc8081850793.jpg" width="1206" height="904" loading="lazy" alt="第三内務班の人名と住所" />
+              </a>
+              <figcaption>第三内務班の人名と住所</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a5a4e00250e57.jpg" target="_blank" rel="noopener" aria-label="第七内務班の人名と住所を拡大表示">
+                <img src="assets/a5a4e00250e57.jpg" width="1206" height="904" loading="lazy" alt="第七内務班の人名と住所" />
+              </a>
+              <figcaption>第七内務班の人名と住所</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a9f9ee70c05c3.jpg" target="_blank" rel="noopener" aria-label="第八内務班の人名と住所。左端に大きな鉛筆書きがあるを拡大表示">
+                <img src="assets/a9f9ee70c05c3.jpg" width="1206" height="904" loading="lazy" alt="第八内務班の人名と住所。左端に大きな鉛筆書きがある" />
+              </a>
+              <figcaption>第八内務班の人名と住所。左端に大きな鉛筆書きがある</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/aa6d5fed74a76.jpg" target="_blank" rel="noopener" aria-label="奥付。製作・写真撮影は立川町元和泉町の村井写真館、印刷は東京の秀巧社。赤字の手書きで「第三中隊九州出身者40名、鹿児島県出身者15名、熊本県9名、大分県6名、福岡県5名、長崎県3名、佐賀県1名、沖縄県1名、宮崎県0名」（読みは要確認）。左に「村田賢太」の署名を拡大表示">
+                <img src="assets/aa6d5fed74a76.jpg" width="1206" height="904" loading="lazy" alt="奥付。製作・写真撮影は立川町元和泉町の村井写真館、印刷は東京の秀巧社。赤字の手書きで「第三中隊九州出身者40名、鹿児島県出身者15名、熊本県9名、大分県6名、福岡県5名、長崎県3名、佐賀県1名、沖縄県1名、宮崎県0名」（読みは要確認）。左に「村田賢太」の署名" />
+              </a>
+              <figcaption>奥付。製作・写真撮影は立川町元和泉町の村井写真館、印刷は東京の秀巧社。赤字の手書きで「第三中隊九州出身者40名、鹿児島県出身者15名、熊本県9名、大分県6名、福岡県5名、長崎県3名、佐賀県1名、沖縄県1名、宮崎県0名」（読みは要確認）。左に「村田賢太」の署名</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a9a16230da278.jpg" target="_blank" rel="noopener" aria-label="「第三期」の書（裏表紙）を拡大表示">
+                <img src="assets/a9a16230da278.jpg" width="1206" height="904" loading="lazy" alt="「第三期」の書（裏表紙）" />
+              </a>
+              <figcaption>「第三期」の書（裏表紙）</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="material">
+          <h3>長敏さんが写っているところ</h3>
+          <p class="src-note">出典：瀧本家に残る陸軍航空整備学校 第一教育隊の卒業アルバム（昭和16年11月）</p>
+          <p>
+            下の卒業アルバムの中で、長敏さんが写っているところを拡大して撮った7枚である。
+            写真をタップすると、さらに大きく拡大して見られる。
+          </p>
+          <div class="album-grid">
+            <figure class="album-fig">
+              <a class="map-img-link has-badge" href="assets/a909b8cba2844.jpg" target="_blank" rel="noopener" aria-label="集合写真の拡大。中央後列、帽子をかぶった若い長敏さんを拡大表示">
+                <span class="nagatoshi-badge" aria-hidden="true">長敏さん</span>
+                <img src="assets/a909b8cba2844.jpg" width="1206" height="1608" loading="lazy" alt="集合写真の拡大。中央後列に帽子をかぶった若い長敏さんが写っている" />
+              </a>
+              <figcaption>集合写真の拡大。中央後列、帽子をかぶった若い長敏さん</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link has-badge" href="assets/afd62c4b93902.jpg" target="_blank" rel="noopener" aria-label="行軍の拡大。列の先頭の長敏さんを拡大表示">
+                <span class="nagatoshi-badge" aria-hidden="true">長敏さん</span>
+                <img src="assets/afd62c4b93902.jpg" width="1204" height="1606" loading="lazy" alt="行軍の拡大。列の先頭を歩く長敏さん" />
+              </a>
+              <figcaption>行軍の拡大。列の先頭</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link has-badge" href="assets/a21b90000a2f3.jpg" target="_blank" rel="noopener" aria-label="白い服で匍匐する訓練の拡大を拡大表示">
+                <span class="nagatoshi-badge" aria-hidden="true">長敏さん</span>
+                <img src="assets/a21b90000a2f3.jpg" width="1206" height="905" loading="lazy" alt="白い服で匍匐する訓練の拡大。顔は影で見えにくい" />
+              </a>
+              <figcaption>白い服で匍匐する訓練の拡大（顔は影で見えにくい）</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link has-badge" href="assets/afaa20ebe44df.jpg" target="_blank" rel="noopener" aria-label="銃を持って立つ長敏さん。頭上に鉛筆の丸印を拡大表示">
+                <span class="nagatoshi-badge" aria-hidden="true">長敏さん</span>
+                <img src="assets/afaa20ebe44df.jpg" width="1206" height="1608" loading="lazy" alt="銃を持って立つ長敏さん。頭上に鉛筆の丸印が付けられている" />
+              </a>
+              <figcaption>銃を持って立つ姿。頭上に鉛筆の丸印</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link has-badge" href="assets/a0c6525e400ea.jpg" target="_blank" rel="noopener" aria-label="林の中の集合写真の拡大を拡大表示">
+                <span class="nagatoshi-badge" aria-hidden="true">長敏さん</span>
+                <img src="assets/a0c6525e400ea.jpg" width="1206" height="1608" loading="lazy" alt="林の中の集合写真の拡大。長敏さんが写っている" />
+              </a>
+              <figcaption>林の中の集合写真の拡大</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link has-badge" href="assets/a4d7427eb2bb1.jpg" target="_blank" rel="noopener" aria-label="教室で机に向かう長敏さんの後ろ姿。下に鉛筆書き「瀧本君」を拡大表示">
+                <span class="nagatoshi-badge" aria-hidden="true">長敏さん</span>
+                <img src="assets/a4d7427eb2bb1.jpg" width="1204" height="1606" loading="lazy" alt="教室で机に向かう長敏さんの後ろ姿。下に鉛筆書きで「瀧本君」とある" />
+              </a>
+              <figcaption>教室で机に向かう後ろ姿。下に鉛筆書き「瀧本君」</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link has-badge" href="assets/a501e0a731e5b.jpg" target="_blank" rel="noopener" aria-label="遊泳演習の拡大。上に鉛筆書き「瀧本君」と線、線の先が長敏さんを拡大表示">
+                <span class="nagatoshi-badge" aria-hidden="true">長敏さん</span>
+                <img src="assets/a501e0a731e5b.jpg" width="1206" height="1608" loading="lazy" alt="遊泳演習の拡大。上に鉛筆書きで「瀧本君」と線があり、線の先が長敏さん" />
+              </a>
+              <figcaption>遊泳演習の拡大。上に鉛筆書き「瀧本君」と線、線の先が長敏さん</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="material">
           <h3>卒業アルバム ― 陸軍航空整備学校（昭和16年11月）</h3>
           <p class="src-note">出典：瀧本家に残る陸軍航空整備学校 第一教育隊の卒業アルバム（第八期少年飛行兵・整備、昭和16年11月）</p>
           <p>
             昭和16年（1941年）11月の卒業記念アルバムが残っている。表紙には「卒業記念 昭和十六年十一月
             陸軍航空整備學校 第一教育隊」とある。校歌、記念塔、校長・教育隊長・教官ら、第一から第八までの内務班、
-            演習や行軍の様子、第八期少年飛行兵（整備）の卒業写真まで、全34枚をアルバムの順に載せる。
-            画像をタップすると拡大表示します。
+            日常や体操、愛機と整備の実習、行軍や演習、遊泳演習、第八期少年飛行兵（整備）の卒業写真まで、
+            全49枚をアルバムの順に載せる。画像をタップすると拡大表示します。
           </p>
           <p>
             長敏がどの内務班にいたか、集合写真の中のどの位置にいるかは、未確認である。
-            説明文の一部が切れて判読困難な写真、読みが要確認の写真は、その旨を各写真に記した。
+            手書きラベルの読みが要確認の写真は、その旨を各写真に記した。
           </p>
 
-          <h4 class="album-group">表紙と校歌</h4>
+
+          <h4 class="album-group">表紙・校歌・校舎</h4>
           <div class="album-grid">
             <figure class="album-fig">
-              <a class="map-img-link" href="assets/a013.jpg" target="_blank" rel="noopener" aria-label="卒業記念 昭和十六年十一月 陸軍航空整備學校 第一教育隊（表紙）を拡大表示">
-                <img src="assets/a013.jpg" width="1206" height="904" loading="lazy" alt="卒業記念 昭和十六年十一月 陸軍航空整備學校 第一教育隊（表紙）" />
+              <a class="map-img-link" href="assets/a12b8ab38ec31.jpg" target="_blank" rel="noopener" aria-label="表紙「卒業記念 昭和十六年十一月 陸軍航空整備學校 第一教育隊」を拡大表示">
+                <img src="assets/a12b8ab38ec31.jpg" width="1206" height="904" loading="lazy" alt="表紙「卒業記念 昭和十六年十一月 陸軍航空整備學校 第一教育隊」" />
               </a>
-              <figcaption>卒業記念 昭和十六年十一月 陸軍航空整備學校 第一教育隊（表紙）</figcaption>
+              <figcaption>表紙「卒業記念 昭和十六年十一月 陸軍航空整備學校 第一教育隊」</figcaption>
             </figure>
             <figure class="album-fig">
-              <a class="map-img-link" href="assets/a014.jpg" target="_blank" rel="noopener" aria-label="陸軍航空技術學校々歌（陸軍戸山学校軍楽隊作曲）を拡大表示">
-                <img src="assets/a014.jpg" width="1206" height="1608" loading="lazy" alt="陸軍航空技術學校々歌（陸軍戸山学校軍楽隊作曲）" />
+              <a class="map-img-link" href="assets/aa56d68ec4165.jpg" target="_blank" rel="noopener" aria-label="国旗・校歌（陸軍航空技術學校々歌の楽譜・歌詞）を拡大表示">
+                <img src="assets/aa56d68ec4165.jpg" width="1206" height="954" loading="lazy" alt="国旗・校歌（陸軍航空技術學校々歌の楽譜・歌詞）" />
               </a>
-              <figcaption>陸軍航空技術學校々歌（陸軍戸山学校軍楽隊作曲）</figcaption>
+              <figcaption>国旗・校歌（陸軍航空技術學校々歌の楽譜・歌詞）</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a2a23142d451a.jpg" target="_blank" rel="noopener" aria-label="櫻花爛漫（正門2枚）・軍服の人物1名（名前なし）を拡大表示">
+                <img src="assets/a2a23142d451a.jpg" width="1206" height="1050" loading="lazy" alt="櫻花爛漫（正門2枚）・軍服の人物1名（名前なし）" />
+              </a>
+              <figcaption>櫻花爛漫（正門2枚）・軍服の人物1名（名前なし）</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a4abe59f7204b.jpg" target="_blank" rel="noopener" aria-label="櫻花爛漫タル兵舎・木村徳田両中尉記念塔を拡大表示">
+                <img src="assets/a4abe59f7204b.jpg" width="1206" height="868" loading="lazy" alt="櫻花爛漫タル兵舎・木村徳田両中尉記念塔" />
+              </a>
+              <figcaption>櫻花爛漫タル兵舎・木村徳田両中尉記念塔</figcaption>
             </figure>
           </div>
           <div class="school-song">
             <h4>陸軍航空技術學校々歌（歌詞の読み取り）</h4>
             <p class="song-note">作曲：陸軍戸山学校軍楽隊。以下は写真からの読み取りで、一部は判読できていない。</p>
-            <p>一、飛ぶや萬里の大空遠く<br />軍機に編隊機翼を並べ<br />戦闘偵察爆撃共に<br />雄姿は堂々爆音高く<br />儼たり皇國空軍威容</p>
-            <p>二、空の活動地上の整備<br />神技の操縦完備の機能<br />雙輪等しく進むが如し<br />徐に勝利の素地を</p>
-            <p>三、航空技術の精華を究め<br />器材の整備に魂込めて<br />制空覇権の基を開き<br />空中戦闘王者の誉<br />われ等は眺めて心に誇る</p>
-            <p>四、武蔵野原頭若草萌えて<br />白雪萬古の霊峰仰ぎ<br />皇國航空発祥の地に</p>
-            <p>五、世界に冠たるわが皇軍に<br />華と咲きたる航空兵の<br />基幹を育む学の庭に<br />畏し五條の聖旨を守り<br />精神を鍛えて伎倆を磨く</p>
+            <p>一、飛ぶや萬里の大空遠く　軍機に編隊機翼を並べ　戦闘偵察爆撃共に　雄姿は堂々爆音高く　儼たり皇國空軍威容</p>
+            <p>二、空の活動地上の整備　神技の操縦完備の機能　雙輪等しく進むが如し　徐に勝利の素地を</p>
+            <p>三、航空技術の精華を究め　器材の整備に魂込めて　制空覇権の基を開き　空中戦闘王者の誉　われ等は眺めて心に誇る</p>
+            <p>四、武蔵野原頭若草萌えて　白雪萬古の霊峰仰ぎ　皇國航空発祥の地に</p>
+            <p>五、世界に冠たるわが皇軍に　華と咲きたる航空兵の　基幹を育む学の庭に　畏し五條の聖旨を守り　精神を鍛えて伎倆を磨く</p>
           </div>
 
-          <h4 class="album-group">記念塔と先生方</h4>
+          <h4 class="album-group">先生方</h4>
           <div class="album-grid">
             <figure class="album-fig">
-              <a class="map-img-link" href="assets/a015.jpg" target="_blank" rel="noopener" aria-label="木村徳田両中尉記念塔を拡大表示">
-                <img src="assets/a015.jpg" width="1206" height="1608" loading="lazy" alt="木村徳田両中尉記念塔" />
+              <a class="map-img-link" href="assets/a1ce4262a16fe.jpg" target="_blank" rel="noopener" aria-label="校長閣下 中富少将・教育隊長 加藤大佐を拡大表示">
+                <img src="assets/a1ce4262a16fe.jpg" width="1206" height="802" loading="lazy" alt="校長閣下 中富少将・教育隊長 加藤大佐" />
               </a>
-              <figcaption>木村徳田両中尉記念塔</figcaption>
+              <figcaption>校長閣下 中富少将・教育隊長 加藤大佐</figcaption>
             </figure>
             <figure class="album-fig">
-              <a class="map-img-link" href="assets/a016.jpg" target="_blank" rel="noopener" aria-label="校長閣下 中富少将を拡大表示">
-                <img src="assets/a016.jpg" width="1206" height="1608" loading="lazy" alt="校長閣下 中富少将" />
+              <a class="map-img-link" href="assets/a227f3e7c2af3.jpg" target="_blank" rel="noopener" aria-label="教育隊長 青柳中佐・大塚大尉を拡大表示">
+                <img src="assets/a227f3e7c2af3.jpg" width="1206" height="822" loading="lazy" alt="教育隊長 青柳中佐・大塚大尉" />
               </a>
-              <figcaption>校長閣下 中富少将</figcaption>
+              <figcaption>教育隊長 青柳中佐・大塚大尉</figcaption>
             </figure>
             <figure class="album-fig">
-              <a class="map-img-link" href="assets/a017.jpg" target="_blank" rel="noopener" aria-label="教育隊長 加藤大佐を拡大表示">
-                <img src="assets/a017.jpg" width="1206" height="1608" loading="lazy" alt="教育隊長 加藤大佐" />
+              <a class="map-img-link" href="assets/a03877711b396.jpg" target="_blank" rel="noopener" aria-label="中隊長 中村大尉・平山少尉・長嶺少尉・増村少尉を拡大表示">
+                <img src="assets/a03877711b396.jpg" width="1206" height="910" loading="lazy" alt="中隊長 中村大尉・平山少尉・長嶺少尉・増村少尉" />
               </a>
-              <figcaption>教育隊長 加藤大佐</figcaption>
+              <figcaption>中隊長 中村大尉・平山少尉・長嶺少尉・増村少尉</figcaption>
             </figure>
             <figure class="album-fig">
-              <a class="map-img-link" href="assets/a018.jpg" target="_blank" rel="noopener" aria-label="教育隊長 青柳中佐を拡大表示">
-                <img src="assets/a018.jpg" width="1206" height="1608" loading="lazy" alt="教育隊長 青柳中佐" />
+              <a class="map-img-link" href="assets/ab53399a81cfb.jpg" target="_blank" rel="noopener" aria-label="梶見習士官・江口見習士官／杉澤・中津准尉を拡大表示">
+                <img src="assets/ab53399a81cfb.jpg" width="1206" height="1020" loading="lazy" alt="梶見習士官・江口見習士官／杉澤・中津准尉" />
               </a>
-              <figcaption>教育隊長 青柳中佐</figcaption>
+              <figcaption>梶見習士官・江口見習士官／杉澤・中津准尉</figcaption>
             </figure>
             <figure class="album-fig">
-              <a class="map-img-link" href="assets/a019.jpg" target="_blank" rel="noopener" aria-label="大塚大尉を拡大表示">
-                <img src="assets/a019.jpg" width="1206" height="1608" loading="lazy" alt="大塚大尉" />
+              <a class="map-img-link" href="assets/ae0ea266252ad.jpg" target="_blank" rel="noopener" aria-label="藤崎・有馬（読み要確認）／中隊幹部／小さい写真2枚（祭り・行進か）を拡大表示">
+                <img src="assets/ae0ea266252ad.jpg" width="1206" height="1066" loading="lazy" alt="藤崎・有馬（読み要確認）／中隊幹部／小さい写真2枚（祭り・行進か）" />
               </a>
-              <figcaption>大塚大尉</figcaption>
-            </figure>
-            <figure class="album-fig">
-              <a class="map-img-link" href="assets/a020.jpg" target="_blank" rel="noopener" aria-label="中隊長 中村大尉を拡大表示">
-                <img src="assets/a020.jpg" width="1206" height="1608" loading="lazy" alt="中隊長 中村大尉" />
-              </a>
-              <figcaption>中隊長 中村大尉</figcaption>
-            </figure>
-            <figure class="album-fig">
-              <a class="map-img-link" href="assets/a021.jpg" target="_blank" rel="noopener" aria-label="平山少尉を拡大表示">
-                <img src="assets/a021.jpg" width="1206" height="1608" loading="lazy" alt="平山少尉" />
-              </a>
-              <figcaption>平山少尉</figcaption>
-            </figure>
-            <figure class="album-fig">
-              <a class="map-img-link" href="assets/a022.jpg" target="_blank" rel="noopener" aria-label="長嶺少尉を拡大表示">
-                <img src="assets/a022.jpg" width="1206" height="1608" loading="lazy" alt="長嶺少尉" />
-              </a>
-              <figcaption>長嶺少尉</figcaption>
-            </figure>
-            <figure class="album-fig">
-              <a class="map-img-link" href="assets/a023.jpg" target="_blank" rel="noopener" aria-label="増村少尉を拡大表示">
-                <img src="assets/a023.jpg" width="1206" height="1608" loading="lazy" alt="増村少尉" />
-              </a>
-              <figcaption>増村少尉</figcaption>
-            </figure>
-            <figure class="album-fig">
-              <a class="map-img-link" href="assets/a024.jpg" target="_blank" rel="noopener" aria-label="梶見習士官・江口見習士官を拡大表示">
-                <img src="assets/a024.jpg" width="1206" height="904" loading="lazy" alt="梶見習士官・江口見習士官" />
-              </a>
-              <figcaption>梶見習士官・江口見習士官</figcaption>
-            </figure>
-            <figure class="album-fig">
-              <a class="map-img-link" href="assets/a025.jpg" target="_blank" rel="noopener" aria-label="将校2名（説明文は一部切れて判読困難）を拡大表示">
-                <img src="assets/a025.jpg" width="1206" height="904" loading="lazy" alt="将校2名（説明文は一部切れて判読困難）" />
-              </a>
-              <figcaption>将校2名（説明文は一部切れて判読困難）</figcaption>
+              <figcaption>藤崎・有馬（読み要確認）／中隊幹部／小さい写真2枚（祭り・行進か）</figcaption>
             </figure>
           </div>
 
@@ -1027,142 +1477,352 @@
           <p>第一内務班から第八内務班までの集合写真。長敏がどの内務班にいたか、写真の中の位置は未確認である。</p>
           <div class="album-grid">
             <figure class="album-fig">
-              <a class="map-img-link" href="assets/a026.jpg" target="_blank" rel="noopener" aria-label="第一内務班を拡大表示">
-                <img src="assets/a026.jpg" width="1206" height="904" loading="lazy" alt="第一内務班" />
+              <a class="map-img-link" href="assets/acd088e342ea6.jpg" target="_blank" rel="noopener" aria-label="第一内務班・第二内務班・裸の集合小写真を拡大表示">
+                <img src="assets/acd088e342ea6.jpg" width="1206" height="1044" loading="lazy" alt="第一内務班・第二内務班・裸の集合小写真" />
               </a>
-              <figcaption>第一内務班</figcaption>
+              <figcaption>第一内務班・第二内務班・裸の集合小写真</figcaption>
             </figure>
             <figure class="album-fig">
-              <a class="map-img-link" href="assets/a027.jpg" target="_blank" rel="noopener" aria-label="第二内務班を拡大表示">
-                <img src="assets/a027.jpg" width="1206" height="904" loading="lazy" alt="第二内務班" />
+              <a class="map-img-link" href="assets/a3a190743d309.jpg" target="_blank" rel="noopener" aria-label="第三内務班・第四内務班を拡大表示">
+                <img src="assets/a3a190743d309.jpg" width="1206" height="1092" loading="lazy" alt="第三内務班・第四内務班" />
               </a>
-              <figcaption>第二内務班</figcaption>
+              <figcaption>第三内務班・第四内務班</figcaption>
             </figure>
             <figure class="album-fig">
-              <a class="map-img-link" href="assets/a028.jpg" target="_blank" rel="noopener" aria-label="第三内務班を拡大表示">
-                <img src="assets/a028.jpg" width="1206" height="904" loading="lazy" alt="第三内務班" />
+              <a class="map-img-link" href="assets/af2da7c6f891d.jpg" target="_blank" rel="noopener" aria-label="第五内務班・第六内務班を拡大表示">
+                <img src="assets/af2da7c6f891d.jpg" width="1206" height="1034" loading="lazy" alt="第五内務班・第六内務班" />
               </a>
-              <figcaption>第三内務班</figcaption>
+              <figcaption>第五内務班・第六内務班</figcaption>
             </figure>
             <figure class="album-fig">
-              <a class="map-img-link" href="assets/a029.jpg" target="_blank" rel="noopener" aria-label="第四内務班を拡大表示">
-                <img src="assets/a029.jpg" width="1206" height="904" loading="lazy" alt="第四内務班" />
+              <a class="map-img-link" href="assets/aad3c28e0af5b.jpg" target="_blank" rel="noopener" aria-label="第七内務班・第八内務班を拡大表示">
+                <img src="assets/aad3c28e0af5b.jpg" width="1206" height="966" loading="lazy" alt="第七内務班・第八内務班" />
               </a>
-              <figcaption>第四内務班</figcaption>
-            </figure>
-            <figure class="album-fig">
-              <a class="map-img-link" href="assets/a030.jpg" target="_blank" rel="noopener" aria-label="第五内務班を拡大表示">
-                <img src="assets/a030.jpg" width="1206" height="904" loading="lazy" alt="第五内務班" />
-              </a>
-              <figcaption>第五内務班</figcaption>
-            </figure>
-            <figure class="album-fig">
-              <a class="map-img-link" href="assets/a031.jpg" target="_blank" rel="noopener" aria-label="第六内務班を拡大表示">
-                <img src="assets/a031.jpg" width="1206" height="904" loading="lazy" alt="第六内務班" />
-              </a>
-              <figcaption>第六内務班</figcaption>
-            </figure>
-            <figure class="album-fig">
-              <a class="map-img-link" href="assets/a032.jpg" target="_blank" rel="noopener" aria-label="第七内務班を拡大表示">
-                <img src="assets/a032.jpg" width="1206" height="904" loading="lazy" alt="第七内務班" />
-              </a>
-              <figcaption>第七内務班</figcaption>
-            </figure>
-            <figure class="album-fig">
-              <a class="map-img-link" href="assets/a033.jpg" target="_blank" rel="noopener" aria-label="第八内務班を拡大表示">
-                <img src="assets/a033.jpg" width="1206" height="904" loading="lazy" alt="第八内務班" />
-              </a>
-              <figcaption>第八内務班</figcaption>
+              <figcaption>第七内務班・第八内務班</figcaption>
             </figure>
           </div>
 
-          <h4 class="album-group">演習と行軍</h4>
+          <h4 class="album-group">日常と体操・武道</h4>
           <div class="album-grid">
             <figure class="album-fig">
-              <a class="map-img-link" href="assets/a034.jpg" target="_blank" rel="noopener" aria-label="愛機ト共ニ（其三）を拡大表示">
-                <img src="assets/a034.jpg" width="1206" height="904" loading="lazy" alt="愛機ト共ニ（其三）" />
+              <a class="map-img-link" href="assets/a37e971b4c564.jpg" target="_blank" rel="noopener" aria-label="入校式・服装検査を拡大表示">
+                <img src="assets/a37e971b4c564.jpg" width="1206" height="990" loading="lazy" alt="入校式・服装検査" />
               </a>
-              <figcaption>愛機ト共ニ（其三）</figcaption>
+              <figcaption>入校式・服装検査</figcaption>
             </figure>
             <figure class="album-fig">
-              <a class="map-img-link" href="assets/a035.jpg" target="_blank" rel="noopener" aria-label="愛機ト共ニ（其四）を拡大表示">
-                <img src="assets/a035.jpg" width="1206" height="904" loading="lazy" alt="愛機ト共ニ（其四）" />
+              <a class="map-img-link" href="assets/aa560d2c86d5d.jpg" target="_blank" rel="noopener" aria-label="精神訓話・食事當番（マスク姿）を拡大表示">
+                <img src="assets/aa560d2c86d5d.jpg" width="1206" height="1000" loading="lazy" alt="精神訓話・食事當番（マスク姿）" />
               </a>
-              <figcaption>愛機ト共ニ（其四）</figcaption>
+              <figcaption>精神訓話・食事當番（マスク姿）</figcaption>
             </figure>
             <figure class="album-fig">
-              <a class="map-img-link" href="assets/a036.jpg" target="_blank" rel="noopener" aria-label="鉾田演習中ノ一時（其一〜其四）を拡大表示">
-                <img src="assets/a036.jpg" width="1206" height="904" loading="lazy" alt="鉾田演習中ノ一時（其一〜其四）" />
+              <a class="map-img-link" href="assets/adb80c4b69656.jpg" target="_blank" rel="noopener" aria-label="入浴・会食（右から読む見出し）を拡大表示">
+                <img src="assets/adb80c4b69656.jpg" width="1206" height="1016" loading="lazy" alt="入浴・会食（右から読む見出し）" />
               </a>
-              <figcaption>鉾田演習中ノ一時（其一〜其四）</figcaption>
+              <figcaption>入浴・会食（右から読む見出し）</figcaption>
             </figure>
             <figure class="album-fig">
-              <a class="map-img-link" href="assets/a037.jpg" target="_blank" rel="noopener" aria-label="鉾田演習中ノ一時（其五）・小田原行軍（其一〜其五）を拡大表示">
-                <img src="assets/a037.jpg" width="1206" height="904" loading="lazy" alt="鉾田演習中ノ一時（其五）・小田原行軍（其一〜其五）" />
+              <a class="map-img-link" href="assets/adde6aac553c9.jpg" target="_blank" rel="noopener" aria-label="自習・楽團酒保（酒保＝売店、右から読む）を拡大表示">
+                <img src="assets/adde6aac553c9.jpg" width="1206" height="1028" loading="lazy" alt="自習・楽團酒保（酒保＝売店、右から読む）" />
               </a>
-              <figcaption>鉾田演習中ノ一時（其五）・小田原行軍（其一〜其五）</figcaption>
+              <figcaption>自習・楽團酒保（酒保＝売店、右から読む）</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a012016c2b6a6.jpg" target="_blank" rel="noopener" aria-label="基本体操（其ノ一）・基本体操（其ノ二）を拡大表示">
+                <img src="assets/a012016c2b6a6.jpg" width="1206" height="1060" loading="lazy" alt="基本体操（其ノ一）・基本体操（其ノ二）" />
+              </a>
+              <figcaption>基本体操（其ノ一）・基本体操（其ノ二）</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/ad29c63c2233f.jpg" target="_blank" rel="noopener" aria-label="応用体操（其ノ一）・応用体操（其ノ二）を拡大表示">
+                <img src="assets/ad29c63c2233f.jpg" width="1206" height="1146" loading="lazy" alt="応用体操（其ノ一）・応用体操（其ノ二）" />
+              </a>
+              <figcaption>応用体操（其ノ一）・応用体操（其ノ二）</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a1d65bb2c3202.jpg" target="_blank" rel="noopener" aria-label="応用体操（其ノ三）・応用体操（其ノ四）を拡大表示">
+                <img src="assets/a1d65bb2c3202.jpg" width="1206" height="1036" loading="lazy" alt="応用体操（其ノ三）・応用体操（其ノ四）" />
+              </a>
+              <figcaption>応用体操（其ノ三）・応用体操（其ノ四）</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a0ad832c90821.jpg" target="_blank" rel="noopener" aria-label="応用体操（其ノ五）〜（其ノ八）を拡大表示">
+                <img src="assets/a0ad832c90821.jpg" width="1206" height="988" loading="lazy" alt="応用体操（其ノ五）〜（其ノ八）" />
+              </a>
+              <figcaption>応用体操（其ノ五）〜（其ノ八）</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/aa63c016dd60b.jpg" target="_blank" rel="noopener" aria-label="応用体操（其ノ九）・応用体操（其ノ十）・両手軍刀術を拡大表示">
+                <img src="assets/aa63c016dd60b.jpg" width="1206" height="956" loading="lazy" alt="応用体操（其ノ九）・応用体操（其ノ十）・両手軍刀術" />
+              </a>
+              <figcaption>応用体操（其ノ九）・応用体操（其ノ十）・両手軍刀術</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a1dc6b2bc20c9.jpg" target="_blank" rel="noopener" aria-label="銃剣術・秋季体育大会を拡大表示">
+                <img src="assets/a1dc6b2bc20c9.jpg" width="1206" height="1136" loading="lazy" alt="銃剣術・秋季体育大会" />
+              </a>
+              <figcaption>銃剣術・秋季体育大会</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a01a7ed00a5db.jpg" target="_blank" rel="noopener" aria-label="角力大会（其ノ一）・角力大会（其ノ二）を拡大表示">
+                <img src="assets/a01a7ed00a5db.jpg" width="1206" height="1046" loading="lazy" alt="角力大会（其ノ一）・角力大会（其ノ二）" />
+              </a>
+              <figcaption>角力大会（其ノ一）・角力大会（其ノ二）</figcaption>
             </figure>
           </div>
 
-          <h4 class="album-group">中尉・班長・区隊長と鎌倉大佛</h4>
+          <h4 class="album-group">愛機と整備の実習</h4>
           <div class="album-grid">
             <figure class="album-fig">
-              <a class="map-img-link" href="assets/a038.jpg" target="_blank" rel="noopener" aria-label="石井中尉を拡大表示">
-                <img src="assets/a038.jpg" width="1206" height="1608" loading="lazy" alt="石井中尉" />
+              <a class="map-img-link" href="assets/ae72311d59606.jpg" target="_blank" rel="noopener" aria-label="愛機ト共ニ（其ノ一）・愛機ト共ニ（其ノ二）双発機を拡大表示">
+                <img src="assets/ae72311d59606.jpg" width="1206" height="1148" loading="lazy" alt="愛機ト共ニ（其ノ一）・愛機ト共ニ（其ノ二）双発機" />
               </a>
-              <figcaption>石井中尉</figcaption>
+              <figcaption>愛機ト共ニ（其ノ一）・愛機ト共ニ（其ノ二）双発機</figcaption>
             </figure>
             <figure class="album-fig">
-              <a class="map-img-link" href="assets/a039.jpg" target="_blank" rel="noopener" aria-label="小野中尉を拡大表示">
-                <img src="assets/a039.jpg" width="1206" height="1608" loading="lazy" alt="小野中尉" />
+              <a class="map-img-link" href="assets/a68bf86afb0ed.jpg" target="_blank" rel="noopener" aria-label="愛機ト共ニ（其ノ三）・愛機ト共ニ（其ノ四）を拡大表示">
+                <img src="assets/a68bf86afb0ed.jpg" width="1206" height="1014" loading="lazy" alt="愛機ト共ニ（其ノ三）・愛機ト共ニ（其ノ四）" />
               </a>
-              <figcaption>小野中尉</figcaption>
+              <figcaption>愛機ト共ニ（其ノ三）・愛機ト共ニ（其ノ四）</figcaption>
             </figure>
             <figure class="album-fig">
-              <a class="map-img-link" href="assets/a040.jpg" target="_blank" rel="noopener" aria-label="班長（説明文の読みは要確認）を拡大表示">
-                <img src="assets/a040.jpg" width="1206" height="1608" loading="lazy" alt="班長（説明文の読みは要確認）" />
+              <a class="map-img-link" href="assets/a78bc99f5846e.jpg" target="_blank" rel="noopener" aria-label="発動機工術（其ノ一）・発動機工術（其ノ二）を拡大表示">
+                <img src="assets/a78bc99f5846e.jpg" width="1206" height="1044" loading="lazy" alt="発動機工術（其ノ一）・発動機工術（其ノ二）" />
               </a>
-              <figcaption>班長（説明文の読みは要確認）</figcaption>
+              <figcaption>発動機工術（其ノ一）・発動機工術（其ノ二）</figcaption>
             </figure>
             <figure class="album-fig">
-              <a class="map-img-link" href="assets/a041.jpg" target="_blank" rel="noopener" aria-label="班長（説明文の読みは要確認）を拡大表示">
-                <img src="assets/a041.jpg" width="1206" height="1608" loading="lazy" alt="班長（説明文の読みは要確認）" />
+              <a class="map-img-link" href="assets/aa3160fdf1630.jpg" target="_blank" rel="noopener" aria-label="精器工術（其ノ一）・精器工術（其ノ二）を拡大表示">
+                <img src="assets/aa3160fdf1630.jpg" width="1206" height="1064" loading="lazy" alt="精器工術（其ノ一）・精器工術（其ノ二）" />
               </a>
-              <figcaption>班長（説明文の読みは要確認）</figcaption>
+              <figcaption>精器工術（其ノ一）・精器工術（其ノ二）</figcaption>
             </figure>
             <figure class="album-fig">
-              <a class="map-img-link" href="assets/a042.jpg" target="_blank" rel="noopener" aria-label="小田原演習（帰途 鎌倉大佛前にて）を拡大表示">
-                <img src="assets/a042.jpg" width="1206" height="904" loading="lazy" alt="小田原演習（帰途 鎌倉大佛前にて）" />
+              <a class="map-img-link" href="assets/a5ded550ddf2d.jpg" target="_blank" rel="noopener" aria-label="精器工術（其ノ三）・精器工術（其ノ四）を拡大表示">
+                <img src="assets/a5ded550ddf2d.jpg" width="1206" height="1050" loading="lazy" alt="精器工術（其ノ三）・精器工術（其ノ四）" />
               </a>
-              <figcaption>小田原演習（帰途 鎌倉大佛前にて）</figcaption>
+              <figcaption>精器工術（其ノ三）・精器工術（其ノ四）</figcaption>
             </figure>
             <figure class="album-fig">
-              <a class="map-img-link" href="assets/a043.jpg" target="_blank" rel="noopener" aria-label="区隊長を拡大表示">
-                <img src="assets/a043.jpg" width="1206" height="1608" loading="lazy" alt="区隊長" />
+              <a class="map-img-link" href="assets/af917854615f0.jpg" target="_blank" rel="noopener" aria-label="照明訓練・地上電機を拡大表示">
+                <img src="assets/af917854615f0.jpg" width="1206" height="1058" loading="lazy" alt="照明訓練・地上電機" />
               </a>
-              <figcaption>区隊長</figcaption>
+              <figcaption>照明訓練・地上電機</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a8403728d32c2.jpg" target="_blank" rel="noopener" aria-label="照明作業（夜間）・野戦築城（其ノ一）を拡大表示">
+                <img src="assets/a8403728d32c2.jpg" width="1206" height="1072" loading="lazy" alt="照明作業（夜間）・野戦築城（其ノ一）" />
+              </a>
+              <figcaption>照明作業（夜間）・野戦築城（其ノ一）</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a8a054bb3df23.jpg" target="_blank" rel="noopener" aria-label="野戦築城（其ノ二）・野戦築城（其ノ三）を拡大表示">
+                <img src="assets/a8a054bb3df23.jpg" width="1206" height="1030" loading="lazy" alt="野戦築城（其ノ二）・野戦築城（其ノ三）" />
+              </a>
+              <figcaption>野戦築城（其ノ二）・野戦築城（其ノ三）</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a463048ee5e11.jpg" target="_blank" rel="noopener" aria-label="野戦築城（其ノ四）・野戦築城（其ノ後）を拡大表示">
+                <img src="assets/a463048ee5e11.jpg" width="1206" height="1064" loading="lazy" alt="野戦築城（其ノ四）・野戦築城（其ノ後）" />
+              </a>
+              <figcaption>野戦築城（其ノ四）・野戦築城（其ノ後）</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a2e861273cd9a.jpg" target="_blank" rel="noopener" aria-label="状況ヲ達ス（其ノ一）・状況ヲ達ス（其ノ二）を拡大表示">
+                <img src="assets/a2e861273cd9a.jpg" width="1206" height="1006" loading="lazy" alt="状況ヲ達ス（其ノ一）・状況ヲ達ス（其ノ二）" />
+              </a>
+              <figcaption>状況ヲ達ス（其ノ一）・状況ヲ達ス（其ノ二）</figcaption>
             </figure>
           </div>
 
-          <h4 class="album-group">戦友と卒業写真</h4>
+          <h4 class="album-group">行軍と演習</h4>
           <div class="album-grid">
             <figure class="album-fig">
-              <a class="map-img-link" href="assets/a044.jpg" target="_blank" rel="noopener" aria-label="山口尚貴君。写真に「friend of mine」「yamaguchi」の書き込み。説明：「軍航校を通じての戦友 山口尚貴君」「ラングーン爆撃にて散華する」を拡大表示">
-                <img src="assets/a044.jpg" width="1206" height="904" loading="lazy" alt="山口尚貴君。写真に「friend of mine」「yamaguchi」の書き込み。説明：「軍航校を通じての戦友 山口尚貴君」「ラングーン爆撃にて散華する」" />
+              <a class="map-img-link" href="assets/a824824a683b8.jpg" target="_blank" rel="noopener" aria-label="軍装検査・行軍（其ノ一）・行軍（其ノ二）を拡大表示">
+                <img src="assets/a824824a683b8.jpg" width="1206" height="904" loading="lazy" alt="軍装検査・行軍（其ノ一）・行軍（其ノ二）" />
               </a>
-              <figcaption>山口尚貴君。写真に「friend of mine」「yamaguchi」の書き込み。説明：「軍航校を通じての戦友 山口尚貴君」「ラングーン爆撃にて散華する」</figcaption>
+              <figcaption>軍装検査・行軍（其ノ一）・行軍（其ノ二）</figcaption>
             </figure>
             <figure class="album-fig">
-              <a class="map-img-link" href="assets/a045.jpg" target="_blank" rel="noopener" aria-label="整備演習（其二）を拡大表示">
-                <img src="assets/a045.jpg" width="1206" height="904" loading="lazy" alt="整備演習（其二）" />
+              <a class="map-img-link" href="assets/a940647b02552.jpg" target="_blank" rel="noopener" aria-label="行軍（其ノ三）〜（其ノ六、駅・集合）を拡大表示">
+                <img src="assets/a940647b02552.jpg" width="1206" height="966" loading="lazy" alt="行軍（其ノ三）〜（其ノ六、駅・集合）" />
               </a>
-              <figcaption>整備演習（其二）</figcaption>
+              <figcaption>行軍（其ノ三）〜（其ノ六、駅・集合）</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a5442188a204e.jpg" target="_blank" rel="noopener" aria-label="鉾田演習中ノ一時（其ノ一）〜（其ノ四）を拡大表示">
+                <img src="assets/a5442188a204e.jpg" width="1206" height="1052" loading="lazy" alt="鉾田演習中ノ一時（其ノ一）〜（其ノ四）" />
+              </a>
+              <figcaption>鉾田演習中ノ一時（其ノ一）〜（其ノ四）</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/aad94ae7c3918.jpg" target="_blank" rel="noopener" aria-label="鉾田演習中ノ一時（其ノ五）・小田原行軍（其ノ一）〜（其ノ五）を拡大表示">
+                <img src="assets/aad94ae7c3918.jpg" width="1206" height="904" loading="lazy" alt="鉾田演習中ノ一時（其ノ五）・小田原行軍（其ノ一）〜（其ノ五）" />
+              </a>
+              <figcaption>鉾田演習中ノ一時（其ノ五）・小田原行軍（其ノ一）〜（其ノ五）</figcaption>
+            </figure>
+          </div>
+
+          <h4 class="album-group">遊泳演習と天長節</h4>
+          <div class="album-grid">
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/af44db8df2e3a.jpg" target="_blank" rel="noopener" aria-label="遊泳演習（其ノ一）・遊泳演習（其ノ二）を拡大表示">
+                <img src="assets/af44db8df2e3a.jpg" width="1206" height="1082" loading="lazy" alt="遊泳演習（其ノ一）・遊泳演習（其ノ二）" />
+              </a>
+              <figcaption>遊泳演習（其ノ一）・遊泳演習（其ノ二）</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/ae5d665ca1196.jpg" target="_blank" rel="noopener" aria-label="遊泳演習（其ノ三）・遊泳演習（其ノ四）を拡大表示">
+                <img src="assets/ae5d665ca1196.jpg" width="1206" height="1092" loading="lazy" alt="遊泳演習（其ノ三）・遊泳演習（其ノ四）" />
+              </a>
+              <figcaption>遊泳演習（其ノ三）・遊泳演習（其ノ四）</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/ad5bbb701e8b6.jpg" target="_blank" rel="noopener" aria-label="遊泳演習（其ノ五）・遊泳演習（其ノ六）を拡大表示">
+                <img src="assets/ad5bbb701e8b6.jpg" width="1206" height="1054" loading="lazy" alt="遊泳演習（其ノ五）・遊泳演習（其ノ六）" />
+              </a>
+              <figcaption>遊泳演習（其ノ五）・遊泳演習（其ノ六）</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a257828ba10a0.jpg" target="_blank" rel="noopener" aria-label="遊泳演習（其ノ七）・天長節の佳き日にを拡大表示">
+                <img src="assets/a257828ba10a0.jpg" width="1206" height="1520" loading="lazy" alt="遊泳演習（其ノ七）・天長節の佳き日に" />
+              </a>
+              <figcaption>遊泳演習（其ノ七）・天長節の佳き日に</figcaption>
+            </figure>
+          </div>
+
+          <h4 class="album-group">戦友・県人会と卒業写真</h4>
+          <div class="album-grid">
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a4e1a687fe636.jpg" target="_blank" rel="noopener" aria-label="遊泳演習（其ノ九か）・整校卒業（県人会）・三・四区隊・内務班員（其ノ九か）※手書きラベル読み要確認を拡大表示">
+                <img src="assets/a4e1a687fe636.jpg" width="1206" height="902" loading="lazy" alt="遊泳演習（其ノ九か）・整校卒業（県人会）・三・四区隊・内務班員（其ノ九か）※手書きラベル読み要確認" />
+              </a>
+              <figcaption>遊泳演習（其ノ九か）・整校卒業（県人会）・三・四区隊・内務班員（其ノ九か）※手書きラベル読み要確認</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a728cf7e3fbd1.jpg" target="_blank" rel="noopener" aria-label="内務班員（其ノ九か）・区隊長・戦友（其ノ九か）・戦友（其ノ十か）・角力見学（其ノ四）※読み要確認を拡大表示">
+                <img src="assets/a728cf7e3fbd1.jpg" width="1206" height="978" loading="lazy" alt="内務班員（其ノ九か）・区隊長・戦友（其ノ九か）・戦友（其ノ十か）・角力見学（其ノ四）※読み要確認" />
+              </a>
+              <figcaption>内務班員（其ノ九か）・区隊長・戦友（其ノ九か）・戦友（其ノ十か）・角力見学（其ノ四）※読み要確認</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a559af9c93fc3.jpg" target="_blank" rel="noopener" aria-label="石井中尉・小田原演習（帰途鎌倉大佛前にて）・小野中尉・整校班長・車校班長※読み要確認を拡大表示">
+                <img src="assets/a559af9c93fc3.jpg" width="1206" height="974" loading="lazy" alt="石井中尉・小田原演習（帰途鎌倉大佛前にて）・小野中尉・整校班長・車校班長※読み要確認" />
+              </a>
+              <figcaption>石井中尉・小田原演習（帰途鎌倉大佛前にて）・小野中尉・整校班長・車校班長※読み要確認</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a73aaf47208bd.jpg" target="_blank" rel="noopener" aria-label="整校内務班員・整校正隊員か・内務班員と共に（長岳寺か）・整校にて（県人会）※読み要確認を拡大表示">
+                <img src="assets/a73aaf47208bd.jpg" width="1206" height="904" loading="lazy" alt="整校内務班員・整校正隊員か・内務班員と共に（長岳寺か）・整校にて（県人会）※読み要確認" />
+              </a>
+              <figcaption>整校内務班員・整校正隊員か・内務班員と共に（長岳寺か）・整校にて（県人会）※読み要確認</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a2264b8f05167.jpg" target="_blank" rel="noopener" aria-label="所沢飛行場にて演習す（其ノ一）・作業方の整備演習（其ノ二）※読み要確認／軍旗と額／山口尚貴君「friend of mine」「ラングーン爆撃にて散華する」を拡大表示">
+                <img src="assets/a2264b8f05167.jpg" width="1206" height="982" loading="lazy" alt="所沢飛行場にて演習す（其ノ一）・作業方の整備演習（其ノ二）※読み要確認／軍旗と額／山口尚貴君「friend of mine」「ラングーン爆撃にて散華する」" />
+              </a>
+              <figcaption>所沢飛行場にて演習す（其ノ一）・作業方の整備演習（其ノ二）※読み要確認／軍旗と額／山口尚貴君「friend of mine」「ラングーン爆撃にて散華する」</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a094cc08de439.jpg" target="_blank" rel="noopener" aria-label="整備演習（其ノ三）・整校卒業記念・県人会か・整備演習（其ノ四）※読み要確認を拡大表示">
+                <img src="assets/a094cc08de439.jpg" width="1206" height="958" loading="lazy" alt="整備演習（其ノ三）・整校卒業記念・県人会か・整備演習（其ノ四）※読み要確認" />
+              </a>
+              <figcaption>整備演習（其ノ三）・整校卒業記念・県人会か・整備演習（其ノ四）※読み要確認</figcaption>
             </figure>
             <figure class="album-fig wide">
-              <a class="map-img-link" href="assets/a046.jpg" target="_blank" rel="noopener" aria-label="第八期少年飛行兵（整備）卒業写真、昭和十六年十一月を拡大表示">
-                <img src="assets/a046.jpg" width="1206" height="904" loading="lazy" alt="第八期少年飛行兵（整備）卒業写真、昭和十六年十一月" />
+              <a class="map-img-link" href="assets/acbf2ee46c301.jpg" target="_blank" rel="noopener" aria-label="第八期少年飛行兵（整備）卒業写真 昭和十六年十一月（全体集合写真）を拡大表示">
+                <img src="assets/acbf2ee46c301.jpg" width="1206" height="904" loading="lazy" alt="第八期少年飛行兵（整備）卒業写真 昭和十六年十一月（全体集合写真）" />
               </a>
-              <figcaption>第八期少年飛行兵（整備）卒業写真、昭和十六年十一月</figcaption>
+              <figcaption>第八期少年飛行兵（整備）卒業写真 昭和十六年十一月（全体集合写真）</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="material">
+          <h3>時代の新聞 ― 昭和20年（1945年）2月末〜3月頃</h3>
+          <p class="src-note">出典：元大刀洗平和記念館に勤めていた福岡さんからいただいたデータ（新聞の縮刷版、ページ番号336・337・352・353）</p>
+
+          <p>
+            昭和20年（1945年）2月末から3月頃、戦争の終わり頃の新聞の縮刷版である。
+            見出しには「硫黄島守備隊の歌」「米軍ケルン砲撃開始」「ベルリンを大爆撃」などが並ぶ。
+            長敏本人の名前は出ていない。
+          </p>
+          <p>
+            その頃、長敏はニューギニア方面にいた。この新聞は、日本の新聞が戦況をどう伝えていたかを示す
+            「時代の背景」として、講演で使える資料である。たとえば、日本では硫黄島の歌を流して
+            励ましていた頃、長敏は食料もない中で生き延びていた、という対比ができる。
+          </p>
+          <p>画像をタップすると拡大表示します。</p>
+
+          <div class="album-grid">
+            <figure class="album-fig wide">
+              <a class="map-img-link" href="assets/a07df2d429920.jpg" target="_blank" rel="noopener" aria-label="新聞の縮刷版336・337ページの見開きを拡大表示">
+                <img src="assets/a07df2d429920.jpg" width="1710" height="1206" loading="lazy"
+                  alt="昭和20年2月末〜3月頃の新聞の縮刷版、336・337ページの見開き。記事と写真が細かく並んでいる" />
+              </a>
+              <figcaption>縮刷版336・337ページの見開き</figcaption>
+            </figure>
+            <figure class="album-fig wide">
+              <a class="map-img-link" href="assets/ac405606a65c1.jpg" target="_blank" rel="noopener" aria-label="新聞の縮刷版352・353ページの見開きを拡大表示">
+                <img src="assets/ac405606a65c1.jpg" width="1673" height="1206" loading="lazy"
+                  alt="昭和20年2月末〜3月頃の新聞の縮刷版、352・353ページの見開き。記事と写真が細かく並んでいる" />
+              </a>
+              <figcaption>縮刷版352・353ページの見開き</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a31ab0fca5917.jpg" target="_blank" rel="noopener" aria-label="「硫黄島守備隊の歌」「米軍ケルン砲撃開始」「ベルリンを大爆撃」の見出しを拡大表示">
+                <img src="assets/a31ab0fca5917.jpg" width="1206" height="2048" loading="lazy"
+                  alt="新聞記事の拡大。「硫黄島守備隊の歌」「米軍ケルン砲撃開始」「ベルリンを大爆撃」などの見出しが見える" />
+              </a>
+              <figcaption>「硫黄島守備隊の歌」「米軍ケルン砲撃開始」「ベルリンを大爆撃」の見出し</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a59ee2b5b1c55.jpg" target="_blank" rel="noopener" aria-label="「奮戦の勇士へ“激勵の電波”」の記事を拡大表示">
+                <img src="assets/a59ee2b5b1c55.jpg" width="1206" height="2028" loading="lazy"
+                  alt="新聞記事の拡大。「奮戦の勇士へ“激勵の電波”」「けふ『硫黄島陸海軍の歌』放送」という見出しが見える" />
+              </a>
+              <figcaption>「奮戦の勇士へ“激勵の電波”」―「硫黄島陸海軍の歌」放送の記事</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a4b9f73908950.jpg" target="_blank" rel="noopener" aria-label="「死なんと戦へば生く」「熱あらば道あり」などの記事のページを拡大表示">
+                <img src="assets/a4b9f73908950.jpg" width="1206" height="1738" loading="lazy"
+                  alt="新聞の1ページ。「死なんと戦へば生く」「熱あらば道あり」などの見出しと写真が見える" />
+              </a>
+              <figcaption>「死なんと戦へば生く」「熱あらば道あり」などの記事のページ</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="material">
+          <h3>西辻稔曹長の墓の写真</h3>
+          <p class="src-note">出典：瀧本家に残る写真1枚の表と裏</p>
+
+          <p>
+            墓石を写した写真が1枚残っている。表の右側には「西辻先輩之合同墓」と手書きされ、
+            下には「昭和39年11月思い出」とある。墓石の文字は「戦死者之墓」と読める（読みは要確認）。
+          </p>
+          <p>
+            裏には、こう書かれている。「先輩之墓／少年航空兵第五期生／西辻稔曹長／
+            （熊本県腹赤村出身）／於テ ニューギニア『サルミ』にて戦死」。
+            サルミは、長敏が終戦を迎え、昭和21年（1946年）6月に復員のため出発した地でもある。
+          </p>
+          <p>画像をタップすると拡大表示します。</p>
+
+          <div class="album-grid">
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/a93b6ced719c9.jpg" target="_blank" rel="noopener" aria-label="西辻稔曹長の墓の写真（表）を拡大表示">
+                <img src="assets/a93b6ced719c9.jpg" width="1206" height="1608" loading="lazy"
+                  alt="西辻稔曹長の墓の写真（表）。木立の中に立つ墓石。右側に「西辻先輩之合同墓」、下に「昭和39年11月思い出」と手書きされている" />
+              </a>
+              <figcaption>表 ― 「西辻先輩之合同墓」「昭和39年11月思い出」と手書き</figcaption>
+            </figure>
+            <figure class="album-fig">
+              <a class="map-img-link" href="assets/ab046d2e1d259.jpg" target="_blank" rel="noopener" aria-label="西辻稔曹長の墓の写真（裏）を拡大表示">
+                <img src="assets/ab046d2e1d259.jpg" width="1206" height="1608" loading="lazy"
+                  alt="西辻稔曹長の墓の写真（裏）。「先輩之墓／少年航空兵第五期生／西辻稔曹長／（熊本県腹赤村出身）／於テ ニューギニア『サルミ』にて戦死」と手書きされている" />
+              </a>
+              <figcaption>裏 ― 「先輩之墓／少年航空兵第五期生／西辻稔曹長／（熊本県腹赤村出身）／於テ ニューギニア『サルミ』にて戦死」</figcaption>
             </figure>
           </div>
         </div>
