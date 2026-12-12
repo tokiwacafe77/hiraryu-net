@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>じいちゃんは、どこへ行ったの？ ― 祖父の戦争体験 シンプル版</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#eef4f8; --card:#ffffff; --ink:#22303c; --sub:#5b6b78;
+    --sky:#2e7fb8; --sky-deep:#1d5c87; --sky-soft:#dcecf5;
+    --sun:#f2b33d; --sun-soft:#fdf0d3; --line:#d7e3ec;
+    --term-bg:#fff3d6; --term-line:#e0a83c;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#101a22; --card:#1a2833; --ink:#e8f0f5; --sub:#a7bcc9;
+      --sky:#6db6e2; --sky-deep:#a8d4f0; --sky-soft:#1e3444;
+      --sun:#f2b33d; --sun-soft:#3a2f16; --line:#2c404f;
+      --term-bg:#3a2f16; --term-line:#c99a3f;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif;
+    font-size:18px; line-height:1.9;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  h1,h2,h3{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif; line-height:1.45; margin:0}
+  ruby rt{font-size:.52em; color:var(--sub)}
+  .wrap{max-width:760px; margin:0 auto; padding:0 18px 64px}
+
+  /* hero */
+  .hero{
+    background:linear-gradient(180deg, var(--sky-soft), var(--bg));
+    padding:44px 18px 8px; text-align:center;
+  }
+  .hero .kicker{font-weight:700; color:var(--sky-deep); letter-spacing:.14em; font-size:14px}
+  .hero h1{font-size:clamp(30px,7.5vw,46px); font-weight:900; margin:10px 0 14px}
+  .hero h1 .accent{color:var(--sky)}
+  .hero p.lead{max-width:620px; margin:0 auto; font-size:19px}
+  .hero .who{
+    display:inline-block; margin-top:22px; background:var(--card);
+    border:2px solid var(--line); border-radius:18px; padding:14px 22px;
+    font-size:17px; line-height:1.7;
+  }
+  .hero .who b{font-size:21px}
+  .qnav{display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin:26px auto 6px; max-width:680px}
+  .qnav a{
+    display:inline-flex; align-items:center; min-height:48px; padding:8px 18px;
+    background:var(--card); color:var(--sky-deep); font-weight:700; text-decoration:none;
+    border:2px solid var(--sky); border-radius:999px; font-size:16px;
+  }
+  .qnav a:active{background:var(--sky-soft)}
+  .hint{text-align:center; color:var(--sub); font-size:15px; margin-top:14px}
+  .hint .sample{
+    background:var(--term-bg); border-bottom:3px dotted var(--term-line);
+    border-radius:4px; padding:0 4px; font-weight:700; color:var(--ink);
+  }
+
+  section{margin-top:52px}
+  .sec-head{display:flex; align-items:center; gap:12px; margin-bottom:18px}
+  .sec-head .dot{
+    flex:0 0 auto; width:14px; height:14px; border-radius:50%;
+    background:var(--sun); box-shadow:0 0 0 5px var(--sun-soft);
+  }
+  .sec-head h2{font-size:clamp(24px,5.5vw,32px); font-weight:900}
+  .sec-head p{margin:2px 0 0; color:var(--sub); font-size:16px; line-height:1.6}
+
+  /* story chapters */
+  .chapter{
+    background:var(--card); border:2px solid var(--line); border-radius:22px;
+    padding:24px 24px 20px; margin-bottom:18px; position:relative;
+  }
+  .chapter .num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:44px; height:44px; border-radius:50%;
+    background:var(--sky); color:#fff; font-family:"Zen Maru Gothic",sans-serif;
+    font-weight:900; font-size:20px; margin-bottom:10px;
+  }
+  .chapter h3{font-size:23px; font-weight:900; margin-bottom:8px}
+  .chapter .when{color:var(--sky-deep); font-weight:700; font-size:16px; margin-bottom:6px}
+  .chapter p{margin:0 0 10px}
+  .chapter p:last-child{margin-bottom:0}
+  .quote{
+    background:var(--sun-soft); border-radius:14px; padding:14px 18px;
+    font-weight:700; font-size:19px; margin:14px 0 4px;
+  }
+  .big-num{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin:12px 0 4px}
+  .big-num .n{font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:44px; color:var(--sky); line-height:1.1}
+  .big-num .t{font-weight:700}
+
+  /* tappable terms */
+  button.term{
+    font:inherit; font-weight:700; color:inherit; cursor:pointer;
+    background:var(--term-bg); border:none; border-bottom:3px dotted var(--term-line);
+    border-radius:4px; padding:1px 4px; min-height:36px;
+  }
+  .def{
+    display:none; background:var(--term-bg); border:2px solid var(--term-line);
+    border-radius:14px; padding:12px 16px; margin:10px 0; font-size:17px; line-height:1.75;
+  }
+  .def.open{display:block}
+  .def b{color:var(--sky-deep)}
+
+  /* photos & maps */
+  figure{margin:0 0 18px}
+  figure img{width:100%; height:auto; display:block; border-radius:18px; border:2px solid var(--line); background:var(--card)}
+  figcaption{color:var(--sub); font-size:15.5px; line-height:1.7; padding:10px 4px 0}
+  .route{
+    background:var(--card); border:2px solid var(--line); border-radius:18px;
+    padding:16px 18px; font-size:16.5px; margin-bottom:18px;
+    display:flex; flex-wrap:wrap; align-items:center; gap:8px 6px;
+  }
+  .route .arrow{color:var(--sky); font-weight:900}
+  .step{
+    display:inline-flex; align-items:center; gap:7px;
+    background:var(--sky-soft); border-radius:999px;
+    padding:4px 14px 4px 4px; font-weight:700; line-height:1.5;
+  }
+  .step.key{background:var(--sun-soft)}
+  .step .n, .pin-num{
+    flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center;
+    border-radius:50%; background:#1d5c87; color:#fff;
+    font-family:"Zen Maru Gothic",sans-serif; font-weight:900;
+  }
+  .step .n{width:30px; height:30px; font-size:16px}
+  .step .n.two{font-size:13px}
+  .map-hint{
+    text-align:center; color:var(--sky-deep); font-weight:700; font-size:16px;
+    background:var(--sky-soft); border-radius:14px; padding:10px 16px; margin-bottom:14px;
+    line-height:1.7;
+  }
+  .map-viewport{
+    position:relative; overflow:hidden; border-radius:18px;
+    border:2px solid var(--line); background:var(--card);
+    touch-action:none; user-select:none; -webkit-user-select:none;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .map-viewport:focus-visible{outline:3px solid var(--sky); outline-offset:2px}
+  .map-viewport.zoomed{cursor:grab}
+  .map-viewport.zoomed:active{cursor:grabbing}
+  .map-stage{position:relative; transform-origin:0 0; will-change:transform}
+  .map-stage.anim{transition:transform .28s ease}
+  @media (prefers-reduced-motion: reduce){ .map-stage.anim{transition:none} }
+  .map-stage img{border:none; border-radius:0; pointer-events:none}
+  .pin-num{
+    position:absolute; z-index:2;
+    transform:translate(-50%,-50%) scale(var(--inv,1));
+    width:clamp(28px,7vw,38px); height:clamp(28px,7vw,38px);
+    font-size:clamp(15px,4vw,20px);
+    border:3px solid #fff; box-shadow:0 2px 8px rgba(0,0,0,.4);
+    pointer-events:none;
+  }
+  .pin-num.two{font-size:clamp(12px,3.4vw,16px)}
+  .map-controls{
+    position:absolute; z-index:3; top:10px; right:10px;
+    display:flex; gap:8px; align-items:center;
+  }
+  .map-controls button{
+    width:48px; height:48px; padding:0; border-radius:999px;
+    border:2px solid var(--sky); background:var(--card); color:var(--sky-deep);
+    font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:24px;
+    line-height:1; cursor:pointer; box-shadow:0 2px 10px rgba(0,0,0,.25);
+    display:inline-flex; align-items:center; justify-content:center;
+  }
+  .map-controls button.reset{width:auto; padding:0 16px; font-size:15px; font-family:"Zen Kaku Gothic New",sans-serif; font-weight:700}
+  .map-controls button:active{background:var(--sky-soft)}
+  .map-controls button:disabled{opacity:.35; cursor:default; box-shadow:none}
+
+  /* glossary */
+  .glossary{display:grid; grid-template-columns:1fr; gap:12px}
+  @media (min-width:640px){ .glossary{grid-template-columns:1fr 1fr} }
+  .word{background:var(--card); border:2px solid var(--line); border-radius:18px; padding:16px 18px}
+  .word h3{font-size:19px; font-weight:900; color:var(--sky-deep); margin-bottom:4px}
+  .word p{margin:0; font-size:16.5px; line-height:1.75}
+
+  .closing{
+    background:var(--sky-soft); border-radius:22px; padding:26px 24px; margin-top:52px;
+  }
+  .closing h2{font-size:clamp(23px,5.5vw,30px); font-weight:900; margin-bottom:12px}
+  .closing p{margin:0 0 12px}
+  .closing p:last-child{margin-bottom:0}
+  .more{
+    display:inline-flex; align-items:center; min-height:52px; margin-top:8px;
+    background:var(--sky); color:#fff; font-weight:700; text-decoration:none;
+    border-radius:999px; padding:10px 24px; font-size:17px;
+  }
+  footer{margin-top:44px; text-align:center; color:var(--sub); font-size:15px; line-height:1.8}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="kicker">祖父の戦争体験 ・ シンプル版</div>
+  <h1>じいちゃんは、<br /><span class="accent">どこへ行ったの？</span></h1>
+  <p class="lead">
+    これは、ある「じいちゃん」が若いころに経験した、本当のお話です。
+    遠い南の島へ行って、長い長い道を歩いて、やっと家に帰ってきました。
+  </p>
+  <div class="who">
+    <b><ruby>瀧本<rt>たきもと</rt></ruby> <ruby>長敏<rt>ながとし</rt></ruby>さん</b><br />
+    1922年に生まれ、2019年に96歳で亡くなりました。<br />
+    孫の大介（平本龍之介）の、じいちゃんです。
+  </div>
+  <nav class="qnav" aria-label="このページの内容">
+    <a href="#story">どこへ行ったの？</a>
+    <a href="#hard">何が大変だったの？</a>
+    <a href="#home">どうやって帰ってきたの？</a>
+    <a href="#words">言葉の説明</a>
+  </nav>
+  <p class="hint"><span class="sample">黄色い言葉</span> をタップすると、意味が出てきます。</p>
+</header>
+
+<main class="wrap">
+
+  <section id="story">
+    <div class="sec-head">
+      <span class="dot" aria-hidden="true"></span>
+      <div>
+        <h2>じいちゃんの旅</h2>
+        <p>18歳から23歳まで、5年と5か月のお話です。</p>
+      </div>
+    </div>
+
+    <article class="chapter">
+      <span class="num">1</span>
+      <div class="when">1941年 ・ 18歳</div>
+      <h3>飛行機を直す勉強をした</h3>
+      <p>
+        じいちゃんは東京と<ruby>所沢<rt>ところざわ</rt></ruby>の学校で、飛行機を直す仕事を勉強しました。
+        卒業すると、<button class="term" type="button" aria-expanded="false">第22飛行場大隊</button>という部隊に入りました。
+      </p>
+      <div class="def"><b>飛行場大隊（ひこうじょうだいたい）</b>＝ 飛行機を飛ばす人たちを支える部隊。飛行機を直したり、飛行場を守ったりする仕事をします。じいちゃんは「直す係」でした。</div>
+      <p>飛行機に乗る人だけが戦争に行くのではありません。直す人、運ぶ人、守る人。たくさんの人が支えていました。</p>
+    </article>
+
+    <article class="chapter">
+      <span class="num">2</span>
+      <div class="when">1941年〜1942年</div>
+      <h3>船で、遠い国へ</h3>
+      <p>
+        部隊は船に乗って、まず中国のハルビンへ。それから南へ、南へ。
+        バンコク、シンガポールを通って、1942年のクリスマスの日に、
+        <button class="term" type="button" aria-expanded="false">ラバウル</button>という南の島に着きました。
+      </p>
+      <div class="def"><b>ラバウル</b>＝ 今のパプアニューギニアにある町。日本から飛行機でも何時間もかかる、ずっと南の島です。当時は、日本の飛行機の大切な基地でした。</div>
+      <p>日本を出てから、もう1年近くたっていました。家に帰れる日は、まだ誰にも分かりませんでした。</p>
+    </article>
+
+    <article class="chapter">
+      <span class="num">3</span>
+      <div class="when">1943年</div>
+      <h3>島から島へ</h3>
+      <p>
+        じいちゃんの部隊は、ラバウルを中心に、バラレ島やブカ島など、近くの島へも行きました。
+        飛行機を直して、飛行場を守る毎日でした。
+      </p>
+      <p>
+        でも、戦争はだんだん苦しくなっていきます。
+        空からは<button class="term" type="button" aria-expanded="false">空襲</button>が来て、食べ物や薬も、なかなか届かなくなりました。
+      </p>
+      <div class="def"><b>空襲（くうしゅう）</b>＝ 敵の飛行機が空から爆弾を落とすこと。逃げる場所も、隠れる場所も、あまりありませんでした。</div>
+    </article>
+
+    <article class="chapter" id="hard">
+      <span class="num">4</span>
+      <div class="when">1944年 ・ いちばん大変だった時</div>
+      <h3>「ここからが地獄」</h3>
+      <p>
+        1944年1月、部隊はニューギニア島の<button class="term" type="button" aria-expanded="false">ホーランジア</button>へ移りました。
+        じいちゃんは、この場所のことを、後でこう言いました。
+      </p>
+      <div class="def"><b>ホーランジア</b>＝ ニューギニア島の北のほうにある町。今の名前はジャヤプラです。</div>
+      <p class="quote">「ここからが地獄だった」</p>
+      <p>
+        4月、たくさんの敵の飛行機が来て、次に大勢の兵隊が上陸しました。
+        部隊は、サルミという町まで逃げることになりました。
+      </p>
+      <div class="big-num"><span class="n">約250km</span><span class="t">道のないジャングルを歩いた距離</span></div>
+      <p>
+        東京から名古屋くらいまでの距離を、道もない森の中、川を100本以上こえて歩きました。
+        食べ物はほとんどなく、<button class="term" type="button" aria-expanded="false">マラリア</button>という病気で倒れる人もたくさんいました。
+      </p>
+      <div class="def"><b>マラリア</b>＝ 蚊に刺されてうつる病気。高い熱が出て、体が弱ってしまいます。薬がなければ、命に関わります。</div>
+      <div class="big-num"><span class="n">約200人 → 12人</span><span class="t">じいちゃんの話では、帰れたのはこれだけ</span></div>
+      <p>たくさんの仲間が、途中で亡くなりました。じいちゃんは、その人たちのことを一生忘れませんでした。</p>
+    </article>
+
+    <article class="chapter" id="home">
+      <span class="num">5</span>
+      <div class="when">1945年〜1946年</div>
+      <h3>やっと、家へ</h3>
+      <p>
+        1945年8月、戦争が終わりました。でも、すぐに帰れたわけではありません。
+        サルミで畑を作ったりして暮らしながら、帰る船を待ちました。
+      </p>
+      <p>
+        1946年6月、やっと船に乗って、名古屋の港に着きました。
+        18歳で出て行ったじいちゃんは、23歳になっていました。
+      </p>
+      <p>
+        その後、じいちゃんは結婚して、子どもが生まれ、孫も生まれました。
+        96歳まで、長く生きました。
+      </p>
+    </article>
+  </section>
+
+  <section id="map">
+    <div class="sec-head">
+      <span class="dot" aria-hidden="true"></span>
+      <div>
+        <h2>地図で見てみよう</h2>
+        <p>①から⑩まで、番号の順に追ってみよう。</p>
+      </div>
+    </div>
+    <div class="route" aria-label="じいちゃんの旅の順番">
+      <span class="step"><span class="n">1</span>下関</span><span class="arrow">→</span>
+      <span class="step"><span class="n">2</span>大連</span><span class="arrow">→</span>
+      <span class="step"><span class="n">3</span>ハルビン</span><span class="arrow">→</span>
+      <span class="step"><span class="n">4</span>バンコク</span><span class="arrow">→</span>
+      <span class="step"><span class="n">5</span>シンガポール</span><span class="arrow">→</span>
+      <span class="step key"><span class="n">6</span>ラバウル</span><span class="arrow">→</span>
+      <span class="step"><span class="n">7</span>バラレ島・ブカ島</span><span class="arrow">→</span>
+      <span class="step key"><span class="n">8</span>ホーランジア</span><span class="arrow">→</span>
+      <span class="step key"><span class="n">9</span>サルミ</span><span class="arrow">→</span>
+      <span class="step"><span class="n two">10</span>名古屋（帰国）</span>
+    </div>
+    <p class="map-hint">地図は、2本の指で広げると大きくなります。右上の＋ボタンや、2回タップでもOK。大きくしたら、指で動かして見られます。</p>
+    <figure>
+      <div class="map-viewport" data-zoomable tabindex="0" aria-label="拡大できる地図。プラスとマイナスのキーで拡大と縮小、矢印キーで移動、0キーでもとの大きさに戻ります">
+        <div class="map-stage">
+          <img src="assets/a48fe2b3c2b6a.png" alt="①下関から②大連、③ハルビン、④バンコク、⑤シンガポール、⑥ラバウル、⑦バラレ島・ブカ島、⑧ホーランジア、⑨サルミを通り、⑩名古屋へ帰るまでのルートを示した地図" loading="lazy" draggable="false" />
+          <span class="pin-num" style="left:56.6%;top:27.6%" aria-hidden="true">1</span>
+          <span class="pin-num" style="left:42.7%;top:18.7%" aria-hidden="true">2</span>
+          <span class="pin-num" style="left:50.2%;top:5.1%" aria-hidden="true">3</span>
+          <span class="pin-num" style="left:11%;top:60.1%" aria-hidden="true">4</span>
+          <span class="pin-num" style="left:16%;top:78.5%" aria-hidden="true">5</span>
+          <span class="pin-num" style="left:94.6%;top:90.8%" aria-hidden="true">6</span>
+          <span class="pin-num" style="left:90.2%;top:85.2%" aria-hidden="true">7</span>
+          <span class="pin-num" style="left:73%;top:87%" aria-hidden="true">8</span>
+          <span class="pin-num" style="left:66.5%;top:80.8%" aria-hidden="true">9</span>
+          <span class="pin-num two" style="left:65.6%;top:25.5%" aria-hidden="true">10</span>
+        </div>
+        <div class="map-controls">
+          <button type="button" data-act="out" aria-label="地図を小さくする" disabled>−</button>
+          <button type="button" data-act="in" aria-label="地図を大きくする">＋</button>
+          <button type="button" class="reset" data-act="reset" aria-label="地図をもとの大きさに戻す" disabled>もどす</button>
+        </div>
+      </div>
+      <figcaption>①下関を出て、まず北の②大連・③ハルビンへ。それから南へ下って、⑥ラバウル、⑦近くの島、⑧ホーランジア、⑨サルミへ。最後は⑩名古屋に帰ってきました。番号は、主な行き先につけています。</figcaption>
+    </figure>
+    <figure>
+      <div class="map-viewport" data-zoomable tabindex="0" aria-label="拡大できる地図。プラスとマイナスのキーで拡大と縮小、矢印キーで移動、0キーでもとの大きさに戻ります">
+        <div class="map-stage">
+          <img src="assets/a0e94b2295841.png" alt="ニューギニア島で、⑧ホーランジアから⑨サルミまで歩いた約250kmのルートを示した地図" loading="lazy" draggable="false" />
+          <span class="pin-num" style="left:74.8%;top:53.3%" aria-hidden="true">8</span>
+          <span class="pin-num" style="left:24%;top:27.3%" aria-hidden="true">9</span>
+        </div>
+        <div class="map-controls">
+          <button type="button" data-act="out" aria-label="地図を小さくする" disabled>−</button>
+          <button type="button" data-act="in" aria-label="地図を大きくする">＋</button>
+          <button type="button" class="reset" data-act="reset" aria-label="地図をもとの大きさに戻す" disabled>もどす</button>
+        </div>
+      </div>
+      <figcaption>いちばん大変だった道です。⑧ホーランジア（右）から⑨サルミ（左）まで、約250kmを歩きました。</figcaption>
+    </figure>
+  </section>
+
+  <section id="photos">
+    <div class="sec-head">
+      <span class="dot" aria-hidden="true"></span>
+      <div>
+        <h2>残っている写真</h2>
+        <p>じいちゃんの卒業アルバムです。</p>
+      </div>
+    </div>
+    <figure>
+      <img src="assets/a270f6793ee23.jpg" alt="紺色の布表紙に飛行機の絵と銀文字で東京陸軍航空学校と書かれた卒業アルバムの表紙" loading="lazy" />
+      <figcaption>東京の学校の卒業アルバム。表紙には飛行機の絵があります。家に大切に残っていました。</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/a2e6c5b43a2bf.jpg" alt="陸軍航空学校の生徒たちの集合写真" loading="lazy" />
+      <figcaption>一緒に勉強した仲間たちとの集合写真。この中のみんなが、それぞれの場所へ行きました。</figcaption>
+    </figure>
+  </section>
+
+  <section id="words">
+    <div class="sec-head">
+      <span class="dot" aria-hidden="true"></span>
+      <div>
+        <h2>言葉の説明</h2>
+        <p>難しい言葉を、やさしく言いかえました。</p>
+      </div>
+    </div>
+    <div class="glossary">
+      <div class="word">
+        <h3>飛行場大隊（ひこうじょうだいたい）</h3>
+        <p>飛行機を直したり、飛行場を守ったりする部隊。じいちゃんはここにいました。</p>
+      </div>
+      <div class="word">
+        <h3>筆談（ひつだん）</h3>
+        <p>紙に文字を書いて話すこと。耳の聞こえない孫とじいちゃんは、紙とペンで話しました。</p>
+      </div>
+      <div class="word">
+        <h3>曹長（そうちょう）</h3>
+        <p>兵隊の階級のひとつ。じいちゃんは、下士官（兵隊のリーダーたち）の中で一番上まで進みました。</p>
+      </div>
+      <div class="word">
+        <h3>転進（てんしん）</h3>
+        <p>部隊が別の場所へ移動すること。逃げるための移動も、こう呼ばれました。</p>
+      </div>
+      <div class="word">
+        <h3>空襲（くうしゅう）</h3>
+        <p>敵の飛行機が空から爆弾を落とすこと。</p>
+      </div>
+      <div class="word">
+        <h3>マラリア</h3>
+        <p>蚊に刺されてうつる病気。南の島では、たくさんの兵隊がこの病気で苦しみました。</p>
+      </div>
+      <div class="word">
+        <h3>終戦（しゅうせん）</h3>
+        <p>戦争が終わること。1945年8月15日、日本の戦争は終わりました。</p>
+      </div>
+      <div class="word">
+        <h3>復員（ふくいん）</h3>
+        <p>兵隊が軍隊を離れて、家に帰ること。じいちゃんは1946年に復員しました。</p>
+      </div>
+      <div class="word">
+        <h3>ラバウル</h3>
+        <p>今のパプアニューギニアにある、南の島の町。じいちゃんが長くいた場所です。</p>
+      </div>
+      <div class="word">
+        <h3>ニューギニア島</h3>
+        <p>オーストラリアの北にある、とても大きな島。ホーランジアもサルミも、この島にあります。</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="closing">
+    <h2>孫が受け取ったもの</h2>
+    <p>
+      じいちゃんは、この体験を孫の大介に<button class="term" type="button" aria-expanded="false">筆談</button>で伝えました。
+      耳の聞こえない孫と、紙とペンを通して交わされた、大切な話です。
+    </p>
+    <div class="def"><b>筆談（ひつだん）</b>＝ 声で話す代わりに、紙に文字を書いて伝え合うこと。</div>
+    <p>
+      大介は今、その話を手話で伝える講演「じいちゃんを追いかけて遥かなる地へ」を続けています。
+      ラバウルを自分で訪ねて作った記録映画『ラバウルが呼んでいる』もあります。
+    </p>
+    <p>
+      戦争は、遠い昔の話ではありません。家族の誰かが、本当に経験したことです。
+      このページを読んだあなたが、いつか誰かに「こういうことがあったんだよ」と伝えてくれたら、うれしいです。
+    </p>
+    <a class="more" href="https://hiraryu.net/sofu/">詳しい記録はこちら（資料・年表つき）</a>
+  </div>
+
+  <footer>
+    瀧本長敏（1922–2019）の記録をもとに、孫・平本龍之介がまとめました。<br />
+    数字や日付は、家族に残る資料と国の資料で確かめたものです。
+  </footer>
+
+</main>
+
+<script>
+  document.querySelectorAll("button.term").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      // definition box is the next .def after the paragraph containing the term
+      var node = btn.parentElement;
+      var box = null;
+      while (node && !box) {
+        node = node.nextElementSibling;
+        if (node && node.classList && node.classList.contains("def")) box = node;
+      }
+      if (!box) return;
+      var open = box.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  });
+
+  // Zoomable maps: pinch, drag, double-tap, +/- buttons, ctrl+wheel, keys.
+  document.querySelectorAll("[data-zoomable]").forEach(function (view) {
+    var stage = view.querySelector(".map-stage");
+    var btnIn = view.querySelector('[data-act="in"]');
+    var btnOut = view.querySelector('[data-act="out"]');
+    var btnReset = view.querySelector('[data-act="reset"]');
+    var MAX = 4, scale = 1, x = 0, y = 0;
+
+    function clampPan() {
+      var w = view.clientWidth, h = view.clientHeight;
+      x = Math.min(0, Math.max(w - w * scale, x));
+      y = Math.min(0, Math.max(h - h * scale, y));
+      if (scale <= 1) { x = 0; y = 0; }
+    }
+    function apply() {
+      clampPan();
+      stage.style.transform = "translate(" + x + "px," + y + "px) scale(" + scale + ")";
+      stage.style.setProperty("--inv", String(1 / scale));
+      view.classList.toggle("zoomed", scale > 1.01);
+      btnOut.disabled = scale <= 1.01;
+      btnReset.disabled = scale <= 1.01;
+      btnIn.disabled = scale >= MAX - 0.01;
+    }
+    function zoomAt(cx, cy, next, animate) {
+      next = Math.min(MAX, Math.max(1, next));
+      var ratio = next / scale;
+      x = cx - (cx - x) * ratio;
+      y = cy - (cy - y) * ratio;
+      scale = next;
+      if (animate) {
+        stage.classList.add("anim");
+        setTimeout(function () { stage.classList.remove("anim"); }, 300);
+      }
+      apply();
+    }
+    function reset(animate) { zoomAt(view.clientWidth / 2, view.clientHeight / 2, 1, animate); }
+
+    btnIn.addEventListener("click", function () {
+      zoomAt(view.clientWidth / 2, view.clientHeight / 2, scale * 1.6, true);
+    });
+    btnOut.addEventListener("click", function () {
+      zoomAt(view.clientWidth / 2, view.clientHeight / 2, scale / 1.6, true);
+    });
+    btnReset.addEventListener("click", function () { reset(true); });
+
+    view.addEventListener("wheel", function (e) {
+      if (!e.ctrlKey && !e.metaKey) return; // plain wheel scrolls the page
+      e.preventDefault();
+      var r = view.getBoundingClientRect();
+      zoomAt(e.clientX - r.left, e.clientY - r.top, scale * Math.exp(-e.deltaY * 0.01), false);
+    }, { passive: false });
+
+    view.addEventListener("keydown", function (e) {
+      var cx = view.clientWidth / 2, cy = view.clientHeight / 2, step = 70;
+      if (e.key === "+" || e.key === "=") { zoomAt(cx, cy, scale * 1.5, true); }
+      else if (e.key === "-") { zoomAt(cx, cy, scale / 1.5, true); }
+      else if (e.key === "0") { reset(true); }
+      else if (e.key === "ArrowLeft") { x += step; apply(); }
+      else if (e.key === "ArrowRight") { x -= step; apply(); }
+      else if (e.key === "ArrowUp") { y += step; apply(); }
+      else if (e.key === "ArrowDown") { y -= step; apply(); }
+      else return;
+      e.preventDefault();
+    });
+
+    var pointers = new Map();
+    var pinch = null;      // {dist, scale, contentX, contentY}
+    var drag = null;       // {lastX, lastY, startX, startY, startT, mode, velY, lastT}
+    var lastTap = null;    // {t, x, y}
+
+    function pos(e) {
+      var r = view.getBoundingClientRect();
+      return { x: e.clientX - r.left, y: e.clientY - r.top };
+    }
+    function twoPoints() {
+      var pts = Array.from(pointers.values());
+      return {
+        dist: Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y),
+        mid: { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 }
+      };
+    }
+
+    view.addEventListener("pointerdown", function (e) {
+      if (e.target.closest(".map-controls")) return;
+      view.setPointerCapture(e.pointerId);
+      pointers.set(e.pointerId, pos(e));
+      stage.classList.remove("anim");
+      if (pointers.size === 2) {
+        var t = twoPoints();
+        pinch = {
+          dist: t.dist, scale: scale,
+          contentX: (t.mid.x - x) / scale,
+          contentY: (t.mid.y - y) / scale
+        };
+        drag = null;
+      } else if (pointers.size === 1) {
+        var p = pos(e);
+        drag = { lastX: p.x, lastY: p.y, startX: p.x, startY: p.y,
+                 startT: performance.now(), mode: null, velY: 0, lastT: performance.now() };
+      }
+    });
+
+    view.addEventListener("pointermove", function (e) {
+      if (!pointers.has(e.pointerId)) return;
+      pointers.set(e.pointerId, pos(e));
+      if (pinch && pointers.size === 2) {
+        var t = twoPoints();
+        scale = Math.min(MAX, Math.max(1, pinch.scale * (t.dist / pinch.dist)));
+        x = t.mid.x - pinch.contentX * scale;
+        y = t.mid.y - pinch.contentY * scale;
+        apply();
+        return;
+      }
+      if (!drag || pointers.size !== 1) return;
+      var p = pos(e);
+      var dx = p.x - drag.lastX, dy = p.y - drag.lastY;
+      drag.lastX = p.x; drag.lastY = p.y;
+      if (scale > 1.01) {
+        x += dx; y += dy; apply();
+        return;
+      }
+      // Not zoomed: a vertical swipe scrolls the page, as usual.
+      if (!drag.mode && Math.hypot(p.x - drag.startX, p.y - drag.startY) > 8) {
+        drag.mode = Math.abs(p.y - drag.startY) >= Math.abs(p.x - drag.startX) ? "scroll" : "none";
+      }
+      if (drag.mode === "scroll") {
+        var now = performance.now();
+        if (now > drag.lastT) drag.velY = dy / (now - drag.lastT);
+        drag.lastT = now;
+        window.scrollBy(0, -dy);
+      }
+    });
+
+    function endPointer(e) {
+      if (!pointers.has(e.pointerId)) return;
+      var p = pos(e);
+      pointers.delete(e.pointerId);
+      if (pinch && pointers.size < 2) {
+        pinch = null;
+        if (pointers.size === 1) {
+          var rest = Array.from(pointers.values())[0];
+          drag = { lastX: rest.x, lastY: rest.y, startX: rest.x, startY: rest.y,
+                   startT: performance.now(), mode: "pan", velY: 0, lastT: performance.now() };
+        }
+        lastTap = null;
+        return;
+      }
+      if (drag && pointers.size === 0) {
+        var quick = performance.now() - drag.startT < 350;
+        var still = Math.hypot(p.x - drag.startX, p.y - drag.startY) < 12;
+        if (drag.mode === "scroll" && Math.abs(drag.velY) > 0.15) {
+          // Carry the page scroll on with a little momentum.
+          var v = -drag.velY * 16;
+          (function glide() {
+            if (Math.abs(v) < 0.5) return;
+            window.scrollBy(0, v);
+            v *= 0.94;
+            requestAnimationFrame(glide);
+          })();
+        } else if (quick && still) {
+          var now = performance.now();
+          if (lastTap && now - lastTap.t < 350 &&
+              Math.hypot(p.x - lastTap.x, p.y - lastTap.y) < 48) {
+            if (scale > 1.2) reset(true);
+            else zoomAt(p.x, p.y, 2.4, true);
+            lastTap = null;
+          } else {
+            lastTap = { t: now, x: p.x, y: p.y };
+          }
+        }
+        drag = null;
+      }
+    }
+    view.addEventListener("pointerup", endPointer);
+    view.addEventListener("pointercancel", endPointer);
+
+    window.addEventListener("resize", apply);
+    apply();
+  });
+</script>
+</body>
+</html>
