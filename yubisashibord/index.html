@@ -92,16 +92,16 @@
   @media (min-width:960px){
     .layout{
       display:grid;grid-template-columns:392px minmax(0,1fr);
-      grid-template-areas:"size preview" "koma preview" "lang preview" "msg preview" "style preview" "reset preview";
+      grid-template-areas:"size preview" "koma preview" "msg preview" "style preview" "reset preview";
       align-items:start;column-gap:26px;
     }
-    .sec-size{grid-area:size}.sec-koma{grid-area:koma}.sec-lang{grid-area:lang}.sec-msg{grid-area:msg}
+    .sec-size{grid-area:size}.sec-koma{grid-area:koma}.sec-msg{grid-area:msg}
     .sec-style{grid-area:style}.sec-reset{grid-area:reset}
     .preview-col{grid-area:preview;position:sticky;top:16px}
   }
   @media (max-width:959px){
-    .sec-size{order:1}.sec-koma{order:2}.sec-lang{order:3}.preview-col{order:4}
-    .sec-msg{order:5}.sec-style{order:6}.sec-reset{order:7}
+    .sec-size{order:1}.sec-koma{order:2}.preview-col{order:3}
+    .sec-msg{order:4}.sec-style{order:5}.sec-reset{order:6}
   }
 
   .card{
@@ -199,6 +199,45 @@
   }
   .reset-btn.armed{border-color:#dc2626;color:#dc2626;background:rgba(220,38,38,.07)}
 
+  /* language first: anyone can find their own language at the very top */
+  .lang-first{border:2px solid var(--accent);margin:4px 0 20px;padding:18px}
+  .lang-first h2{font-size:21px;flex-wrap:wrap;line-height:1.45}
+  .lang-first .lang-q-sub{font-size:13.5px;color:var(--ink-2);font-weight:700}
+  .lang-first .lang-grid{grid-template-columns:repeat(3,1fr)}
+  @media (min-width:720px){.lang-first .lang-grid{grid-template-columns:repeat(6,1fr)}}
+  .lang-first .lang-btn{min-height:54px;padding:6px 3px}
+  .lang-first .lang-btn b{font-size:15.5px;line-height:1.25}
+
+  /* front / back switch */
+  .side-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:9px}
+  .side-tab{
+    border:2px solid var(--line);background:var(--surface);border-radius:15px;
+    min-height:58px;padding:8px;display:flex;align-items:center;justify-content:center;gap:10px;
+  }
+  .side-tab b{font-size:20px;font-family:"Zen Maru Gothic","Noto Sans JP",sans-serif}
+  .side-tab span{font-size:12.5px;color:var(--ink-2);font-weight:700}
+  .side-tab[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+  .side-tab[aria-pressed="true"] span{color:rgba(255,255,255,.85)}
+  .side-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  .copy-side-btn{
+    border:2px solid var(--line);background:var(--surface);border-radius:999px;
+    min-height:44px;padding:7px 16px;font-weight:700;font-size:13.5px;
+  }
+  .copy-side-btn.armed{border-color:#dc2626;color:#dc2626;background:rgba(220,38,38,.07)}
+  .side-actions span{font-size:12.5px;color:var(--ink-2);line-height:1.6}
+
+  .lang-row-label{font-size:14.5px;font-weight:900;margin:16px 0 8px;line-height:1.6}
+  .lang-row-label span{color:var(--ink-2);font-weight:700;font-size:13px}
+  .lang-row-label:first-of-type{margin-top:4px}
+  /* pictogram line/negative classes (exported SVG carries its own copy) */
+  svg .l,svg .m,svg .xl,svg .nl,svg .xln{fill:none;stroke-linecap:round;stroke-linejoin:round}
+  svg .l{stroke:currentColor;stroke-width:2.7}
+  svg .m{stroke:currentColor;stroke-width:2}
+  svg .xl{stroke:currentColor;stroke-width:3.5}
+  svg .nl{stroke:var(--picto-bg)}
+  svg .xln{stroke:var(--picto-bg);stroke-width:4.8}
+  svg .n{fill:var(--picto-bg)}
+
   /* ---------- board preview ---------- */
   .preview-head{
     display:flex;align-items:baseline;justify-content:space-between;gap:12px;
@@ -257,12 +296,12 @@
     flex:1;display:flex;align-items:center;justify-content:center;min-height:0;width:100%;
     padding:min(2cqw,calc(var(--cell-h) * .04cqw));position:relative;overflow:hidden;
   }
-  .cell .icon-circle{
-    width:min(58%,17cqw,calc(var(--cell-h) * .46cqw));aspect-ratio:1;max-height:100%;
-    border-radius:50%;background:var(--board-tint);
-    display:grid;place-items:center;color:var(--board-accent-dark);flex:0 0 auto;
+  .cell .picto-tile{
+    width:min(76%,20cqw,calc(var(--cell-h) * .6cqw));aspect-ratio:1;max-height:100%;
+    border-radius:18%;background:var(--board-accent);
+    display:grid;place-items:center;color:#fff;flex:0 0 auto;
   }
-  .cell .icon-circle svg{width:64%;height:64%}
+  .cell .picto-tile svg{width:84%;height:84%}
   .cell img.photo{position:absolute;inset:0;width:100%;height:100%}
   .cell img.photo.cover{object-fit:cover}
   .cell img.photo.contain{object-fit:contain;background:#f4f8fc}
@@ -363,7 +402,7 @@
   .overlay.open{display:flex}
   @media (min-width:720px){.overlay{align-items:center;padding:22px}}
   .sheet{
-    background:var(--surface);width:min(680px,100%);max-height:94dvh;overflow-y:auto;
+    background:var(--surface);width:min(760px,100%);max-height:94dvh;overflow-y:auto;
     border-radius:24px 24px 0 0;padding:20px 20px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   }
   @media (min-width:720px){.sheet{border-radius:24px}}
@@ -382,11 +421,15 @@
   .tabs button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-dark)}
   .tab-panel{display:none}
   .tab-panel.open{display:block}
-  .cat-row{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}
+  .cat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:10px}
   .cat-btn{
-    border:2px solid var(--line);background:var(--surface);border-radius:999px;
-    min-height:40px;padding:6px 15px;font-weight:700;font-size:13.5px;
+    border:2px solid var(--line);background:var(--surface);border-radius:13px;
+    min-height:52px;padding:6px 4px;font-weight:700;font-size:14px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
   }
+  .cat-btn small{font-size:11px;font-weight:700;color:var(--ink-2)}
+  .cat-btn[aria-pressed="true"] small{color:rgba(255,255,255,.85)}
+  .icon-count{font-size:12.5px;color:var(--ink-2);font-weight:700;margin:0 2px 9px}
   .cat-btn[aria-pressed="true"]{border-color:var(--accent);background:var(--accent);color:#fff}
   .search-box{
     width:100%;border:2px solid var(--line);border-radius:12px;background:var(--surface);
@@ -395,11 +438,15 @@
   .icon-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
   @media (max-width:460px){.icon-grid{grid-template-columns:repeat(3,1fr)}}
   .icon-btn{
-    border:2px solid var(--line);background:var(--surface-2);border-radius:15px;
-    padding:12px 5px 9px;min-height:96px;display:flex;flex-direction:column;
-    align-items:center;justify-content:center;gap:7px;color:var(--accent-dark);
+    border:2px solid var(--line);background:var(--surface);border-radius:16px;
+    padding:10px 5px 9px;min-height:112px;display:flex;flex-direction:column;
+    align-items:center;justify-content:flex-start;gap:7px;
   }
-  .icon-btn svg{width:40px;height:40px}
+  .icon-btn .picto-tile{
+    width:min(72px,92%);aspect-ratio:1;border-radius:18%;background:var(--accent);
+    display:grid;place-items:center;color:#fff;flex:0 0 auto;
+  }
+  .icon-btn .picto-tile svg{width:84%;height:84%}
   .icon-btn span{font-size:12.5px;font-weight:700;color:var(--ink);line-height:1.35;text-align:center}
   .icon-btn small{font-size:11px;color:var(--ink-2);line-height:1.3;text-align:center}
   .icon-btn[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent) inset}
@@ -439,11 +486,11 @@
     padding:20px 16px;display:flex;flex-direction:column;align-items:center;gap:10px;
     text-align:center;margin-bottom:6px;
   }
-  .confirm-preview .icon-circle{
-    width:104px;height:104px;border-radius:50%;background:var(--accent-soft);
-    display:grid;place-items:center;color:var(--accent-dark);
+  .confirm-preview .picto-tile{
+    width:132px;height:132px;border-radius:24px;background:var(--accent);
+    display:grid;place-items:center;color:#fff;
   }
-  .confirm-preview .icon-circle svg{width:64px;height:64px}
+  .confirm-preview .picto-tile svg{width:84%;height:84%}
   .confirm-preview img{
     max-width:100%;max-height:38dvh;border-radius:12px;display:block;object-fit:contain;
   }
@@ -507,38 +554,48 @@
 <body>
 <div class="wrap">
 
+  <section class="card lang-first" aria-labelledby="h-lang">
+    <h2 id="h-lang"><span class="n">1</span>どの言語にしますか？
+      <span class="lang-q-sub">What language? · 请选择语言 · 어떤 언어로 할까요? · Chọn ngôn ngữ · Anong wika? · कौन-सी भाषा? · Welke taal? · Bahasa apa? · ภาษาอะไร? · कुन भाषा?</span>
+    </h2>
+    <p class="hint"><b id="langSideLabel">表</b>のことばです。たとえばインドの人が日本のお店で使うなら、作る人＝हिन्दी、ボード＝日本語。大きい文字がボード、小さい文字が作る人の言葉です。裏は別の組み合わせにもできます。</p>
+    <p class="lang-row-label">作る人のことば <span>（選ぶときの言葉・小さい文字）</span></p>
+    <div class="lang-grid" id="makerLangGrid" role="group" aria-label="作る人のことば"></div>
+    <p class="lang-row-label">ボードのことば <span>（見せる相手の言葉・大きい文字）</span></p>
+    <div class="lang-grid" id="boardLangGrid" role="group" aria-label="ボードのことば"></div>
+  </section>
+
   <header class="intro">
     <h1>指差しボード、<span class="hl">作りました</span>。<br />無料で、すぐ使えます。</h1>
-    <p>耳が聞こえない人、声が出しにくい人、言葉が通じにくい人と、<strong>指を指して</strong>やり取りできるボードです。会社・お店・窓口で、サイズとコマと<strong>ことば</strong>を選んで、写真やイラストを入れるだけ。英語・中国語・韓国語・ベトナム語でも作れます。印刷してレジ横や受付に置くもよし、スマホに保存してそのまま見せるもよし。どんな業種でも、そのまま使えます。</p>
+    <p>耳が聞こえない人、声が出しにくい人、言葉が通じにくい人と、<strong>指を指して</strong>やり取りできるボードです。まず<strong>ことば</strong>を選んで、サイズとコマを決め、非常口のマークみたいな<strong>ピクトグラム</strong>や自分の写真を入れるだけ。日本語・英語・中国語・韓国語・ベトナム語・フィリピン語・ヒンディー語・オランダ語・インドネシア語・タイ語・ネパール語で作れて、作る人の言葉とボードの言葉を逆にもできて、<strong>表と裏</strong>で別の内容にもできます。印刷してレジ横や受付に置くもよし、スマホに保存してそのまま見せるもよし。どんな業種でも、そのまま使えます。</p>
     <div class="steps" aria-label="作り方">
-      <div class="step"><span class="n">1</span><div><b>サイズを選ぶ</b><span>A4・はがき・スマホ画面など</span></div></div>
-      <div class="step"><span class="n">2</span><div><b>コマ数を選ぶ</b><span>2コマから16コマまで</span></div></div>
-      <div class="step"><span class="n">3</span><div><b>コマをタップ</b><span>自分の写真か、用意したイラスト</span></div></div>
-      <div class="step"><span class="n">4</span><div><b>保存・印刷</b><span>画像・PDF・印刷・共有</span></div></div>
+      <div class="step"><span class="n">1</span><div><b>言語を選ぶ</b><span>作る人とボード、11言語から</span></div></div>
+      <div class="step"><span class="n">2</span><div><b>サイズとコマ数</b><span>A3・A4・はがき・スマホ画面、2〜16コマ</span></div></div>
+      <div class="step"><span class="n">3</span><div><b>コマをタップ</b><span>ピクトグラムか、自分の写真</span></div></div>
+      <div class="step"><span class="n">4</span><div><b>表・裏を作って保存</b><span>画像・PDF（表裏2ページ）・印刷・共有</span></div></div>
     </div>
   </header>
 
   <main class="layout">
 
     <section class="card sec-size" aria-labelledby="h-size">
-      <h2 id="h-size"><span class="n">1</span>サイズを選ぶ</h2>
-      <p class="hint">印刷する紙の大きさ、またはスマホ画面に合わせてください。</p>
+      <h2 id="h-size"><span class="n">2</span>サイズを選ぶ</h2>
+      <p class="hint">印刷する紙の大きさ、またはスマホ画面に合わせてください。A3は壁や窓に貼る大きなポスター向けです。</p>
       <div class="size-grid" id="sizeGrid" role="group" aria-label="サイズ"></div>
     </section>
 
     <section class="card sec-koma" aria-labelledby="h-koma">
-      <h2 id="h-koma"><span class="n">2</span>コマ数を選ぶ</h2>
+      <h2 id="h-koma"><span class="n">3</span>コマ数を選ぶ</h2>
       <p class="hint">伝えたいことが多いときはコマを増やし、大きく見せたいときは減らしてください。</p>
       <div class="koma-grid" id="komaGrid" role="group" aria-label="コマ数"></div>
     </section>
 
-    <section class="card sec-lang" aria-labelledby="h-lang">
-      <h2 id="h-lang"><span class="n">3</span>ボードのことばを選ぶ</h2>
-      <p class="hint">使う人に合わせてください。外国から来た人には、その国の言葉で作れます。コマの下には日本語も小さく入るので、お店の人も意味が分かります。</p>
-      <div class="lang-grid" id="langGrid" role="group" aria-label="ボードのことば"></div>
-    </section>
-
     <div class="preview-col">
+      <div class="side-tabs" id="sideTabs" role="group" aria-label="表と裏の切り替え"></div>
+      <div class="side-actions">
+        <button type="button" class="copy-side-btn" id="copySideBtn">表を裏へコピー</button>
+        <span>裏も別々に作れます。PDFは表・裏の2ページになるので、両面印刷できます。</span>
+      </div>
       <div class="preview-head">
         <b id="previewTitle">できあがり</b>
         <span id="fillCount"></span>
@@ -553,7 +610,7 @@
           <div class="board-grid" id="boardGrid"></div>
         </div>
       </div>
-      <p class="preview-note">コマをタップすると、写真やイラストを入れられます。パソコンでは、写真をコマへドラッグしても入れられます。空のままのコマは白紙になるので、印刷してから手書きで書き足すこともできます。</p>
+      <p class="preview-note">コマをタップすると、ピクトグラムや写真を入れられます。パソコンでは、写真をコマへドラッグしても入れられます。空のままのコマは白紙になるので、印刷してから手書きで書き足すこともできます。</p>
     </div>
 
     <section class="card sec-msg" aria-labelledby="h-msg">
@@ -583,7 +640,7 @@
     </section>
 
     <section class="card sec-reset">
-      <button type="button" class="reset-btn" id="resetBtn">コマを全部空にする</button>
+      <button type="button" class="reset-btn" id="resetBtn">表のコマを全部空にする</button>
     </section>
 
   </main>
@@ -593,7 +650,7 @@
     <div class="usage-grid">
       <div class="card">
         <h3>お店・会社・窓口で</h3>
-        <p>よくある用件を入れて印刷し、レジ横や受付に置いてください。お客さんが指を指すだけで伝わります。耳が聞こえない人、声が出しにくい人、外国から来た人など、いろいろな人に使えます。ことばを変えて、何枚か用意しておくのもおすすめです。</p>
+        <p>よくある用件を入れて印刷し、レジ横や受付に置いてください。お客さんが指を指すだけで伝わります。耳が聞こえない人、声が出しにくい人、外国から来た人など、いろいろな人に使えます。表は日本語、裏は英語、のように両面で言葉を変えるのもおすすめです。</p>
       </div>
       <div class="card">
         <h3>自分のスマホに入れて</h3>
@@ -635,17 +692,18 @@
       <h2 id="editorTitle">コマに入れる</h2>
       <button type="button" class="close-btn" id="editorClose" aria-label="閉じる">✕</button>
     </div>
-    <p class="sub">入れたいものをタップしてください。「これを入れますか？」と聞くので、「はい」を押すだけです。</p>
+    <p class="sub" id="editorSub">入れたい絵をタップしてください。「これを入れますか？」と聞くので、「はい」を押すだけです。</p>
 
     <div class="tabs" role="group" aria-label="入れ方">
-      <button type="button" data-tab="illust" aria-pressed="true">イラスト</button>
+      <button type="button" data-tab="illust" aria-pressed="true">ピクトグラム</button>
       <button type="button" data-tab="photo" aria-pressed="false">自分の写真</button>
       <button type="button" data-tab="text" aria-pressed="false">文字だけ</button>
     </div>
 
     <div class="tab-panel open" id="panel-illust">
-      <div class="cat-row" id="catRow" role="group" aria-label="イラストの種類"></div>
-      <input type="search" class="search-box" id="iconSearch" placeholder="イラストを探す（例：トイレ、水、お金）" aria-label="イラストを探す" />
+      <div class="cat-row" id="catRow" role="group" aria-label="ピクトグラムの種類"></div>
+      <input type="search" class="search-box" id="iconSearch" placeholder="絵を探す（例：トイレ、水、お金、非常口）" aria-label="ピクトグラムを探す" />
+      <p class="icon-count" id="iconCount" aria-live="polite"></p>
       <div class="icon-grid" id="iconGrid"></div>
     </div>
 
@@ -716,7 +774,7 @@
       <h2 id="printTitle">印刷のしかた</h2>
       <button type="button" class="close-btn" id="printClose" aria-label="閉じる">✕</button>
     </div>
-    <p class="sub">いちばん確実なのは、PDFを保存してから印刷する方法です。選んだサイズちょうどで出ます。</p>
+    <p class="sub">いちばん確実なのは、PDFを保存してから印刷する方法です。選んだサイズちょうどで出ます。裏も作ったときは表・裏の2ページになるので、プリンターの両面印刷で1枚にできます。</p>
     <ol>
       <li>下の「PDFを保存」を押す</li>
       <li>保存したPDFを開く</li>
@@ -757,6 +815,8 @@
 "use strict";
 /* ================= data ================= */
 var SIZES = [
+  {id:"a3p",   name:"A3 たて",     dims:"297×420mm", mmW:297, mmH:420, orient:"p", header:0.125, dpi:200},
+  {id:"a3l",   name:"A3 よこ",     dims:"420×297mm", mmW:420, mmH:297, orient:"l", header:0.175, dpi:200},
   {id:"a4p",   name:"A4 たて",     dims:"210×297mm", mmW:210, mmH:297, orient:"p", header:0.125},
   {id:"a4l",   name:"A4 よこ",     dims:"297×210mm", mmW:297, mmH:210, orient:"l", header:0.175},
   {id:"a5p",   name:"A5 たて",     dims:"148×210mm", mmW:148, mmH:210, orient:"p", header:0.125},
@@ -815,94 +875,232 @@ var LANGS = {
     "Tôi khó nói. Xin hãy chỉ tay.",
     "Xin hãy chỉ vào điều bạn cần.",
     "Nếu không cùng ngôn ngữ, xin hãy chỉ vào đây."
+  ]},
+  tl:{name:"Filipino", jaName:"フィリピン語", title:"Board ng Pagturo", presets:[
+    "Hindi ako makarinig. Pakituro po.",
+    "Mahina ang pandinig ko. Pakituro po ang ibig ninyong sabihin.",
+    "Hirap akong magsalita. Pakituro po.",
+    "Pakituro po ang kailangan ninyo.",
+    "Kung hindi tayo magkaintindihan sa salita, pakituro po rito."
+  ]},
+  hi:{name:"हिन्दी", jaName:"ヒンディー語", title:"इशारा बोर्ड", presets:[
+    "मुझे सुनाई नहीं देता। कृपया इशारा करके बताइए।",
+    "मुझे कम सुनाई देता है। कृपया इशारा करके बताइए।",
+    "मुझे बोलने में कठिनाई है। कृपया इशारा करके बताइए।",
+    "कृपया अपनी ज़रूरत की ओर इशारा कीजिए।",
+    "अगर भाषा समझ न आए, तो कृपया यहाँ इशारा कीजिए।"
+  ]},
+  nl:{name:"Nederlands", jaName:"オランダ語", title:"Aanwijsbord", presets:[
+    "Ik kan niet horen. Wijs het alstublieft aan.",
+    "Ik hoor slecht. Wijs alstublieft aan wat u bedoelt.",
+    "Ik heb moeite met spreken. Wijs het alstublieft aan.",
+    "Wijs alstublieft aan wat u nodig heeft.",
+    "Als we elkaar niet verstaan, wijs het hier alstublieft aan."
+  ]},
+  id:{name:"Indonesia", jaName:"インドネシア語", title:"Papan Tunjuk", presets:[
+    "Saya tidak bisa mendengar. Tolong tunjukkan.",
+    "Pendengaran saya kurang baik. Tolong tunjukkan maksud Anda.",
+    "Saya sulit berbicara. Tolong tunjukkan.",
+    "Tolong tunjukkan yang Anda butuhkan.",
+    "Jika kita tidak memahami bahasa yang sama, tolong tunjukkan di sini."
+  ]},
+  th:{name:"ภาษาไทย", jaName:"タイ語", title:"บอร์ดชี้ภาพ", presets:[
+    "ฉันไม่ได้ยิน กรุณาชี้ให้ดู",
+    "ฉันได้ยินไม่ชัด กรุณาชี้สิ่งที่คุณหมายถึง",
+    "ฉันพูดลำบาก กรุณาชี้ให้ดู",
+    "กรุณาชี้สิ่งที่คุณต้องการ",
+    "ถ้าเราพูดภาษาเดียวกันไม่ได้ กรุณาชี้ที่นี่"
+  ]},
+  ne:{name:"नेपाली", jaName:"ネパール語", title:"इशारा बोर्ड", presets:[
+    "म सुन्न सक्दिनँ। कृपया इशारा गरेर देखाउनुहोस्।",
+    "मलाई कम सुनिन्छ। कृपया इशारा गरेर देखाउनुहोस्।",
+    "मलाई बोल्न गाह्रो छ। कृपया इशारा गरेर देखाउनुहोस्।",
+    "कृपया तपाईंलाई चाहिएको कुरामा इशारा गर्नुहोस्।",
+    "यदि भाषा बुझिएन भने, कृपया यहाँ इशारा गर्नुहोस्।"
   ]}
 };
 var PRESETS = LANGS.ja.presets;
-var CATS = ["すべて","きほん","くらし","お店・窓口","場所・移動","体調"];
-/* pictograms: simple stroke drawings, 24x24 */
+var CATS = ["よく使う","すべて","あいさつ","食べ物","お店","場所","くらし","体調"];
+var FREQUENT = ["yes","no","thanks","sorry","wait","help","toilet","water","food","pay","bag","ear"];
+/* Pictograms in the style of station / emergency-exit signs: one bold
+   white silhouette on a solid colour tile, readable from far away.
+   Drawing shorthand inside each `p` (24x24 grid):
+     plain shapes        = filled silhouette
+     class="l" / "m" / "xl" = thick / medium / extra-thick line (limbs, arrows)
+     class="n"           = negative detail (tile colour shows through)
+     class="nl" / "xln"  = negative line / wide negative gap (e.g. a slash) */
 var ICONS = [
- {id:"yes",cat:"きほん",label:"はい",sub:"Yes",p:'<circle cx="12" cy="12" r="9"/><path d="m8 12.6 2.7 2.7L16.4 9.4"/>'},
- {id:"no",cat:"きほん",label:"いいえ",sub:"No",p:'<circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/>'},
- {id:"thanks",cat:"きほん",label:"ありがとう",sub:"Thank you",p:'<path d="M12 20.5C7 16.5 3.5 13.3 3.5 9.6 3.5 7 5.4 5 7.8 5c1.7 0 3.3.9 4.2 2.3C12.9 5.9 14.5 5 16.2 5c2.4 0 4.3 2 4.3 4.6 0 3.7-3.5 6.9-8.5 10.9Z"/>'},
- {id:"sorry",cat:"きほん",label:"すみません",sub:"Excuse me",p:'<path d="M4 4.5h16V16H9.5L4 20Z"/><path d="M12 8v4.2M12 14.6h.01"/>'},
- {id:"help",cat:"きほん",label:"助けてください",sub:"Help",p:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.8"/><path d="m5.7 5.7 3.2 3.2M15.1 15.1l3.2 3.2M18.3 5.7l-3.2 3.2M8.9 15.1l-3.2 3.2"/>'},
- {id:"wait",cat:"きほん",label:"少し待ってください",sub:"Please wait",p:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.6 2.1"/>'},
- {id:"again",cat:"きほん",label:"もう一度お願いします",sub:"Once more",p:'<path d="M20.2 12a8.2 8.2 0 1 1-2.4-5.8"/><path d="M20.4 3.2v4.2h-4.2"/>'},
- {id:"understand",cat:"きほん",label:"分かりました",sub:"I understand",p:'<path d="M7 20.5V10"/><path d="M7 10l3.8-6.3c1.6-.3 3 1 2.7 2.7L12.7 10H19a2 2 0 0 1 2 2.4l-1 5.5a2 2 0 0 1-2 1.6H7"/><path d="M3.5 10H7v10.5H3.5Z"/>'},
- {id:"dontknow",cat:"きほん",label:"分かりません",sub:"I don't understand",p:'<circle cx="12" cy="12" r="9"/><path d="M9.6 9.3A2.6 2.6 0 1 1 12 12.3v1.6M12 17.2h.01"/>'},
- {id:"write",cat:"きほん",label:"書いてください",sub:"Please write",p:'<path d="M4 20l1.1-4.1L16.5 4.5a2.1 2.1 0 0 1 3 3L8.1 18.9Z"/><path d="m14.4 6.6 3 3"/>'},
- {id:"ear",cat:"きほん",label:"耳が聞こえません",sub:"I can't hear",p:'<path d="M6.5 10a5.8 5.8 0 0 1 11.5 0c0 3.8-2.8 4.8-2.8 7.8a3 3 0 0 1-6 0"/><path d="M9.8 10a2.4 2.4 0 0 1 4.7.6c0 1.8-1.4 2.3-1.4 4"/><path d="M4 4l16 16"/>'},
- {id:"toilet",cat:"くらし",label:"トイレ",sub:"Restroom",p:'<circle cx="12" cy="4.8" r="2.3"/><path d="M12 7.6V14M8 10.4h8M12 14l-2.6 7M12 14l2.6 7"/>'},
- {id:"water",cat:"くらし",label:"水",sub:"Water",p:'<path d="M12 3.4s6.2 6.8 6.2 11.2a6.2 6.2 0 1 1-12.4 0C5.8 10.2 12 3.4 12 3.4Z"/>'},
- {id:"drink",cat:"くらし",label:"飲み物",sub:"Drink",p:'<path d="M6 4.5h12l-1.4 15.5H7.4Z"/><path d="M6.7 9.5h10.6M13.8 4.5 15.6 2"/>'},
- {id:"food",cat:"くらし",label:"食べ物",sub:"Food",p:'<path d="M7 3v6.5M4.8 3v3.8a2.2 2.2 0 0 0 4.4 0V3M7 9.5V21"/><ellipse cx="17" cy="6" rx="2.7" ry="3.4"/><path d="M17 9.4V21"/>'},
- {id:"medicine",cat:"くらし",label:"薬",sub:"Medicine",p:'<path d="m10.4 3.6 7 7a4.95 4.95 0 0 1-7 7l-7-7a4.95 4.95 0 0 1 7-7Z"/><path d="m7 7 7 7"/>'},
- {id:"phone",cat:"くらし",label:"電話",sub:"Phone",p:'<path d="M5 4h4l1.8 4.8-2.4 1.6a12.5 12.5 0 0 0 5.2 5.2l1.6-2.4L20 15v4a2 2 0 0 1-2.1 2A16.5 16.5 0 0 1 3 6.1 2 2 0 0 1 5 4Z"/>'},
- {id:"charge",cat:"くらし",label:"充電",sub:"Charging",p:'<rect x="2.8" y="8" width="15" height="8.5" rx="2.2"/><path d="M20.8 11v2.5"/><path d="M11.6 9.2 8.9 12.9h2.2L9.9 15.6l3.5-4.3h-2.2Z" fill="currentColor" stroke="none"/>'},
- {id:"wifi",cat:"くらし",label:"Wi-Fi",sub:"Wi-Fi",p:'<path d="M2.6 9.2a15 15 0 0 1 18.8 0M5.6 12.8a10 10 0 0 1 12.8 0M8.7 16.2a5 5 0 0 1 6.6 0M12 19.6h.01"/>'},
- {id:"umbrella",cat:"くらし",label:"傘",sub:"Umbrella",p:'<path d="M12 3.2a9 9 0 0 1 9 8.8H3a9 9 0 0 1 9-8.8Z"/><path d="M12 12v5.8a3 3 0 0 0 6 0M12 3.2V2"/>'},
- {id:"luggage",cat:"くらし",label:"荷物",sub:"Luggage",p:'<rect x="4.8" y="8" width="14.4" height="12.2" rx="2.2"/><path d="M9 8V6.2a3 3 0 0 1 6 0V8M9.2 12v4.2M14.8 12v4.2"/>'},
- {id:"key",cat:"くらし",label:"鍵",sub:"Key",p:'<circle cx="8" cy="14.5" r="4.6"/><path d="m11.3 11.2 8.4-8.4M16.6 5.9l3 3M14 8.5l2.6 2.6"/>'},
- {id:"shower",cat:"くらし",label:"お風呂・シャワー",sub:"Bath / Shower",p:'<path d="M5 21V5.2A2.2 2.2 0 0 1 7.2 3H14"/><path d="m9.6 7.2 8.6 0-1.7 3.2H11.3Z"/><path d="M10.5 14v.01M14 14v.01M17.5 14v.01M12.2 17.4v.01M15.8 17.4v.01"/>'},
- {id:"pay",cat:"お店・窓口",label:"お会計",sub:"Payment",p:'<circle cx="12" cy="12" r="9"/><path d="m8 7.2 4 4.8 4-4.8M12 12v5.6M8.6 13.8h6.8M8.6 16.2h6.8"/>'},
- {id:"cash",cat:"お店・窓口",label:"現金",sub:"Cash",p:'<rect x="2.8" y="6.8" width="18.4" height="10.4" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 10h.01M18 14h.01"/>'},
- {id:"card",cat:"お店・窓口",label:"カード",sub:"Card",p:'<rect x="2.8" y="5.8" width="18.4" height="12.4" rx="2.2"/><path d="M2.8 10h18.4M6.2 14.8h4.2"/>'},
- {id:"bag",cat:"お店・窓口",label:"袋ください",sub:"Bag, please",p:'<path d="M5 8.2h14l-1.1 12.3H6.1Z"/><path d="M9 8.2V6.4a3 3 0 0 1 6 0v1.8"/>'},
- {id:"nobag",cat:"お店・窓口",label:"袋はいりません",sub:"No bag",p:'<path d="M5 8.2h14l-1.1 12.3H6.1Z"/><path d="M9 8.2V6.4a3 3 0 0 1 6 0v1.8M4 4l16 16"/>'},
- {id:"fitting",cat:"お店・窓口",label:"試着室",sub:"Fitting room",p:'<path d="M9 4 4 7l2 4.2 2-1V20h8v-9.8l2 1L20 7l-5-3a3 3 0 0 1-6 0Z"/>'},
- {id:"size",cat:"お店・窓口",label:"サイズ",sub:"Size",p:'<path d="m3 16.8 13.8-13.8 4.2 4.2L7.2 21Z"/><path d="m8 15.8 2 2M11 12.8l2 2M14 9.8l2 2"/>'},
- {id:"reserve",cat:"お店・窓口",label:"予約",sub:"Reservation",p:'<rect x="3.8" y="5" width="16.4" height="15.8" rx="2.2"/><path d="M3.8 10h16.4M8 2.8V6M16 2.8V6M9 15.2l2 2 4-4.2"/>'},
- {id:"reception",cat:"お店・窓口",label:"受付",sub:"Reception",p:'<path d="M5 17.2a7 7 0 0 1 14 0"/><path d="M3 20.4h18M12 10.2V8"/><circle cx="12" cy="6.2" r="1.6"/>'},
- {id:"ticket",cat:"お店・窓口",label:"番号札・券",sub:"Ticket",p:'<path d="M4 7h16v3.4a2.6 2.6 0 0 0 0 5.2V19H4v-3.4a2.6 2.6 0 0 0 0-5.2Z"/><path d="M14.5 7v12" stroke-dasharray="2.4 2.4"/>'},
- {id:"return",cat:"お店・窓口",label:"返品・交換",sub:"Return / Exchange",p:'<path d="M3.8 9h13.4l-3.4-3.4M20.2 15H6.8l3.4 3.4"/>'},
- {id:"entrance",cat:"場所・移動",label:"入口",sub:"Entrance",p:'<path d="M14 3.5h6v17h-6"/><path d="M3.5 12H14M10 7.8 14.2 12 10 16.2"/>'},
- {id:"exit",cat:"場所・移動",label:"出口",sub:"Exit",p:'<path d="M10 3.5H4v17h6"/><path d="M9.5 12h11M16.3 7.8 20.5 12l-4.2 4.2"/>'},
- {id:"elevator",cat:"場所・移動",label:"エレベーター",sub:"Elevator",p:'<rect x="5.8" y="3" width="12.4" height="18" rx="1.6"/><path d="M9.6 13.5V7M7.2 9.6 9.6 7.2 12 9.6M14.4 10.5V17M12 14.4l2.4 2.4 2.4-2.4"/>'},
- {id:"stairs",cat:"場所・移動",label:"階段",sub:"Stairs",p:'<path d="M3 21h5.2v-5H13v-5h4.8V6H21"/>'},
- {id:"parking",cat:"場所・移動",label:"駐車場",sub:"Parking",p:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M10 17.2V7h3.8a3.4 3.4 0 0 1 0 6.8H10"/>'},
- {id:"station",cat:"場所・移動",label:"駅・電車",sub:"Station / Train",p:'<rect x="5" y="3" width="14" height="13" rx="3"/><path d="M5 10.8h14M9 13.6h.01M15 13.6h.01M8.8 20.4 10.4 16M15.2 20.4 13.6 16"/>'},
- {id:"bus",cat:"場所・移動",label:"バス",sub:"Bus",p:'<rect x="4" y="3.8" width="16" height="13.4" rx="2.4"/><path d="M4 11h16M7.8 14.4h.01M16.2 14.4h.01M7 20.4v-3.2M17 20.4v-3.2"/>'},
- {id:"car",cat:"場所・移動",label:"車・タクシー",sub:"Car / Taxi",p:'<path d="m5.2 15.8 1.6-6A2.4 2.4 0 0 1 9.1 8h5.8a2.4 2.4 0 0 1 2.3 1.8l1.6 6"/><path d="M4 15.8h16v3.4h-2.4M4 19.2h2.4M6.4 19.2h11.2"/><circle cx="7.4" cy="17.6" r="1.3"/><circle cx="16.6" cy="17.6" r="1.3"/>'},
- {id:"hospital",cat:"場所・移動",label:"病院",sub:"Hospital",p:'<path d="M5 21V5.4A1.9 1.9 0 0 1 6.9 3.5h10.2A1.9 1.9 0 0 1 19 5.4V21"/><path d="M12 7.4v6.2M8.9 10.5h6.2M3 21h18M10 21v-3.4h4V21"/>'},
- {id:"police",cat:"場所・移動",label:"警察・交番",sub:"Police",p:'<path d="M12 3 19 5.8v6.1c0 4.4-2.9 7.4-7 9.1-4.1-1.7-7-4.7-7-9.1V5.8Z"/><path d="m12 8 .9 1.9 2.1.3-1.5 1.5.4 2.1L12 12.8l-1.9 1 .4-2.1L9 10.2l2.1-.3Z"/>'},
- {id:"pin",cat:"場所・移動",label:"ここ",sub:"Here",p:'<path d="M12 21.2S5 15.2 5 10.2a7 7 0 1 1 14 0c0 5-7 11-7 11Z"/><circle cx="12" cy="10.2" r="2.6"/>'},
- {id:"seat",cat:"場所・移動",label:"席",sub:"Seat",p:'<path d="M6.5 3v9.5H18M6.5 12.5V21M18 12.5V21M6.5 17h11.5"/>'},
- {id:"wheelchair",cat:"場所・移動",label:"車いす",sub:"Wheelchair",p:'<circle cx="13.4" cy="4.4" r="1.9"/><path d="M13.2 7.2v5h5l2.2 5.2M13.2 9.8h3.6"/><circle cx="10.4" cy="16.6" r="5"/>'},
- {id:"pain",cat:"体調",label:"痛い",sub:"Pain",p:'<path d="M13 2.4 5.2 13.2h5L8.8 21.6l7.9-11h-5Z"/>'},
- {id:"fever",cat:"体調",label:"熱があります",sub:"Fever",p:'<path d="M10 4.2a2 2 0 0 1 4 0v9.1a4.6 4.6 0 1 1-4 0Z"/><circle cx="12" cy="17.6" r="1.9"/><path d="M12 15.7V8.4"/>'},
- {id:"sick",cat:"体調",label:"気分が悪い",sub:"I feel sick",p:'<circle cx="12" cy="12" r="9"/><path d="M8.8 10h.01M15.2 10h.01"/><path d="M8.4 16.2c1.2-1.1 2.4 1 3.6 0s2.4 1 3.6 0"/>'},
- {id:"ambulance",cat:"体調",label:"救急車",sub:"Ambulance",p:'<path d="M3 15.8V7.2h11v8.6M14 10.2h3.8l3.2 3.2v2.4h-7"/><path d="M8.5 9.2v4.8M6.1 11.6h4.8"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/><path d="M3 18h2M9 18h6M19 18h2"/>'},
- {id:"allergy",cat:"体調",label:"アレルギー",sub:"Allergy",p:'<path d="M12 3.8 2.6 20h18.8Z"/><path d="M12 10v4.4M12 17.2h.01"/>'},
- {id:"rest",cat:"体調",label:"休みたい",sub:"I need to rest",p:'<path d="M3 7.5V18M3 13.5h18V18M3 16.2h18"/><path d="M5.6 13.5a2.6 2.6 0 0 1 5.2 0"/>'}
+ /* ---- あいさつ ---- */
+ {id:"yes",cat:"あいさつ",label:"はい",sub:"Yes",kw:"うん そうです OK",p:'<path class="xl" d="M4.2 12.8 9.4 18 19.8 6"/>'},
+ {id:"no",cat:"あいさつ",label:"いいえ",sub:"No",kw:"ちがいます だめ",p:'<path class="xl" d="M6 6l12 12M18 6 6 18"/>'},
+ {id:"hello",cat:"あいさつ",label:"こんにちは",sub:"Hello",kw:"あいさつ おはよう こんばんは",p:'<circle cx="9" cy="5" r="2.5"/><path class="l" d="M9 8v6.5M9 9.8 5.6 12.8M9 9.8l4.6-2.8 2-3.4M9 14.5 6.4 20.6M9 14.5l2.9 6.1"/><path class="m" d="M18.2 3a5 5 0 0 1 2.9 3.8M16.6 5.4a2.8 2.8 0 0 1 1.7 2.2"/>'},
+ {id:"thanks",cat:"あいさつ",label:"ありがとう",sub:"Thank you",kw:"感謝",p:'<path d="M12 20.6C6.2 16.2 3.4 13 3.4 9.5 3.4 6.7 5.5 4.7 8 4.7c1.7 0 3.2.9 4 2.2.8-1.3 2.3-2.2 4-2.2 2.5 0 4.6 2 4.6 4.8 0 3.5-2.8 6.7-8.6 11.1Z"/>'},
+ {id:"sorry",cat:"あいさつ",label:"すみません",sub:"Excuse me",kw:"ごめんなさい あの",p:'<path d="M4 4h16v11h-9.5L4 20Z"/><rect class="n" x="11.1" y="6.6" width="1.9" height="4.7" rx=".9"/><circle class="n" cx="12" cy="13.2" r="1.1"/>'},
+ {id:"please",cat:"あいさつ",label:"お願いします",sub:"Please",kw:"たのむ おじぎ",p:'<circle cx="16.6" cy="6.8" r="2.5"/><path class="l" d="M14.9 8.8 9.6 13.4M9.6 13.4 8 20.6M9.6 13.4l2.6 7.2M13.4 10.2l2.7 4.9M12.4 11l2.4 4.6"/>'},
+ {id:"understand",cat:"あいさつ",label:"分かりました",sub:"I understand",kw:"了解 OK いいよ",p:'<rect x="3.6" y="11.6" width="4" height="9" rx="1"/><path d="M8.6 20.6V11h2.2V6.4a2.1 2.1 0 0 1 4.2 0V11h3.4a2.2 2.2 0 0 1 2.1 2.7l-.9 4.9a2.2 2.2 0 0 1-2.2 1.8H8.6Z"/><path class="nl" d="M15.6 12.6v6M18.2 12.6v5"/>'},
+ {id:"dontknow",cat:"あいさつ",label:"分かりません",sub:"I don't understand",kw:"わからない ？",p:'<path class="xl" d="M8.2 8.6a4.1 4.1 0 1 1 3.8 5.1v2"/><circle cx="12" cy="19.8" r="1.8"/>'},
+ {id:"stop",cat:"あいさつ",label:"止まってください",sub:"Stop",kw:"とまれ ストップ",p:'<path d="M8.2 3.2h7.6l5 5v7.6l-5 5H8.2l-5-5V8.2Z"/><rect class="n" x="7" y="10.7" width="10" height="2.6" rx="1.3"/>'},
+ {id:"wait",cat:"あいさつ",label:"少し待ってください",sub:"Please wait",kw:"まって 座る",p:'<circle cx="10" cy="4.6" r="2.5"/><path class="l" d="M10 7.6v6M10 9.4l4.2 2.4M10 13.6h5.6v6.8M10 13.6 8.6 20.4"/><path class="m" d="M5.4 8.6v12M3.6 20.6h5"/>'},
+ {id:"again",cat:"あいさつ",label:"もう一度お願いします",sub:"Once more",kw:"くりかえし もういっかい",p:'<path class="xl" d="M19.6 12.4a7.6 7.6 0 1 1-2.3-5.5"/><path d="M20.9 2.7v5.8h-5.8Z"/>'},
+ {id:"slow",cat:"あいさつ",label:"ゆっくり話してください",sub:"Please speak slowly",kw:"ゆっくり 会話",p:'<path d="M3.4 4.4h17.2V15H10.2l-6.8 5.2Z"/><circle class="n" cx="8" cy="9.7" r="1.35"/><circle class="n" cx="12" cy="9.7" r="1.35"/><circle class="n" cx="16" cy="9.7" r="1.35"/>'},
+ {id:"write",cat:"あいさつ",label:"書いてください",sub:"Please write",kw:"筆談 メモ ペン",p:'<path d="M4.4 20.4 5.8 15 16.6 4.2a2.3 2.3 0 0 1 3.2 3.2L9 18.2Z"/><path class="nl" d="m14.8 6 3.2 3.2M6.4 17.6l2.4 2.4"/>'},
+ {id:"ear",cat:"あいさつ",label:"耳が聞こえません",sub:"I can't hear",kw:"ろう 聞こえない 耳",p:'<path class="l" d="M7 10.2a5.6 5.6 0 0 1 11.2 0c0 3.7-2.7 4.7-2.7 7.6a3 3 0 0 1-6 0"/><path class="m" d="M10 10.2a2.3 2.3 0 0 1 4.5.6c0 1.7-1.3 2.2-1.3 3.9"/><path class="xln" d="M4.4 4.4l15.2 15.2"/><path class="xl" d="M4.4 4.4l15.2 15.2"/>'},
+ {id:"sign",cat:"あいさつ",label:"手話",sub:"Sign language",kw:"しゅわ 手",p:'<circle cx="12" cy="5.4" r="2.5"/><path class="l" d="M12 8.4v6.1M12 10 7.6 7.2M12 10l4.4-2.8M12 14.5 9.3 20.6M12 14.5l2.7 6.1"/><circle cx="6.6" cy="6.4" r="1.9"/><circle cx="17.4" cy="6.4" r="1.9"/>'},
+ {id:"happy",cat:"あいさつ",label:"うれしい",sub:"Happy",kw:"楽しい 笑顔",p:'<circle cx="12" cy="12" r="8.6"/><circle class="n" cx="8.9" cy="10.2" r="1.25"/><circle class="n" cx="15.1" cy="10.2" r="1.25"/><path class="nl" stroke-width="2" d="M8.2 14.4Q12 17.8 15.8 14.4"/>'},
+ {id:"troubled",cat:"あいさつ",label:"困っています",sub:"I'm in trouble",kw:"こまる どうしよう",p:'<circle cx="11" cy="12.4" r="8.2"/><circle class="n" cx="8.1" cy="10.8" r="1.2"/><circle class="n" cx="13.9" cy="10.8" r="1.2"/><path class="nl" stroke-width="2" d="M8 16.6c1-1 2 .8 3 0s2 .8 3 0"/><path d="M19.6 2.8s2.6 3 2.6 5a2.6 2.6 0 1 1-5.2 0c0-2 2.6-5 2.6-5Z"/>'},
+ {id:"tired",cat:"あいさつ",label:"疲れました",sub:"I'm tired",kw:"ねむい つかれた",p:'<circle cx="10.6" cy="12.8" r="8.2"/><path class="nl" stroke-width="2" d="M5.8 11.4q1.6 1.5 3.2 0M12.2 11.4q1.6 1.5 3.2 0M8.4 16.4h4.4"/><path class="m" d="M17.4 3.2h4l-4 4h4"/>'},
+ /* ---- 食べ物 ---- */
+ {id:"food",cat:"食べ物",label:"食べ物",sub:"Food",kw:"食事 ごはん レストラン",p:'<circle cx="12" cy="5.6" r="1.7"/><path d="M4 15.4a8 8 0 0 1 16 0Z"/><rect x="2.8" y="17.2" width="18.4" height="2.5" rx="1.25"/>'},
+ {id:"rice",cat:"食べ物",label:"ごはん・おにぎり",sub:"Rice / Onigiri",kw:"米 おむすび",p:'<path d="M12 3.6 20.3 18.2a2 2 0 0 1-1.8 3H5.5a2 2 0 0 1-1.8-3Z"/><rect class="n" x="9.2" y="14.6" width="5.6" height="6.6"/>'},
+ {id:"bread",cat:"食べ物",label:"パン",sub:"Bread",kw:"食パン",p:'<path d="M4.4 20.4v-7.6a7.6 6.6 0 0 1 15.2 0v7.6Z"/><path class="nl" stroke-width="2" d="m8 9.6 2.4 2.4M12.4 8.6l2.4 2.4"/>'},
+ {id:"noodle",cat:"食べ物",label:"麺・ラーメン",sub:"Noodles / Ramen",kw:"うどん そば パスタ",p:'<path class="m" d="M14.2 2.8 19 10M17.6 2.8 21.4 9.4"/><path class="l" d="M8 10c-1.6-1.8 1.6-2.8 0-4.8M12.2 10c-1.6-1.8 1.6-2.8 0-4.8"/><path d="M3.2 11.8h17.6c0 4.9-3.9 8.6-8.8 8.6s-8.8-3.7-8.8-8.6Z"/><rect x="8.6" y="20.6" width="6.8" height="1.8" rx=".9"/>'},
+ {id:"meat",cat:"食べ物",label:"肉",sub:"Meat",kw:"にく チキン",p:'<circle cx="9.4" cy="9.4" r="6.2"/><path class="xl" d="M13.4 13.4l4.4 4.4"/><circle cx="19.4" cy="16.4" r="2.2"/><circle cx="16.4" cy="19.4" r="2.2"/>'},
+ {id:"fish",cat:"食べ物",label:"魚",sub:"Fish",kw:"さかな 刺身",p:'<path d="M2.8 12C6.6 6.6 12.6 4.8 17.8 7.8L21.2 5v14l-3.4-2.8C12.6 19.2 6.6 17.4 2.8 12Z"/><circle class="n" cx="7.4" cy="10.4" r="1.3"/><path class="nl" stroke-width="2" d="M10.6 7.6a6.4 6.4 0 0 0 0 8.8"/>'},
+ {id:"vegetable",cat:"食べ物",label:"野菜",sub:"Vegetables",kw:"やさい サラダ",p:'<circle cx="7.8" cy="9.4" r="4"/><circle cx="12" cy="7" r="4.6"/><circle cx="16.2" cy="9.4" r="4"/><path d="M10.4 12h3.2l1.2 8.6H9.2Z"/>'},
+ {id:"fruit",cat:"食べ物",label:"果物",sub:"Fruit",kw:"くだもの りんご",p:'<path d="M12.6 6.6C13.2 4 15.8 2.8 18.4 3.4c-.2 2.8-2.6 4.4-5.8 3.2Z"/><path class="l" d="M12 8V5.4"/><path d="M12 8.4C10.2 6.4 6.6 6.2 5 8.8 3.4 11.4 5 17.2 7.6 19.8c1.6 1.6 3 .8 4.4.8s2.8.8 4.4-.8C19 17.2 20.6 11.4 19 8.8c-1.6-2.6-5.2-2.4-7-.4Z"/>'},
+ {id:"water",cat:"食べ物",label:"水",sub:"Water",kw:"みず お冷",p:'<path d="M12 2.8s6.6 7.4 6.6 12a6.6 6.6 0 1 1-13.2 0c0-4.6 6.6-12 6.6-12Z"/>'},
+ {id:"drink",cat:"食べ物",label:"飲み物",sub:"Drink",kw:"ジュース のみもの",p:'<path class="xl" d="M13.6 5.2 16.4 2.4"/><path d="M5.8 5.2h12.4l-1.6 15.4H7.4Z"/><path class="nl" stroke-width="2.2" d="M6.6 10.4h10.8"/>'},
+ {id:"coffee",cat:"食べ物",label:"コーヒー",sub:"Coffee",kw:"珈琲 カフェ",p:'<path class="m" d="M8.4 5.6c-1.2-1.4 1.2-2 0-3.4M12.6 5.6c-1.2-1.4 1.2-2 0-3.4"/><rect x="4.4" y="8.2" width="12" height="10.4" rx="2"/><path class="l" d="M16.4 10.6h1.9a3.3 3.3 0 0 1 0 6.6h-1.9"/><rect x="3.6" y="20" width="13.6" height="1.9" rx=".95"/>'},
+ {id:"tea",cat:"食べ物",label:"お茶",sub:"Tea",kw:"ちゃ 紅茶 緑茶",p:'<path class="m" d="M9 5.8c-1.2-1.4 1.2-2 0-3.4M13.4 5.8c-1.2-1.4 1.2-2 0-3.4"/><path d="M4.6 9h14.8l-2.2 9.6H6.8Z"/><path class="nl" stroke-width="2" d="M5.6 12.4h12.8"/><rect x="5.4" y="20" width="13.2" height="1.9" rx=".95"/>'},
+ {id:"beer",cat:"食べ物",label:"お酒",sub:"Alcohol",kw:"ビール 酒",p:'<circle cx="7.4" cy="6.2" r="2.7"/><circle cx="11.2" cy="5.2" r="3.1"/><circle cx="14.8" cy="6.2" r="2.7"/><rect x="4.8" y="7.4" width="11.6" height="13.2" rx="1.6"/><path class="l" d="M16.4 10.4h1.8a3.4 3.4 0 0 1 0 6.8h-1.8"/><path class="nl" stroke-width="2" d="M8.4 11v6.4M12.6 11v6.4"/>'},
+ {id:"cake",cat:"食べ物",label:"甘いもの",sub:"Sweets / Cake",kw:"ケーキ デザート お菓子",p:'<circle cx="16.6" cy="5.4" r="2.3"/><path class="m" d="M16.6 7.6q.4-2.6 2.4-3.6"/><path d="M4.4 20.6V12.2L19.6 7v13.6Z"/><path class="nl" stroke-width="2" d="M4.4 16.4h15.2"/>'},
+ {id:"spicy",cat:"食べ物",label:"辛い",sub:"Spicy",kw:"からい 唐辛子",p:'<path d="M17.8 5.2c.6-1.8 2.2-2.6 3.9-2.4-.4 2-1.8 3.2-3.9 2.4Z"/><path d="M4.4 18.6C6 10.4 12.2 5.4 19.2 5c-.4 8.2-6 14.4-13 15.4-1.4.2-2.1-.6-1.8-1.8Z"/>'},
+ {id:"menu",cat:"食べ物",label:"メニュー",sub:"Menu",kw:"品書き",p:'<rect x="5.6" y="3.2" width="12.8" height="17.6" rx="1.8"/><circle class="n" cx="12" cy="7.6" r="1.7"/><path class="nl" stroke-width="2" d="M8.8 12h6.4M8.8 15.2h6.4M8.8 18.2h4"/>'},
+ {id:"order",cat:"食べ物",label:"注文したい",sub:"I'd like to order",kw:"ちゅうもん 店員さん",p:'<circle cx="9.6" cy="6.4" r="2.5"/><path class="l" d="M9.6 9.4v5.4M9.6 10.6 5.8 13.8M9.6 10.6l5.6-5.2M9.6 14.8 7 20.6M9.6 14.8l2.8 5.8"/><circle cx="16.4" cy="4.2" r="2"/>'},
+ {id:"refill",cat:"食べ物",label:"おかわり",sub:"Refill, please",kw:"お替わり 追加",p:'<path d="M4.6 10.6h11l-1.4 10H6Z"/><path class="nl" stroke-width="2" d="M5.4 14.6h9.4"/><path d="M17.6 2.8h2.6v3.4h3.4v2.6h-3.4v3.4h-2.6V8.8h-3.4V6.2h3.4Z" transform="translate(-1.6 0)"/>'},
+ {id:"takeout",cat:"食べ物",label:"持ち帰り",sub:"Takeout",kw:"テイクアウト 弁当",p:'<rect x="3.8" y="7.2" width="16.4" height="3" rx="1.2"/><path d="M5.2 11.4h13.6l-1.8 9.4H7Z"/><path class="nl" stroke-width="2" d="M8 15.4h8"/>'},
+ {id:"utensils",cat:"食べ物",label:"箸・スプーンください",sub:"Chopsticks / Spoon",kw:"はし スプーン フォーク",p:'<rect x="4.6" y="3" width="1.9" height="6.4" rx=".9"/><rect x="7.6" y="3" width="1.9" height="6.4" rx=".9"/><path d="M4.6 8.6h4.9v2.2a2.4 2.4 0 0 1-1.4 2.2v7.8H6V13A2.4 2.4 0 0 1 4.6 10.8Z"/><ellipse cx="16.8" cy="7" rx="3.2" ry="4.4"/><rect x="15.6" y="10.6" width="2.4" height="10.2" rx="1.2"/>'},
+ /* ---- お店 ---- */
+ {id:"pay",cat:"お店",label:"お会計",sub:"Payment",kw:"かいけい 支払い 円",p:'<circle cx="12" cy="12" r="8.8"/><path class="nl" stroke-width="2" d="m8.2 7.4 3.8 4.6 3.8-4.6M12 12v5.4M8.8 13.6h6.4M8.8 15.8h6.4"/>'},
+ {id:"cash",cat:"お店",label:"現金",sub:"Cash",kw:"げんきん お金 紙幣",p:'<rect x="2.8" y="6.8" width="18.4" height="10.4" rx="1.8"/><circle class="n" cx="12" cy="12" r="3.1"/><circle class="n" cx="6" cy="10" r="1"/><circle class="n" cx="18" cy="14" r="1"/>'},
+ {id:"card",cat:"お店",label:"カード",sub:"Card",kw:"クレジットカード 電子マネー",p:'<rect x="2.8" y="5.8" width="18.4" height="12.4" rx="2.2"/><rect class="n" x="2.8" y="9.2" width="18.4" height="2.8"/><rect class="n" x="5.8" y="14.2" width="4.6" height="2.4" rx=".8"/>'},
+ {id:"price",cat:"お店",label:"いくらですか",sub:"How much?",kw:"値段 価格 円",p:'<path d="M3.8 3.8h9.4l7 7-9.4 9.4-7-7Z"/><circle class="n" cx="8" cy="8" r="1.9"/><path class="nl" stroke-width="1.9" d="m10.6 11.4 2.4 2.9 2.4-2.9M13 14.3v3.2M11 15.4h4"/>'},
+ {id:"discount",cat:"お店",label:"割引・セール",sub:"Discount / Sale",kw:"わりびき 安い ％",p:'<circle cx="12" cy="12" r="8.8"/><circle class="n" cx="9" cy="9" r="2.1"/><circle class="n" cx="15" cy="15" r="2.1"/><path class="nl" stroke-width="2.2" d="M16.2 7.2 7.8 16.8"/>'},
+ {id:"receipt",cat:"お店",label:"レシート・領収書",sub:"Receipt",kw:"りょうしゅうしょ",p:'<path d="M6 3.2h12V20.8l-2-1.7-2 1.7-2-1.7-2 1.7-2-1.7-2 1.7Z"/><path class="nl" stroke-width="2" d="M8.8 7.6h6.4M8.8 11h6.4M8.8 14.4h4"/>'},
+ {id:"bag",cat:"お店",label:"袋ください",sub:"Bag, please",kw:"ふくろ レジ袋",p:'<path class="l" d="M9 8.4V6.4a3 3 0 0 1 6 0v2"/><path d="M5.4 8.4h13.2l-1.2 12.2H6.6Z"/>'},
+ {id:"nobag",cat:"お店",label:"袋はいりません",sub:"No bag",kw:"ふくろ不要 エコバッグ",p:'<path class="l" d="M9 8.4V6.4a3 3 0 0 1 6 0v2"/><path d="M5.4 8.4h13.2l-1.2 12.2H6.6Z"/><path class="xln" d="M4.4 4.4l15.2 15.2"/><path class="xl" d="M4.4 4.4l15.2 15.2"/>'},
+ {id:"fitting",cat:"お店",label:"試着室",sub:"Fitting room",kw:"しちゃく 鏡 服",p:'<circle cx="7.4" cy="5" r="2.4"/><path class="l" d="M7.4 7.8v6.2M7.4 9.4 4.4 12M7.4 9.4l3 2.6M7.4 14 5 20.6M7.4 14l2.6 6.6"/><rect x="13.6" y="3.4" width="7" height="17.2" rx="1.6"/><path class="nl" stroke-width="2" d="m15.6 15.8 3.4-6M18.4 15.8l1.2-2.2"/>'},
+ {id:"size",cat:"お店",label:"サイズ",sub:"Size",kw:"大きさ 寸法",p:'<path d="M3.4 17.2 17.2 3.4l3.4 3.4L6.8 20.6Z"/><path class="nl" stroke-width="2" d="m8 15.4 1.9 1.9M11 12.4l1.9 1.9M14 9.4l1.9 1.9"/>'},
+ {id:"reserve",cat:"お店",label:"予約",sub:"Reservation",kw:"よやく カレンダー",p:'<rect x="7.4" y="2.8" width="2" height="4.4" rx="1"/><rect x="14.6" y="2.8" width="2" height="4.4" rx="1"/><rect x="4" y="5.4" width="16" height="15.2" rx="2.2"/><path class="nl" stroke-width="2.6" d="m8.4 14.6 2.6 2.6 4.8-5.2"/>'},
+ {id:"reception",cat:"お店",label:"受付",sub:"Reception",kw:"うけつけ 窓口 ベル",p:'<circle cx="12" cy="7.4" r="1.8"/><path d="M5 16.8a7 7 0 0 1 14 0Z"/><rect x="3.2" y="18.2" width="17.6" height="2.5" rx="1.25"/>'},
+ {id:"ticket",cat:"お店",label:"番号札・券",sub:"Ticket",kw:"ばんごう チケット 整理券",p:'<path d="M4 6.8h16v3.2a2.7 2.7 0 0 0 0 5.4v3.8H4v-3.8a2.7 2.7 0 0 0 0-5.4Z"/><path class="nl" stroke-width="2" stroke-dasharray="1.8 1.8" d="M15.4 7.6v10.8"/>'},
+ {id:"return",cat:"お店",label:"返品・交換",sub:"Return / Exchange",kw:"へんぴん こうかん",p:'<path class="xl" d="M4.6 8.4h12.2"/><path d="M15.4 4.2 20.4 8.4l-5 4.2Z"/><path class="xl" d="M19.4 15.6H7.2"/><path d="M8.6 11.4l-5 4.2 5 4.2Z"/>'},
+ {id:"gift",cat:"お店",label:"プレゼント・包装",sub:"Gift / Wrapping",kw:"贈り物 ラッピング",p:'<path d="M12 7.4C10.6 5 8 4.2 6.4 5.4 5 6.4 5.6 8.8 8 9.2h4ZM12 7.4c1.4-2.4 4-3.2 5.6-2 1.4 1 .8 3.4-1.6 3.8h-4Z"/><rect x="3.4" y="9.4" width="17.2" height="3.2" rx="1"/><rect x="4.6" y="13.4" width="14.8" height="7.4"/><rect class="n" x="10.8" y="9.4" width="2.4" height="11.4"/>'},
+ {id:"queue",cat:"お店",label:"並んでください",sub:"Please line up",kw:"ならぶ 列 順番",p:'<circle cx="5.4" cy="6.6" r="2.4"/><circle cx="12" cy="6.6" r="2.4"/><circle cx="18.6" cy="6.6" r="2.4"/><path d="M2.8 20.8v-6.4a2.6 2.6 0 0 1 5.2 0v6.4ZM9.4 20.8v-6.4a2.6 2.6 0 0 1 5.2 0v6.4ZM16 20.8v-6.4a2.6 2.6 0 0 1 5.2 0v6.4Z"/>'},
+ /* ---- 場所 ---- */
+ {id:"toilet",cat:"場所",label:"トイレ",sub:"Restroom",kw:"お手洗い 化粧室 WC",p:'<circle cx="7.4" cy="4.6" r="2.4"/><path d="M5.2 7.8h4.4v6.2H5.2Z"/><path class="l" d="M6.2 14v6.6M8.6 14v6.6"/><circle cx="16.6" cy="4.6" r="2.4"/><path d="M16.6 7.8 13.6 15h6Z"/><path class="l" d="M15.2 15v5.6M18 15v5.6"/>'},
+ {id:"entrance",cat:"場所",label:"入口",sub:"Entrance",kw:"いりぐち 入る",p:'<rect x="14" y="3.4" width="6.8" height="17.2"/><circle class="n" cx="16" cy="12" r="1.1"/><path class="xl" d="M3.2 12h8.4"/><path d="M10.2 7.4 15 12l-4.8 4.6Z"/>'},
+ {id:"exit",cat:"場所",label:"出口",sub:"Exit",kw:"でぐち 出る",p:'<rect x="3.2" y="3.4" width="6.8" height="17.2"/><circle class="n" cx="8" cy="12" r="1.1"/><path class="xl" d="M12.4 12h8.4"/><path d="M19.4 7.4 24.2 12l-4.8 4.6Z" transform="translate(-3.4 0)"/>'},
+ {id:"emergency",cat:"場所",label:"非常口",sub:"Emergency exit",kw:"ひじょうぐち 避難 逃げる",p:'<circle cx="8.2" cy="4.4" r="2.4"/><path class="l" d="M8.6 7.4 11.2 12M9.6 9.2 6 11.4M9.6 9.2l3.8 1.6M11.2 12 7.6 15.2 6 20.6M11.2 12l3.6 2.6.6 5.2"/><rect x="18.8" y="3" width="2" height="18"/>'},
+ {id:"elevator",cat:"場所",label:"エレベーター",sub:"Elevator",kw:"昇降機",p:'<rect x="5.4" y="3" width="13.2" height="18" rx="1.6"/><path class="nl" stroke-width="2" d="M12 4.6v14.8"/><path class="n" d="M8.8 7.4 6.9 10.4h3.8ZM15.2 16.6l1.9-3h-3.8Z"/>'},
+ {id:"escalator",cat:"場所",label:"エスカレーター",sub:"Escalator",kw:"階段",p:'<path class="l" d="M3.6 15.4 20.4 5.2"/><path d="M3.2 20.8h4.4v-3.6h4.2v-3.6h4.2V10h4.8v10.8Z"/>'},
+ {id:"stairs",cat:"場所",label:"階段",sub:"Stairs",kw:"かいだん 上る 下る",p:'<path d="M3.2 20.8h5.2v-4.6h4.6v-4.6h4.6V7h3.2v13.8Z"/>'},
+ {id:"parking",cat:"場所",label:"駐車場",sub:"Parking",kw:"ちゅうしゃ P 車",p:'<rect x="4.4" y="4.4" width="15.2" height="15.2" rx="3"/><path class="nl" stroke-width="2.5" d="M10 17.2V7.4h3.7a3.3 3.3 0 0 1 0 6.6H10"/>'},
+ {id:"station",cat:"場所",label:"駅・電車",sub:"Station / Train",kw:"えき でんしゃ JR",p:'<rect x="5.4" y="3.2" width="13.2" height="13.4" rx="3"/><rect class="n" x="8" y="6.2" width="8" height="4.2" rx="1"/><circle class="n" cx="8.8" cy="13.6" r="1.2"/><circle class="n" cx="15.2" cy="13.6" r="1.2"/><path class="l" d="M9.4 16.6 7.4 20.8M14.6 16.6l2 4.2"/>'},
+ {id:"bus",cat:"場所",label:"バス",sub:"Bus",kw:"停留所",p:'<rect x="4.4" y="3.8" width="15.2" height="13.6" rx="2.6"/><rect class="n" x="7" y="6.6" width="10" height="4.4" rx="1"/><circle class="n" cx="7.8" cy="14.6" r="1.2"/><circle class="n" cx="16.2" cy="14.6" r="1.2"/><rect x="6.4" y="17.4" width="2.6" height="3.4" rx="1"/><rect x="15" y="17.4" width="2.6" height="3.4" rx="1"/>'},
+ {id:"car",cat:"場所",label:"車・タクシー",sub:"Car / Taxi",kw:"くるま 運転",p:'<path d="M4 17.4v-3.2l2-1.1 2.1-4.4A2.4 2.4 0 0 1 10.3 7.4h3.4a2.4 2.4 0 0 1 2.2 1.3l2.1 4.4 2 1.1v3.2h-2.6a2.7 2.7 0 0 1-5.4 0H9.4a2.7 2.7 0 0 1-5.4 0Z"/><path class="n" d="M9.8 9.4h4.4l1.4 3H8.4Z"/><circle cx="6.7" cy="17.4" r="2.5"/><circle cx="14.7" cy="17.4" r="2.5" transform="translate(2.6 0)"/><circle class="n" cx="6.7" cy="17.4" r="1"/><circle class="n" cx="17.3" cy="17.4" r="1"/>'},
+ {id:"bicycle",cat:"場所",label:"自転車",sub:"Bicycle",kw:"じてんしゃ 駐輪場",p:'<circle class="l" cx="6.4" cy="16.8" r="4"/><circle class="l" cx="17.6" cy="16.8" r="4"/><path class="m" d="M6.4 16.8 10.4 9.6h4.4l2.8 7.2H11l-1.8-5.4M8.6 8.4h3.4M15.8 8.2h2.4l-.6 2.6"/>'},
+ {id:"airplane",cat:"場所",label:"飛行機・空港",sub:"Airplane / Airport",kw:"ひこうき くうこう",p:'<path d="M12 2.8c1.4 0 2.2 1.7 2.2 3.8V10l6.2 4.2v2.8l-6.2-2v3.4l2.1 1.8v2.2L12 21l-4.3 1.4v-2.2l2.1-1.8V15l-6.2 2v-2.8L9.8 10V6.6C9.8 4.5 10.6 2.8 12 2.8Z"/>'},
+ {id:"hotel",cat:"場所",label:"ホテル・宿",sub:"Hotel",kw:"宿泊 旅館",p:'<rect x="6" y="3.6" width="12" height="17.2"/><rect class="n" x="8.4" y="6.4" width="2.6" height="2.6"/><rect class="n" x="13" y="6.4" width="2.6" height="2.6"/><rect class="n" x="8.4" y="11" width="2.6" height="2.6"/><rect class="n" x="13" y="11" width="2.6" height="2.6"/><rect class="n" x="10.2" y="16" width="3.6" height="4.8"/>'},
+ {id:"hospital",cat:"場所",label:"病院",sub:"Hospital",kw:"びょういん 診察",p:'<rect x="5.4" y="4.4" width="13.2" height="16.4"/><path class="n" d="M10.7 6.8h2.6v2.7h2.7v2.6h-2.7v2.7h-2.6v-2.7H8V9.5h2.7Z"/><rect class="n" x="10.2" y="16.8" width="3.6" height="4"/>'},
+ {id:"pharmacy",cat:"場所",label:"薬局",sub:"Pharmacy",kw:"やっきょく 薬屋",p:'<circle cx="12" cy="12" r="8.8"/><path class="n" d="M10.5 6.4h3v3.1h3.1v3h-3.1v3.1h-3v-3.1H7.4v-3h3.1Z" transform="translate(0 1.5)"/>'},
+ {id:"police",cat:"場所",label:"警察・交番",sub:"Police",kw:"けいさつ こうばん",p:'<path d="M12 2.8 19.2 5.6v6.3c0 4.6-3 7.8-7.2 9.5-4.2-1.7-7.2-4.9-7.2-9.5V5.6Z"/><path class="n" d="m12 7.4 1.1 2.3 2.5.4-1.8 1.8.4 2.5L12 13.2l-2.2 1.2.4-2.5-1.8-1.8 2.5-.4Z"/>'},
+ {id:"bank",cat:"場所",label:"銀行・ATM",sub:"Bank / ATM",kw:"ぎんこう お金",p:'<path d="M12 3.2 21.2 8.6H2.8Z"/><rect x="4.8" y="10.6" width="2.4" height="7"/><rect x="9.2" y="10.6" width="2.4" height="7"/><rect x="13.6" y="10.6" width="2.4" height="7"/><rect x="18" y="10.6" width="2.4" height="7" transform="translate(-1.2 0)"/><rect x="3.2" y="18.8" width="17.6" height="2.4"/>'},
+ {id:"post",cat:"場所",label:"郵便局・手紙",sub:"Post office / Mail",kw:"ゆうびん メール 封筒",p:'<rect x="3.2" y="6.4" width="17.6" height="11.8" rx="1.8"/><path class="nl" stroke-width="2.2" d="m4.4 7.8 7.6 5.8 7.6-5.8"/>'},
+ {id:"shop",cat:"場所",label:"お店・コンビニ",sub:"Shop",kw:"みせ 商店",p:'<path d="M4.6 9.6 6.2 4.4h11.6l1.6 5.2a2.7 2.7 0 0 1-5.2.8 2.7 2.7 0 0 1-4.4 0 2.7 2.7 0 0 1-5.2-.8Z"/><rect x="6" y="12" width="12" height="8.8"/><rect class="n" x="10" y="14.6" width="4" height="6.2"/>'},
+ {id:"pin",cat:"場所",label:"ここ・場所",sub:"Here / Place",kw:"地図 位置",p:'<path d="M12 21.4S4.8 15.2 4.8 10a7.2 7.2 0 1 1 14.4 0c0 5.2-7.2 11.4-7.2 11.4Z"/><circle class="n" cx="12" cy="10" r="2.7"/>'},
+ {id:"seat",cat:"場所",label:"席",sub:"Seat",kw:"せき 椅子 座る",p:'<rect x="5.8" y="3.2" width="3.2" height="10"/><rect x="5.8" y="12.2" width="11.6" height="3.2"/><rect x="6.4" y="15.4" width="2.6" height="5.4"/><rect x="14.2" y="15.4" width="2.6" height="5.4"/>'},
+ {id:"wheelchair",cat:"場所",label:"車いす",sub:"Wheelchair",kw:"くるまいす バリアフリー",p:'<circle cx="13.2" cy="4.2" r="2.3"/><path class="l" d="M13.2 6.8v5.6M13.2 9.2h3.6M13.2 12.4h4.6l1.6 5.2"/><circle class="l" cx="10.2" cy="16.8" r="4.8"/>'},
+ {id:"info",cat:"場所",label:"案内",sub:"Information",kw:"あんない インフォメーション i",p:'<circle cx="12" cy="12" r="8.8"/><circle class="n" cx="12" cy="7.6" r="1.7"/><rect class="n" x="10.7" y="10.8" width="2.6" height="6.8" rx="1.3"/>'},
+ {id:"smoking",cat:"場所",label:"喫煙所",sub:"Smoking area",kw:"たばこ きつえん",p:'<path class="m" d="M16.8 10.6c-1.4-1.6 1.4-2.4 0-4M20 10.6c-1.4-1.6 1.4-2.4 0-4"/><rect x="3.2" y="14.4" width="13.4" height="3.4"/><rect x="17.8" y="14.4" width="2.6" height="3.4"/>'},
+ {id:"nosmoking",cat:"場所",label:"禁煙",sub:"No smoking",kw:"きんえん たばこ禁止",p:'<rect x="6.4" y="10.4" width="10.4" height="3.2"/><rect x="17.8" y="10.4" width="2.2" height="3.2"/><circle class="l" cx="12" cy="12" r="8.8"/><path class="l" d="M5.8 5.8l12.4 12.4"/>'},
+ {id:"baby",cat:"場所",label:"赤ちゃん・授乳室",sub:"Baby / Nursing room",kw:"あかちゃん 授乳 おむつ",p:'<path d="M10.2 7.6c0-2 1-3.4 1.8-4.6.8 1.2 1.8 2.6 1.8 4.6Z"/><rect x="8.8" y="7.6" width="6.4" height="2.4" rx="1"/><path d="M9.4 10.8h5.2v8.4a2.2 2.2 0 0 1-2.2 2.2h-.8a2.2 2.2 0 0 1-2.2-2.2Z"/><path class="nl" stroke-width="1.9" d="M11 14.4h2.6M11 17.4h2.6"/>'},
+ {id:"left",cat:"場所",label:"左",sub:"Left",kw:"ひだり 矢印",p:'<path class="xl" d="M20.6 12H7.4"/><path d="M8.6 6.4 3.2 12l5.4 5.6Z"/>'},
+ {id:"right",cat:"場所",label:"右",sub:"Right",kw:"みぎ 矢印",p:'<path class="xl" d="M3.4 12h13.2"/><path d="M15.4 6.4 20.8 12l-5.4 5.6Z"/>'},
+ {id:"straight",cat:"場所",label:"まっすぐ",sub:"Straight ahead",kw:"直進 矢印 上",p:'<path class="xl" d="M12 20.6V7.4"/><path d="M6.4 8.6 12 3.2l5.6 5.4Z"/>'},
+ /* ---- くらし ---- */
+ {id:"phone",cat:"くらし",label:"電話",sub:"Phone",kw:"でんわ スマホ 携帯",p:'<rect x="7.4" y="2.8" width="9.2" height="18.4" rx="2.2"/><path class="nl" stroke-width="1.9" d="M10.6 5.4h2.8"/><circle class="n" cx="12" cy="18.2" r="1.2"/>'},
+ {id:"charge",cat:"くらし",label:"充電",sub:"Charging",kw:"じゅうでん 電池 バッテリー",p:'<rect x="3.2" y="8" width="15.4" height="8.6" rx="2.2"/><rect x="19.8" y="10.6" width="1.9" height="3.4" rx=".9"/><path class="n" d="M11.8 9.4 8.8 12.8h2.3l-1.3 2.8 3.8-4.2h-2.3Z"/>'},
+ {id:"wifi",cat:"くらし",label:"Wi-Fi",sub:"Wi-Fi",kw:"ワイファイ ネット",p:'<path class="xl" d="M3.4 9.4a13.4 13.4 0 0 1 17.2 0M6.2 13a8.8 8.8 0 0 1 11.6 0M9 16.4a4.4 4.4 0 0 1 6 0"/><circle cx="12" cy="19.6" r="1.8"/>'},
+ {id:"umbrella",cat:"くらし",label:"傘",sub:"Umbrella",kw:"かさ 雨",p:'<path d="M12 3.4a9.2 9.2 0 0 1 9.2 8.8H2.8A9.2 9.2 0 0 1 12 3.4Z"/><path class="l" d="M12 12.2v5.6a3 3 0 0 0 6 0M12 3.4V2.2"/>'},
+ {id:"luggage",cat:"くらし",label:"荷物",sub:"Luggage",kw:"にもつ スーツケース かばん",p:'<path class="l" d="M9.2 8.6V6.4a2.8 2.8 0 0 1 5.6 0v2.2"/><rect x="4.8" y="8.6" width="14.4" height="12" rx="2.2"/><path class="nl" stroke-width="2" d="M9.2 10.6v8M14.8 10.6v8"/>'},
+ {id:"key",cat:"くらし",label:"鍵",sub:"Key",kw:"かぎ ロック",p:'<circle class="xl" cx="7.8" cy="15.8" r="4.4"/><path class="xl" d="M11 12.6 19.6 4M16.8 6.8l2.8 2.8M14.2 9.4l2.4 2.4"/>'},
+ {id:"shower",cat:"くらし",label:"お風呂・シャワー",sub:"Bath / Shower",kw:"ふろ 入浴",p:'<path class="l" d="M5.4 21V5.4A2.2 2.2 0 0 1 7.6 3.2H14"/><path d="m9.4 7.2 9 0-1.8 3.4H11.2Z"/><path class="m" d="M10.6 14.2v.1M14 14.2v.1M17.4 14.2v.1M12.3 17.6v.1M15.7 17.6v.1"/>'},
+ {id:"clock",cat:"くらし",label:"時間・何時ですか",sub:"Time",kw:"じかん 時計 いつ",p:'<circle cx="12" cy="12" r="8.8"/><circle class="n" cx="12" cy="12" r="6.6"/><path class="l" d="M12 8.2V12.4l3.2 2"/>'},
+ {id:"calendar",cat:"くらし",label:"日にち",sub:"Date",kw:"ひにち カレンダー 何日",p:'<rect x="7.4" y="2.8" width="2" height="4.4" rx="1"/><rect x="14.6" y="2.8" width="2" height="4.4" rx="1"/><rect x="4" y="5.4" width="16" height="15.2" rx="2.2"/><circle class="n" cx="8.4" cy="11" r="1.2"/><circle class="n" cx="12" cy="11" r="1.2"/><circle class="n" cx="15.6" cy="11" r="1.2"/><circle class="n" cx="8.4" cy="14.8" r="1.2"/><circle class="n" cx="12" cy="14.8" r="1.2"/><circle class="n" cx="15.6" cy="14.8" r="1.2"/>'},
+ {id:"camera",cat:"くらし",label:"写真",sub:"Photo",kw:"しゃしん カメラ 撮影",p:'<path d="M8.6 7.4 10.2 4.6h3.6l1.6 2.8Z"/><rect x="3.2" y="7.4" width="17.6" height="12" rx="2.4"/><circle class="n" cx="12" cy="13.4" r="3.7"/><circle cx="12" cy="13.4" r="1.5"/>'},
+ {id:"glasses",cat:"くらし",label:"眼鏡",sub:"Glasses",kw:"めがね",p:'<circle class="l" cx="7.4" cy="13.6" r="4.2"/><circle class="l" cx="16.6" cy="13.6" r="4.2"/><path class="m" d="M11.6 12.4q.4-1.2 1.2 0M3.6 11.6 5 6.4M20.4 11.6 19 6.4"/>'},
+ {id:"hearingaid",cat:"くらし",label:"補聴器",sub:"Hearing aid",kw:"ほちょうき 耳",p:'<path class="l" d="M6.4 11a5.4 5.4 0 0 1 10.8 0c0 3.6-2.6 4.5-2.6 7.3a2.9 2.9 0 0 1-5.8 0"/><rect x="14.6" y="3.6" width="3.4" height="6.4" rx="1.7" transform="rotate(18 16.3 6.8)"/><path class="m" d="M19.6 12.4a5.4 5.4 0 0 1 0 4.6"/>'},
+ {id:"clothes",cat:"くらし",label:"服",sub:"Clothes",kw:"ふく シャツ 着る",p:'<path d="M9 3.8 3.8 7l2.2 4.4 2.4-1.2v10.4h7.2V10.2l2.4 1.2L20.2 7 15 3.8a3.4 3.4 0 0 1-6 0Z"/><path class="nl" stroke-width="2" d="M9.4 5.2a3 3 0 0 0 5.2 0"/>'},
+ {id:"shoes",cat:"くらし",label:"靴",sub:"Shoes",kw:"くつ スニーカー",p:'<path d="M3.4 17.6V9.4l5.4 3.6c2.8 1.8 6 2.4 9 2.9a2.4 2.4 0 0 1 2 2.4v-.7Z"/><rect x="3.4" y="18.6" width="17.2" height="2.2" rx="1.1"/><path class="nl" stroke-width="1.9" d="m9.4 12.6 2 1.4M12 14l2 1.2"/>'},
+ {id:"trash",cat:"くらし",label:"ゴミ箱",sub:"Trash",kw:"ごみ 捨てる",p:'<rect x="9.4" y="3.2" width="5.2" height="2.2" rx="1.1"/><rect x="4.8" y="6" width="14.4" height="2.6" rx="1.2"/><path d="M6.4 9.8h11.2l-1.2 10.8H7.6Z"/><path class="nl" stroke-width="2" d="M10 12.6v5.4M14 12.6v5.4"/>'},
+ {id:"laundry",cat:"くらし",label:"洗濯",sub:"Laundry",kw:"せんたく 洗濯機",p:'<rect x="5.4" y="3.2" width="13.2" height="17.6" rx="2.2"/><circle class="n" cx="12" cy="13.4" r="4.4"/><path d="M9.2 14.6a3.4 3.4 0 0 1 5.6-1.8 3.4 3.4 0 0 1-5.6 1.8Z"/><circle class="n" cx="8.4" cy="6.2" r="1"/><rect class="n" x="11.4" y="5.4" width="4.6" height="1.7" rx=".85"/>'},
+ {id:"bed",cat:"くらし",label:"寝る・ベッド",sub:"Bed / Sleep",kw:"ねる 睡眠 布団",p:'<rect x="3.2" y="6.6" width="2.8" height="12.2"/><rect x="3.2" y="16" width="17.6" height="2.8"/><circle cx="9" cy="11.6" r="2.2"/><rect x="6.6" y="13.4" width="5" height="2.6" rx="1.3"/><path d="M12.4 13.4h8.4V16h-8.4Z"/>'},
+ {id:"home",cat:"くらし",label:"家・帰る",sub:"Home",kw:"いえ 自宅 帰宅",p:'<path d="M12 3 21.4 11h-2.8v9.6H5.4V11H2.6Z"/><rect class="n" x="10" y="14.4" width="4" height="6.2"/>'},
+ /* ---- 体調 ---- */
+ {id:"help",cat:"体調",label:"助けてください",sub:"Help",kw:"たすけて 救助 SOS",p:'<circle cx="12" cy="12" r="8.8"/><circle class="n" cx="12" cy="12" r="4"/><path class="nl" stroke-width="2.6" d="m6 6 3.4 3.4M18 6l-3.4 3.4M6 18l3.4-3.4M18 18l-3.4-3.4"/>'},
+ {id:"pain",cat:"体調",label:"痛い",sub:"Pain",kw:"いたい 痛み",p:'<path d="M13.4 2.4 5 13.4h5.2L8.6 21.6l8.4-11.2h-5.2Z"/>'},
+ {id:"headache",cat:"体調",label:"頭が痛い",sub:"Headache",kw:"あたま 頭痛",p:'<circle cx="11" cy="13" r="7.8"/><circle class="n" cx="8.4" cy="12" r="1.15"/><circle class="n" cx="13.6" cy="12" r="1.15"/><path class="nl" stroke-width="2" d="M8.4 16.6h5.2"/><path class="m" d="M6.4 3.4 5 5.6M11 2.6v2.6M15.6 3.4 17 5.6"/>'},
+ {id:"stomach",cat:"体調",label:"お腹が痛い",sub:"Stomachache",kw:"おなか 腹痛",p:'<circle cx="12" cy="4.6" r="2.5"/><path d="M8.2 8.2h7.6l1 7.2h-2.4l-.8 5.2h-3.2l-.8-5.2H7.2Z"/><circle class="n" cx="12" cy="12.4" r="2.1"/>'},
+ {id:"tooth",cat:"体調",label:"歯が痛い",sub:"Toothache",kw:"は 歯痛 歯医者",p:'<path d="M7.4 4.4C4.8 4.4 3.4 6.6 3.8 9.2c.3 2 1.2 3.6 1.6 5.8.4 2.2.8 5.6 2.4 5.6 1.8 0 1.4-4.4 4.2-4.4s2.4 4.4 4.2 4.4c1.6 0 2-3.4 2.4-5.6.4-2.2 1.3-3.8 1.6-5.8.4-2.6-1-4.8-3.6-4.8-1.8 0-2.8.8-4.6.8s-2.8-.8-4.6-.8Z"/>'},
+ {id:"fever",cat:"体調",label:"熱があります",sub:"Fever",kw:"ねつ 体温計",p:'<path d="M10.2 3.4a1.8 1.8 0 0 1 3.6 0v9.8a4.8 4.8 0 1 1-3.6 0Z"/><circle class="n" cx="12" cy="17.8" r="2"/><path class="nl" stroke-width="2" d="M12 15.8V8.6"/><path class="m" d="M16.6 6.4h3M16.6 9.8h3"/>'},
+ {id:"sick",cat:"体調",label:"気分が悪い",sub:"I feel sick",kw:"きぶん 体調不良",p:'<circle cx="12" cy="12" r="8.6"/><path class="nl" stroke-width="2" d="m7.6 9 2.6 2.6M10.2 9l-2.6 2.6M13.8 9l2.6 2.6M16.4 9l-2.6 2.6M8.2 16.8c1.2-1.1 2.6.9 3.8 0s2.6.9 3.8 0"/>'},
+ {id:"dizzy",cat:"体調",label:"めまい",sub:"Dizzy",kw:"ふらふら くらくら",p:'<circle cx="11.4" cy="13.4" r="7.6"/><path class="nl" stroke-width="2" d="M6.6 12q1.5 1.4 3 0M13.2 12q1.5 1.4 3 0"/><circle class="n" cx="11.4" cy="16.8" r="1.3"/><path d="m18.6 2.6.9 2.4 2.4.9-2.4.9-.9 2.4-.9-2.4-2.4-.9 2.4-.9ZM5 3.4l.7 1.8 1.8.7-1.8.7L5 8.4l-.7-1.8-1.8-.7 1.8-.7Z"/>'},
+ {id:"cough",cat:"体調",label:"咳が出ます",sub:"Cough",kw:"せき のど",p:'<circle cx="8.6" cy="6.4" r="3.4"/><path d="M4.6 20.8v-4.6a4 4 0 0 1 8 0v4.6Z"/><path class="m" d="M14.6 6.4h4.6M15.8 10h5M14.6 13.6h3.6"/><circle cx="21" cy="6.4" r="1"/><circle cx="21.6" cy="10" r="1"/>'},
+ {id:"injury",cat:"体調",label:"けが",sub:"Injury",kw:"怪我 絆創膏 血",p:'<path d="M5.2 13.4 13.4 5.2a3.4 3.4 0 0 1 4.8 0l.6.6a3.4 3.4 0 0 1 0 4.8l-8.2 8.2a3.4 3.4 0 0 1-4.8 0l-.6-.6a3.4 3.4 0 0 1 0-4.8Z"/><rect class="n" x="9.6" y="9.6" width="4.8" height="4.8" rx="1.2" transform="rotate(45 12 12)"/><circle class="n" cx="7.6" cy="14.4" r=".9"/><circle class="n" cx="9.4" cy="16.2" r=".9"/><circle class="n" cx="14.6" cy="7.8" r=".9"/><circle class="n" cx="16.4" cy="9.6" r=".9"/>'},
+ {id:"medicine",cat:"体調",label:"薬",sub:"Medicine",kw:"くすり カプセル",p:'<path d="m10.6 3.4 6.8 6.8a5 5 0 0 1-7 7l-6.8-6.8a5 5 0 0 1 7-7Z"/><path class="nl" stroke-width="2.4" d="m7.2 7.2 7 7"/>'},
+ {id:"ambulance",cat:"体調",label:"救急車",sub:"Ambulance",kw:"きゅうきゅうしゃ 119",p:'<path d="M3.2 16.4V7.6A1.8 1.8 0 0 1 5 5.8h8.6v10.6h-1.8a2.8 2.8 0 0 1-5.6 0Z"/><path d="M13.6 10h3.6l3.6 3.6v2.8h-1.6a2.8 2.8 0 0 1-5.6 0Z"/><path class="n" d="M7.4 8.4h2v2h2v2h-2v2h-2v-2h-2v-2h2Z"/><circle cx="9" cy="16.4" r="2.7"/><circle cx="16.4" cy="16.4" r="2.7"/><circle class="n" cx="9" cy="16.4" r="1.1"/><circle class="n" cx="16.4" cy="16.4" r="1.1"/>'},
+ {id:"doctor",cat:"体調",label:"医者・診察",sub:"Doctor",kw:"いしゃ しんさつ 病院",p:'<circle cx="12" cy="5.8" r="3"/><path d="M5 20.8v-3.6a7 7 0 0 1 14 0v3.6Z"/><path class="n" d="M10.8 13.6h2.4v2h2v2.4h-2v2h-2.4v-2h-2v-2.4h2Z" transform="translate(0 -.6)"/>'},
+ {id:"allergy",cat:"体調",label:"アレルギー",sub:"Allergy",kw:"注意 食べられない",p:'<path d="M12 3.4 21.6 20H2.4Z"/><rect class="n" x="11" y="10" width="2" height="5" rx="1"/><circle class="n" cx="12" cy="17.4" r="1.2"/>'},
+ {id:"rest",cat:"体調",label:"休みたい",sub:"I need to rest",kw:"やすむ 休憩",p:'<circle cx="8.6" cy="6.2" r="2.4"/><path class="l" d="M9.4 8.8 11 13.4M10.4 10.8l3.6 1.6M11 13.4h4.8v6.4M11 13.4 9.2 19.8"/><path class="m" d="M4.6 10v10M3 20h5M16.8 3.4h3.8l-3.8 3.8h3.8"/>'},
+ {id:"fire",cat:"体調",label:"火事",sub:"Fire",kw:"かじ 火災 119",p:'<path d="M12 2.6c.8 3.4 4.8 5.6 4.8 10a4.9 4.9 0 0 1-9.8 0c0-1.8.8-3.2 1.8-4.6.4 1.2 1.2 2 2.2 2.4-.6-2.8-.2-5.6 1-7.8ZM12 21.4a6.9 6.9 0 0 1-6.9-6.9c0-1.6.6-3 1.4-4.4.2 2.6 1.8 4.4 3.9 5C9.2 12 9.6 8.8 11.4 6c2.4 2.6 7.5 5.4 7.5 8.5a6.9 6.9 0 0 1-6.9 6.9Z"/>'}
 ];
 /* picture words in the other board languages (ja = label, en = sub) */
 var ICON_I18N = {
  yes:{zh:"是的",ko:"네",vi:"Vâng"},
  no:{zh:"不是",ko:"아니요",vi:"Không"},
+ hello:{zh:"你好",ko:"안녕하세요",vi:"Xin chào"},
  thanks:{zh:"谢谢",ko:"감사합니다",vi:"Cảm ơn"},
  sorry:{zh:"不好意思",ko:"실례합니다",vi:"Xin lỗi"},
- help:{zh:"请帮帮我",ko:"도와주세요",vi:"Xin hãy giúp tôi"},
- wait:{zh:"请稍等",ko:"잠시 기다려 주세요",vi:"Xin đợi một chút"},
- again:{zh:"请再说一次",ko:"한 번 더 부탁드립니다",vi:"Xin nhắc lại một lần nữa"},
+ please:{zh:"拜托了",ko:"부탁드립니다",vi:"Xin vui lòng"},
  understand:{zh:"明白了",ko:"알겠습니다",vi:"Tôi hiểu rồi"},
  dontknow:{zh:"我不明白",ko:"모르겠습니다",vi:"Tôi không hiểu"},
+ stop:{zh:"请停下",ko:"멈춰 주세요",vi:"Xin hãy dừng lại"},
+ wait:{zh:"请稍等",ko:"잠시 기다려 주세요",vi:"Xin đợi một chút"},
+ again:{zh:"请再说一次",ko:"한 번 더 부탁드립니다",vi:"Xin nhắc lại một lần nữa"},
+ slow:{zh:"请慢慢说",ko:"천천히 말씀해 주세요",vi:"Xin nói chậm lại"},
  write:{zh:"请写下来",ko:"써 주세요",vi:"Xin hãy viết ra"},
  ear:{zh:"我听不见",ko:"귀가 들리지 않습니다",vi:"Tôi không nghe được"},
- toilet:{zh:"洗手间",ko:"화장실",vi:"Nhà vệ sinh"},
+ sign:{zh:"手语",ko:"수어",vi:"Ngôn ngữ ký hiệu"},
+ happy:{zh:"开心",ko:"기쁩니다",vi:"Tôi vui"},
+ troubled:{zh:"我有困难",ko:"곤란합니다",vi:"Tôi đang gặp khó khăn"},
+ tired:{zh:"累了",ko:"피곤합니다",vi:"Tôi mệt"},
+ food:{zh:"食物",ko:"음식",vi:"Thức ăn"},
+ rice:{zh:"米饭・饭团",ko:"밥・주먹밥",vi:"Cơm / Cơm nắm"},
+ bread:{zh:"面包",ko:"빵",vi:"Bánh mì"},
+ noodle:{zh:"面・拉面",ko:"면・라멘",vi:"Mì / Ramen"},
+ meat:{zh:"肉",ko:"고기",vi:"Thịt"},
+ fish:{zh:"鱼",ko:"생선",vi:"Cá"},
+ vegetable:{zh:"蔬菜",ko:"채소",vi:"Rau"},
+ fruit:{zh:"水果",ko:"과일",vi:"Trái cây"},
  water:{zh:"水",ko:"물",vi:"Nước"},
  drink:{zh:"饮料",ko:"음료",vi:"Đồ uống"},
- food:{zh:"食物",ko:"음식",vi:"Thức ăn"},
- medicine:{zh:"药",ko:"약",vi:"Thuốc"},
- phone:{zh:"电话",ko:"전화",vi:"Điện thoại"},
- charge:{zh:"充电",ko:"충전",vi:"Sạc pin"},
- wifi:{zh:"Wi-Fi",ko:"Wi-Fi",vi:"Wi-Fi"},
- umbrella:{zh:"雨伞",ko:"우산",vi:"Ô (dù)"},
- luggage:{zh:"行李",ko:"짐",vi:"Hành lý"},
- key:{zh:"钥匙",ko:"열쇠",vi:"Chìa khóa"},
- shower:{zh:"洗澡・淋浴",ko:"목욕・샤워",vi:"Tắm / Vòi sen"},
+ coffee:{zh:"咖啡",ko:"커피",vi:"Cà phê"},
+ tea:{zh:"茶",ko:"차",vi:"Trà"},
+ beer:{zh:"酒",ko:"술",vi:"Rượu / Bia"},
+ cake:{zh:"甜点・蛋糕",ko:"단것・케이크",vi:"Đồ ngọt / Bánh"},
+ spicy:{zh:"辣",ko:"맵습니다",vi:"Cay"},
+ menu:{zh:"菜单",ko:"메뉴",vi:"Thực đơn"},
+ order:{zh:"我想点餐",ko:"주문하고 싶습니다",vi:"Tôi muốn gọi món"},
+ refill:{zh:"请再来一份",ko:"리필해 주세요",vi:"Cho tôi thêm"},
+ takeout:{zh:"外带",ko:"포장",vi:"Mang về"},
+ utensils:{zh:"请给我筷子・勺子",ko:"젓가락・숟가락 주세요",vi:"Cho tôi đũa / thìa"},
  pay:{zh:"结账",ko:"계산",vi:"Thanh toán"},
  cash:{zh:"现金",ko:"현금",vi:"Tiền mặt"},
  card:{zh:"刷卡",ko:"카드",vi:"Thẻ"},
+ price:{zh:"多少钱？",ko:"얼마예요?",vi:"Bao nhiêu tiền?"},
+ discount:{zh:"折扣・特价",ko:"할인・세일",vi:"Giảm giá"},
+ receipt:{zh:"收据",ko:"영수증",vi:"Hóa đơn"},
  bag:{zh:"请给我袋子",ko:"봉투 주세요",vi:"Cho tôi túi"},
  nobag:{zh:"不需要袋子",ko:"봉투 필요 없습니다",vi:"Không cần túi"},
  fitting:{zh:"试衣间",ko:"탈의실",vi:"Phòng thử đồ"},
@@ -911,54 +1109,307 @@ var ICON_I18N = {
  reception:{zh:"前台",ko:"접수",vi:"Quầy tiếp tân"},
  ticket:{zh:"号码牌・票",ko:"번호표・티켓",vi:"Số thứ tự / Vé"},
  return:{zh:"退货・换货",ko:"반품・교환",vi:"Trả hàng / Đổi hàng"},
+ gift:{zh:"礼物・包装",ko:"선물・포장",vi:"Quà / Gói quà"},
+ queue:{zh:"请排队",ko:"줄 서 주세요",vi:"Xin xếp hàng"},
+ toilet:{zh:"洗手间",ko:"화장실",vi:"Nhà vệ sinh"},
  entrance:{zh:"入口",ko:"입구",vi:"Lối vào"},
  exit:{zh:"出口",ko:"출구",vi:"Lối ra"},
+ emergency:{zh:"紧急出口",ko:"비상구",vi:"Lối thoát hiểm"},
  elevator:{zh:"电梯",ko:"엘리베이터",vi:"Thang máy"},
+ escalator:{zh:"自动扶梯",ko:"에스컬레이터",vi:"Thang cuốn"},
  stairs:{zh:"楼梯",ko:"계단",vi:"Cầu thang"},
  parking:{zh:"停车场",ko:"주차장",vi:"Bãi đậu xe"},
  station:{zh:"车站・电车",ko:"역・전철",vi:"Ga / Tàu điện"},
  bus:{zh:"公共汽车",ko:"버스",vi:"Xe buýt"},
  car:{zh:"汽车・出租车",ko:"자동차・택시",vi:"Ô tô / Taxi"},
+ bicycle:{zh:"自行车",ko:"자전거",vi:"Xe đạp"},
+ airplane:{zh:"飞机・机场",ko:"비행기・공항",vi:"Máy bay / Sân bay"},
+ hotel:{zh:"酒店",ko:"호텔",vi:"Khách sạn"},
  hospital:{zh:"医院",ko:"병원",vi:"Bệnh viện"},
+ pharmacy:{zh:"药店",ko:"약국",vi:"Nhà thuốc"},
  police:{zh:"警察",ko:"경찰",vi:"Cảnh sát"},
- pin:{zh:"这里",ko:"여기",vi:"Ở đây"},
+ bank:{zh:"银行・ATM",ko:"은행・ATM",vi:"Ngân hàng / ATM"},
+ post:{zh:"邮局・信件",ko:"우체국・편지",vi:"Bưu điện / Thư"},
+ shop:{zh:"商店",ko:"가게",vi:"Cửa hàng"},
+ pin:{zh:"这里・地点",ko:"여기・장소",vi:"Ở đây / Địa điểm"},
  seat:{zh:"座位",ko:"좌석",vi:"Chỗ ngồi"},
  wheelchair:{zh:"轮椅",ko:"휠체어",vi:"Xe lăn"},
+ info:{zh:"咨询处",ko:"안내",vi:"Thông tin"},
+ smoking:{zh:"吸烟区",ko:"흡연실",vi:"Khu hút thuốc"},
+ nosmoking:{zh:"禁止吸烟",ko:"금연",vi:"Cấm hút thuốc"},
+ baby:{zh:"婴儿・哺乳室",ko:"아기・수유실",vi:"Em bé / Phòng cho con bú"},
+ left:{zh:"左",ko:"왼쪽",vi:"Bên trái"},
+ right:{zh:"右",ko:"오른쪽",vi:"Bên phải"},
+ straight:{zh:"直走",ko:"직진",vi:"Đi thẳng"},
+ phone:{zh:"电话",ko:"전화",vi:"Điện thoại"},
+ charge:{zh:"充电",ko:"충전",vi:"Sạc pin"},
+ wifi:{zh:"Wi-Fi",ko:"Wi-Fi",vi:"Wi-Fi"},
+ umbrella:{zh:"雨伞",ko:"우산",vi:"Ô (dù)"},
+ luggage:{zh:"行李",ko:"짐",vi:"Hành lý"},
+ key:{zh:"钥匙",ko:"열쇠",vi:"Chìa khóa"},
+ shower:{zh:"洗澡・淋浴",ko:"목욕・샤워",vi:"Tắm / Vòi sen"},
+ clock:{zh:"时间・几点？",ko:"시간・몇 시예요?",vi:"Thời gian / Mấy giờ?"},
+ calendar:{zh:"日期",ko:"날짜",vi:"Ngày tháng"},
+ camera:{zh:"照片",ko:"사진",vi:"Ảnh"},
+ glasses:{zh:"眼镜",ko:"안경",vi:"Kính"},
+ hearingaid:{zh:"助听器",ko:"보청기",vi:"Máy trợ thính"},
+ clothes:{zh:"衣服",ko:"옷",vi:"Quần áo"},
+ shoes:{zh:"鞋子",ko:"신발",vi:"Giày"},
+ trash:{zh:"垃圾桶",ko:"쓰레기통",vi:"Thùng rác"},
+ laundry:{zh:"洗衣",ko:"세탁",vi:"Giặt đồ"},
+ bed:{zh:"床・睡觉",ko:"침대・잠",vi:"Giường / Ngủ"},
+ home:{zh:"家・回家",ko:"집・귀가",vi:"Nhà / Về nhà"},
+ help:{zh:"请帮帮我",ko:"도와주세요",vi:"Xin hãy giúp tôi"},
  pain:{zh:"疼痛",ko:"아픕니다",vi:"Đau"},
+ headache:{zh:"头痛",ko:"머리가 아픕니다",vi:"Đau đầu"},
+ stomach:{zh:"肚子痛",ko:"배가 아픕니다",vi:"Đau bụng"},
+ tooth:{zh:"牙痛",ko:"이가 아픕니다",vi:"Đau răng"},
  fever:{zh:"发烧了",ko:"열이 있습니다",vi:"Tôi bị sốt"},
  sick:{zh:"不舒服",ko:"몸이 안 좋습니다",vi:"Tôi thấy không khỏe"},
+ dizzy:{zh:"头晕",ko:"어지럽습니다",vi:"Chóng mặt"},
+ cough:{zh:"咳嗽",ko:"기침이 납니다",vi:"Tôi bị ho"},
+ injury:{zh:"受伤了",ko:"다쳤습니다",vi:"Tôi bị thương"},
+ medicine:{zh:"药",ko:"약",vi:"Thuốc"},
  ambulance:{zh:"救护车",ko:"구급차",vi:"Xe cấp cứu"},
+ doctor:{zh:"医生・看诊",ko:"의사・진찰",vi:"Bác sĩ / Khám bệnh"},
  allergy:{zh:"过敏",ko:"알레르기",vi:"Dị ứng"},
- rest:{zh:"想休息",ko:"쉬고 싶습니다",vi:"Tôi muốn nghỉ ngơi"}
+ rest:{zh:"想休息",ko:"쉬고 싶습니다",vi:"Tôi muốn nghỉ ngơi"},
+ fire:{zh:"火灾",ko:"화재",vi:"Cháy"}
 };
+/* Filipino (tl) and Hindi (hi) picture words, merged into ICON_I18N */
+var ICON_I18N_TL_HI = {
+ yes:{tl:"Oo",hi:"हाँ"}, no:{tl:"Hindi",hi:"नहीं"}, hello:{tl:"Kumusta",hi:"नमस्ते"},
+ thanks:{tl:"Salamat",hi:"धन्यवाद"}, sorry:{tl:"Paumanhin",hi:"माफ़ कीजिए"},
+ please:{tl:"Pakiusap",hi:"कृपया"}, understand:{tl:"Naiintindihan ko",hi:"समझ आया"},
+ dontknow:{tl:"Hindi ko naiintindihan",hi:"समझ नहीं आया"}, stop:{tl:"Huminto po",hi:"रुकिए"},
+ wait:{tl:"Sandali lang po",hi:"थोड़ा इंतज़ार कीजिए"}, again:{tl:"Ulitin po",hi:"फिर से कहिए"},
+ slow:{tl:"Magsalita nang dahan-dahan",hi:"धीरे बोलिए"}, write:{tl:"Pakisulat po",hi:"लिखकर दीजिए"},
+ ear:{tl:"Hindi ako makarinig",hi:"मुझे सुनाई नहीं देता"}, sign:{tl:"Wikang pasenyas",hi:"सांकेतिक भाषा"},
+ happy:{tl:"Masaya ako",hi:"मैं खुश हूँ"}, troubled:{tl:"Nahihirapan ako",hi:"मैं परेशानी में हूँ"},
+ tired:{tl:"Pagod ako",hi:"मुझे थकान है"},
+ food:{tl:"Pagkain",hi:"खाना"}, rice:{tl:"Kanin / Onigiri",hi:"चावल / ओनिगिरी"},
+ bread:{tl:"Tinapay",hi:"ब्रेड"}, noodle:{tl:"Noodles / Ramen",hi:"नूडल्स / रामेन"},
+ meat:{tl:"Karne",hi:"मांस"}, fish:{tl:"Isda",hi:"मछली"}, vegetable:{tl:"Gulay",hi:"सब्ज़ी"},
+ fruit:{tl:"Prutas",hi:"फल"}, water:{tl:"Tubig",hi:"पानी"}, drink:{tl:"Inumin",hi:"पेय"},
+ coffee:{tl:"Kape",hi:"कॉफ़ी"}, tea:{tl:"Tsaa",hi:"चाय"}, beer:{tl:"Alak / Serbesa",hi:"शराब / बीयर"},
+ cake:{tl:"Matamis / Keyk",hi:"मिठाई / केक"}, spicy:{tl:"Maanghang",hi:"तीखा"},
+ menu:{tl:"Menu",hi:"मेन्यू"}, order:{tl:"Gusto kong umorder",hi:"ऑर्डर करना है"},
+ refill:{tl:"Dagdag pa po",hi:"और दीजिए"}, takeout:{tl:"Pang-takeout",hi:"ले जाने के लिए"},
+ utensils:{tl:"Kutsara / Chopsticks po",hi:"चॉपस्टिक / चम्मच दीजिए"},
+ pay:{tl:"Bayad",hi:"भुगतान"}, cash:{tl:"Cash / Salapi",hi:"नकद"}, card:{tl:"Card",hi:"कार्ड"},
+ price:{tl:"Magkano?",hi:"कितने का है?"}, discount:{tl:"Diskwento / Sale",hi:"छूट / सेल"},
+ receipt:{tl:"Resibo",hi:"रसीद"}, bag:{tl:"Pakibigyan ng supot",hi:"थैला दीजिए"},
+ nobag:{tl:"Hindi kailangan ng supot",hi:"थैला नहीं चाहिए"}, fitting:{tl:"Fitting room",hi:"ट्रायल रूम"},
+ size:{tl:"Sukat",hi:"आकार"}, reserve:{tl:"Reserbasyon",hi:"आरक्षण"},
+ reception:{tl:"Reception",hi:"रिसेप्शन"}, ticket:{tl:"Numero / Tiket",hi:"नंबर / टिकट"},
+ return:{tl:"Pagbabalik / Pagpapalit",hi:"वापसी / बदलाव"}, gift:{tl:"Regalo / Balot",hi:"उपहार / पैकिंग"},
+ queue:{tl:"Pumila po",hi:"लाइन में खड़े होइए"},
+ toilet:{tl:"Palikuran",hi:"शौचालय"}, entrance:{tl:"Pasukan",hi:"प्रवेश"}, exit:{tl:"Labasan",hi:"निकास"},
+ emergency:{tl:"Labasan pang-emergency",hi:"आपातकालीन निकास"}, elevator:{tl:"Elevator",hi:"लिफ़्ट"},
+ escalator:{tl:"Escalator",hi:"एस्केलेटर"}, stairs:{tl:"Hagdan",hi:"सीढ़ियाँ"},
+ parking:{tl:"Paradahan",hi:"पार्किंग"}, station:{tl:"Estasyon / Tren",hi:"स्टेशन / ट्रेन"},
+ bus:{tl:"Bus",hi:"बस"}, car:{tl:"Kotse / Taxi",hi:"कार / टैक्सी"}, bicycle:{tl:"Bisikleta",hi:"साइकिल"},
+ airplane:{tl:"Eroplano / Paliparan",hi:"हवाई जहाज़ / हवाई अड्डा"}, hotel:{tl:"Hotel",hi:"होटल"},
+ hospital:{tl:"Ospital",hi:"अस्पताल"}, pharmacy:{tl:"Botika",hi:"दवा की दुकान"},
+ police:{tl:"Pulis",hi:"पुलिस"}, bank:{tl:"Bangko / ATM",hi:"बैंक / ATM"},
+ post:{tl:"Koreo / Liham",hi:"डाकघर / पत्र"}, shop:{tl:"Tindahan",hi:"दुकान"},
+ pin:{tl:"Dito / Lugar",hi:"यहाँ / जगह"}, seat:{tl:"Upuan",hi:"सीट"},
+ wheelchair:{tl:"Wheelchair",hi:"व्हीलचेयर"}, info:{tl:"Impormasyon",hi:"जानकारी"},
+ smoking:{tl:"Lugar paninigarilyo",hi:"धूम्रपान क्षेत्र"}, nosmoking:{tl:"Bawal manigarilyo",hi:"धूम्रपान निषेध"},
+ baby:{tl:"Sanggol / Silid pagpapasuso",hi:"शिशु / स्तनपान कक्ष"}, left:{tl:"Kaliwa",hi:"बाएँ"},
+ right:{tl:"Kanan",hi:"दाएँ"}, straight:{tl:"Dumiretso",hi:"सीधे"},
+ phone:{tl:"Telepono",hi:"फ़ोन"}, charge:{tl:"Pag-charge",hi:"चार्जिंग"}, wifi:{tl:"Wi-Fi",hi:"Wi-Fi"},
+ umbrella:{tl:"Payong",hi:"छाता"}, luggage:{tl:"Bagahe",hi:"सामान"}, key:{tl:"Susi",hi:"चाबी"},
+ shower:{tl:"Paligo / Shower",hi:"स्नान / शॉवर"}, clock:{tl:"Oras / Anong oras?",hi:"समय / कितने बजे हैं?"},
+ calendar:{tl:"Petsa",hi:"तारीख़"}, camera:{tl:"Larawan",hi:"फ़ोटो"}, glasses:{tl:"Salamin sa mata",hi:"चश्मा"},
+ hearingaid:{tl:"Hearing aid",hi:"श्रवण यंत्र"}, clothes:{tl:"Damit",hi:"कपड़े"}, shoes:{tl:"Sapatos",hi:"जूते"},
+ trash:{tl:"Basurahan",hi:"कूड़ेदान"}, laundry:{tl:"Paglalaba",hi:"कपड़े धोना"},
+ bed:{tl:"Kama / Tulog",hi:"बिस्तर / सोना"}, home:{tl:"Bahay / Uuwi",hi:"घर / घर जाना"},
+ help:{tl:"Tulong po",hi:"मदद कीजिए"}, pain:{tl:"Masakit",hi:"दर्द है"},
+ headache:{tl:"Masakit ang ulo",hi:"सिर दर्द है"}, stomach:{tl:"Masakit ang tiyan",hi:"पेट दर्द है"},
+ tooth:{tl:"Masakit ang ngipin",hi:"दाँत दर्द है"}, fever:{tl:"May lagnat ako",hi:"बुखार है"},
+ sick:{tl:"Masama ang pakiramdam ko",hi:"तबीयत ठीक नहीं है"}, dizzy:{tl:"Nahihilo ako",hi:"चक्कर आ रहा है"},
+ cough:{tl:"Inuuubo ako",hi:"खाँसी है"}, injury:{tl:"Nasugatan ako",hi:"चोट लगी है"},
+ medicine:{tl:"Gamot",hi:"दवा"}, ambulance:{tl:"Ambulansya",hi:"एम्बुलेंस"},
+ doctor:{tl:"Doktor / Konsulta",hi:"डॉक्टर / जाँच"}, allergy:{tl:"Allergy",hi:"एलर्जी"},
+ rest:{tl:"Gusto kong magpahinga",hi:"आराम करना है"}, fire:{tl:"Sunog",hi:"आग"}
+};
+Object.keys(ICON_I18N_TL_HI).forEach(function(id){
+  if(!ICON_I18N[id]) ICON_I18N[id] = {};
+  ICON_I18N[id].tl = ICON_I18N_TL_HI[id].tl;
+  ICON_I18N[id].hi = ICON_I18N_TL_HI[id].hi;
+});
+/* Dutch (nl), Indonesian (id), Thai (th) and Nepali (ne) picture words.
+   Nepali is its own language, not Hindi, though both use Devanagari. */
+var ICON_I18N_EXTRA = {
+ yes:{nl:"Ja",id:"Ya",th:"ใช่",ne:"हो"}, no:{nl:"Nee",id:"Tidak",th:"ไม่ใช่",ne:"होइन"},
+ hello:{nl:"Hallo",id:"Halo",th:"สวัสดี",ne:"नमस्ते"},
+ thanks:{nl:"Dank je wel",id:"Terima kasih",th:"ขอบคุณ",ne:"धन्यवाद"},
+ sorry:{nl:"Excuseer mij",id:"Permisi",th:"ขอโทษ",ne:"माफ गर्नुहोस्"},
+ please:{nl:"Alstublieft",id:"Tolong",th:"กรุณา",ne:"कृपया"},
+ understand:{nl:"Ik begrijp het",id:"Saya mengerti",th:"เข้าใจแล้ว",ne:"बुझेँ"},
+ dontknow:{nl:"Ik begrijp het niet",id:"Saya tidak mengerti",th:"ไม่เข้าใจ",ne:"बुझिनँ"},
+ stop:{nl:"Stop alstublieft",id:"Berhenti tolong",th:"กรุณาหยุด",ne:"रोक्नुहोस्"},
+ wait:{nl:"Even wachten alstublieft",id:"Tunggu sebentar",th:"กรุณารอสักครู่",ne:"अलिकति पर्खनुहोस्"},
+ again:{nl:"Nog een keer alstublieft",id:"Tolong ulangi",th:"กรุณาพูดอีกครั้ง",ne:"फेरि भन्नुहोस्"},
+ slow:{nl:"Spreek langzaam alstublieft",id:"Tolong bicara perlahan",th:"กรุณาพูดช้า ๆ",ne:"बिस्तारै बोल्नुहोस्"},
+ write:{nl:"Schrijf het op alstublieft",id:"Tolong tuliskan",th:"กรุณาเขียนให้",ne:"लेखेर दिनुहोस्"},
+ ear:{nl:"Ik kan niet horen",id:"Saya tidak bisa mendengar",th:"ฉันไม่ได้ยิน",ne:"म सुन्न सक्दिनँ"},
+ sign:{nl:"Gebarentaal",id:"Bahasa isyarat",th:"ภาษามือ",ne:"साङ्केतिक भाषा"},
+ happy:{nl:"Ik ben blij",id:"Saya senang",th:"ฉันมีความสุข",ne:"म खुसी छु"},
+ troubled:{nl:"Ik heb een probleem",id:"Saya kesulitan",th:"ฉันมีปัญหา",ne:"म समस्यामा छु"},
+ tired:{nl:"Ik ben moe",id:"Saya lelah",th:"ฉันเหนื่อย",ne:"म थाकेको छु"},
+ food:{nl:"Eten",id:"Makanan",th:"อาหาร",ne:"खाना"},
+ rice:{nl:"Rijst / Onigiri",id:"Nasi / Onigiri",th:"ข้าว / โอนิกิริ",ne:"भात / ओनिगिरी"},
+ bread:{nl:"Brood",id:"Roti",th:"ขนมปัง",ne:"पाउरोटी"},
+ noodle:{nl:"Noedels / Ramen",id:"Mi / Ramen",th:"เส้น / ราเมน",ne:"चाउचाउ / रामेन"},
+ meat:{nl:"Vlees",id:"Daging",th:"เนื้อ",ne:"मासु"}, fish:{nl:"Vis",id:"Ikan",th:"ปลา",ne:"माछा"},
+ vegetable:{nl:"Groente",id:"Sayuran",th:"ผัก",ne:"तरकारी"}, fruit:{nl:"Fruit",id:"Buah",th:"ผลไม้",ne:"फलफूल"},
+ water:{nl:"Water",id:"Air",th:"น้ำ",ne:"पानी"}, drink:{nl:"Drankje",id:"Minuman",th:"เครื่องดื่ม",ne:"पेय"},
+ coffee:{nl:"Koffie",id:"Kopi",th:"กาแฟ",ne:"कफी"}, tea:{nl:"Thee",id:"Teh",th:"ชา",ne:"चिया"},
+ beer:{nl:"Alcohol / Bier",id:"Alkohol / Bir",th:"แอลกอฮอล์ / เบียร์",ne:"रक्सी / बियर"},
+ cake:{nl:"Zoetigheid / Taart",id:"Makanan manis / Kue",th:"ของหวาน / เค้ก",ne:"गुलियो / केक"},
+ spicy:{nl:"Pittig",id:"Pedas",th:"เผ็ด",ne:"पिरो"}, menu:{nl:"Menu",id:"Menu",th:"เมนู",ne:"मेनु"},
+ order:{nl:"Ik wil bestellen",id:"Saya mau pesan",th:"อยากสั่งอาหาร",ne:"अर्डर गर्न चाहन्छु"},
+ refill:{nl:"Bijvullen alstublieft",id:"Tambah lagi",th:"ขอเพิ่ม",ne:"थप दिनुहोस्"},
+ takeout:{nl:"Om mee te nemen",id:"Dibungkus",th:"กลับบ้าน",ne:"लिएर जाने"},
+ utensils:{nl:"Stokjes / Lepel alstublieft",id:"Sumpit / Sendok tolong",th:"ขอตะเกียบ / ช้อน",ne:"चपस्टिक / चम्चा दिनुहोस्"},
+ pay:{nl:"Betalen",id:"Bayar",th:"จ่ายเงิน",ne:"भुक्तानी"}, cash:{nl:"Contant",id:"Tunai",th:"เงินสด",ne:"नगद"},
+ card:{nl:"Kaart",id:"Kartu",th:"บัตร",ne:"कार्ड"},
+ price:{nl:"Hoeveel kost het?",id:"Berapa harganya?",th:"ราคาเท่าไหร่?",ne:"कति हो?"},
+ discount:{nl:"Korting / Uitverkoop",id:"Diskon / Sale",th:"ส่วนลด / เซล",ne:"छुट / सेल"},
+ receipt:{nl:"Bon",id:"Struk",th:"ใบเสร็จ",ne:"रसिद"},
+ bag:{nl:"Tas alstublieft",id:"Kantong tolong",th:"ขอถุง",ne:"झोला दिनुहोस्"},
+ nobag:{nl:"Geen tas nodig",id:"Tidak perlu kantong",th:"ไม่เอาถุง",ne:"झोला चाहिँदैन"},
+ fitting:{nl:"Paskamer",id:"Kamar pas",th:"ห้องลองเสื้อ",ne:"लुगा लगाएर हेर्ने कोठा"},
+ size:{nl:"Maat",id:"Ukuran",th:"ขนาด",ne:"आकार"}, reserve:{nl:"Reservering",id:"Reservasi",th:"จอง",ne:"आरक्षण"},
+ reception:{nl:"Receptie",id:"Resepsionis",th:"เคาน์เตอร์ต้อนรับ",ne:"रिसेप्सन"},
+ ticket:{nl:"Nummer / Ticket",id:"Nomor / Tiket",th:"บัตรคิว / ตั๋ว",ne:"नम्बर / टिकट"},
+ return:{nl:"Retour / Ruilen",id:"Pengembalian / Penukaran",th:"คืน / เปลี่ยนสินค้า",ne:"फिर्ता / साट्ने"},
+ gift:{nl:"Cadeau / Inpakken",id:"Hadiah / Bungkus",th:"ของขวัญ / ห่อ",ne:"उपहार / प्याकिङ"},
+ queue:{nl:"In de rij staan alstublieft",id:"Tolong antre",th:"กรุณาเข้าคิว",ne:"लाइनमा बस्नुहोस्"},
+ toilet:{nl:"Toilet",id:"Toilet",th:"ห้องน้ำ",ne:"शौचालय"},
+ entrance:{nl:"Ingang",id:"Pintu masuk",th:"ทางเข้า",ne:"प्रवेशद्वार"},
+ exit:{nl:"Uitgang",id:"Pintu keluar",th:"ทางออก",ne:"निस्कने बाटो"},
+ emergency:{nl:"Nooduitgang",id:"Pintu darurat",th:"ทางออกฉุกเฉิน",ne:"आपतकालीन निस्कने बाटो"},
+ elevator:{nl:"Lift",id:"Lift",th:"ลิฟต์",ne:"लिफ्ट"}, escalator:{nl:"Roltrap",id:"Eskalator",th:"บันไดเลื่อน",ne:"एस्केलेटर"},
+ stairs:{nl:"Trap",id:"Tangga",th:"บันได",ne:"भर्‍याङ"}, parking:{nl:"Parkeerplaats",id:"Tempat parkir",th:"ที่จอดรถ",ne:"पार्किङ"},
+ station:{nl:"Station / Trein",id:"Stasiun / Kereta",th:"สถานี / รถไฟ",ne:"स्टेसन / रेल"},
+ bus:{nl:"Bus",id:"Bus",th:"รถบัส",ne:"बस"}, car:{nl:"Auto / Taxi",id:"Mobil / Taksi",th:"รถยนต์ / แท็กซี่",ne:"गाडी / ट्याक्सी"},
+ bicycle:{nl:"Fiets",id:"Sepeda",th:"จักรยาน",ne:"साइकल"},
+ airplane:{nl:"Vliegtuig / Luchthaven",id:"Pesawat / Bandara",th:"เครื่องบิน / สนามบิน",ne:"हवाईजहाज / विमानस्थल"},
+ hotel:{nl:"Hotel",id:"Hotel",th:"โรงแรม",ne:"होटल"}, hospital:{nl:"Ziekenhuis",id:"Rumah sakit",th:"โรงพยาบาล",ne:"अस्पताल"},
+ pharmacy:{nl:"Apotheek",id:"Apotek",th:"ร้านยา",ne:"औषधि पसल"}, police:{nl:"Politie",id:"Polisi",th:"ตำรวจ",ne:"प्रहरी"},
+ bank:{nl:"Bank / Geldautomaat",id:"Bank / ATM",th:"ธนาคาร / ATM",ne:"बैंक / ATM"},
+ post:{nl:"Postkantoor / Brief",id:"Kantor pos / Surat",th:"ไปรษณีย์ / จดหมาย",ne:"हुलाक / चिठी"},
+ shop:{nl:"Winkel",id:"Toko",th:"ร้านค้า",ne:"पसल"}, pin:{nl:"Hier / Plaats",id:"Di sini / Tempat",th:"ที่นี่ / สถานที่",ne:"यहाँ / ठाउँ"},
+ seat:{nl:"Zitplaats",id:"Tempat duduk",th:"ที่นั่ง",ne:"सिट"}, wheelchair:{nl:"Rolstoel",id:"Kursi roda",th:"รถเข็น",ne:"ह्विलचेयर"},
+ info:{nl:"Informatie",id:"Informasi",th:"ข้อมูล",ne:"जानकारी"},
+ smoking:{nl:"Rookruimte",id:"Area merokok",th:"พื้นที่สูบบุหรี่",ne:"धूम्रपान क्षेत्र"},
+ nosmoking:{nl:"Niet roken",id:"Dilarang merokok",th:"ห้ามสูบบุหรี่",ne:"धूम्रपान निषेध"},
+ baby:{nl:"Baby / Borstvoedingsruimte",id:"Bayi / Ruang menyusui",th:"ทารก / ห้องให้นม",ne:"बच्चा / स्तनपान कोठा"},
+ left:{nl:"Links",id:"Kiri",th:"ซ้าย",ne:"बायाँ"}, right:{nl:"Rechts",id:"Kanan",th:"ขวา",ne:"दायाँ"},
+ straight:{nl:"Rechtdoor",id:"Lurus",th:"ตรงไป",ne:"सिधा"},
+ phone:{nl:"Telefoon",id:"Telepon",th:"โทรศัพท์",ne:"फोन"}, charge:{nl:"Opladen",id:"Mengisi daya",th:"ชาร์จ",ne:"चार्ज"},
+ wifi:{nl:"Wi-Fi",id:"Wi-Fi",th:"Wi-Fi",ne:"Wi-Fi"}, umbrella:{nl:"Paraplu",id:"Payung",th:"ร่ม",ne:"छाता"},
+ luggage:{nl:"Bagage",id:"Bagasi",th:"สัมภาระ",ne:"सामान"}, key:{nl:"Sleutel",id:"Kunci",th:"กุญแจ",ne:"साँचो"},
+ shower:{nl:"Bad / Douche",id:"Mandi / Shower",th:"อาบน้ำ / ฝักบัว",ne:"नुहाउने / सावर"},
+ clock:{nl:"Tijd / Hoe laat is het?",id:"Waktu / Jam berapa?",th:"เวลา / กี่โมง?",ne:"समय / कति बज्यो?"},
+ calendar:{nl:"Datum",id:"Tanggal",th:"วันที่",ne:"मिति"}, camera:{nl:"Foto",id:"Foto",th:"รูปภาพ",ne:"फोटो"},
+ glasses:{nl:"Bril",id:"Kacamata",th:"แว่นตา",ne:"चस्मा"},
+ hearingaid:{nl:"Hoortoestel",id:"Alat bantu dengar",th:"เครื่องช่วยฟัง",ne:"श्रवण यन्त्र"},
+ clothes:{nl:"Kleding",id:"Pakaian",th:"เสื้อผ้า",ne:"लुगा"}, shoes:{nl:"Schoenen",id:"Sepatu",th:"รองเท้า",ne:"जुत्ता"},
+ trash:{nl:"Prullenbak",id:"Tempat sampah",th:"ถังขยะ",ne:"फोहोर फाल्ने भाँडो"},
+ laundry:{nl:"Was",id:"Cuci pakaian",th:"ซักผ้า",ne:"लुगा धुने"},
+ bed:{nl:"Bed / Slapen",id:"Tempat tidur / Tidur",th:"เตียง / นอน",ne:"ओछ्यान / सुत्ने"},
+ home:{nl:"Thuis / Naar huis",id:"Rumah / Pulang",th:"บ้าน / กลับบ้าน",ne:"घर / घर जाने"},
+ help:{nl:"Help alstublieft",id:"Tolong bantu saya",th:"ช่วยด้วย",ne:"मद्दत गर्नुहोस्"},
+ pain:{nl:"Pijn",id:"Sakit",th:"เจ็บ",ne:"दुख्छ"}, headache:{nl:"Hoofdpijn",id:"Sakit kepala",th:"ปวดหัว",ne:"टाउको दुख्छ"},
+ stomach:{nl:"Buikpijn",id:"Sakit perut",th:"ปวดท้อง",ne:"पेट दुख्छ"},
+ tooth:{nl:"Kiespijn",id:"Sakit gigi",th:"ปวดฟัน",ne:"दाँत दुख्छ"},
+ fever:{nl:"Ik heb koorts",id:"Saya demam",th:"ฉันมีไข้",ne:"ज्वरो आएको छ"},
+ sick:{nl:"Ik voel me niet goed",id:"Saya tidak enak badan",th:"ฉันรู้สึกไม่สบาย",ne:"सन्चो छैन"},
+ dizzy:{nl:"Ik ben duizelig",id:"Saya pusing",th:"ฉันเวียนหัว",ne:"रिँगटा लाग्छ"},
+ cough:{nl:"Ik hoest",id:"Saya batuk",th:"ฉันไอ",ne:"खोकी लाग्छ"},
+ injury:{nl:"Ik ben gewond",id:"Saya terluka",th:"ฉันบาดเจ็บ",ne:"चोट लाग्यो"},
+ medicine:{nl:"Medicijn",id:"Obat",th:"ยา",ne:"औषधि"}, ambulance:{nl:"Ambulance",id:"Ambulans",th:"รถพยาบาล",ne:"एम्बुलेन्स"},
+ doctor:{nl:"Dokter / Consult",id:"Dokter / Konsultasi",th:"หมอ / ตรวจ",ne:"डाक्टर / जाँच"},
+ allergy:{nl:"Allergie",id:"Alergi",th:"ภูมิแพ้",ne:"एलर्जी"},
+ rest:{nl:"Ik wil rusten",id:"Saya ingin istirahat",th:"อยากพัก",ne:"आराम गर्न चाहन्छु"},
+ fire:{nl:"Brand",id:"Kebakaran",th:"ไฟไหม้",ne:"आगलागी"}
+};
+Object.keys(ICON_I18N_EXTRA).forEach(function(id){
+  if(!ICON_I18N[id]) ICON_I18N[id] = {};
+  ["nl","id","th","ne"].forEach(function(code){
+    ICON_I18N[id][code] = ICON_I18N_EXTRA[id][code];
+  });
+});
 function iconById(id){ for(var i=0;i<ICONS.length;i++) if(ICONS[i].id===id) return ICONS[i]; return null; }
 function iconLabel(ic, lang){
   if(lang === "ja") return ic.label;
   if(lang === "en") return ic.sub;
   return (ICON_I18N[ic.id] && ICON_I18N[ic.id][lang]) || ic.label;
 }
-function iconSub(ic, lang){
-  var label = iconLabel(ic, lang);
-  var sub = lang === "ja" ? ic.sub : ic.label;
+function iconSub(ic, boardLang, makerLang){
+  var label = iconLabel(ic, boardLang);
+  var sub;
+  if(makerLang && makerLang !== boardLang) sub = iconLabel(ic, makerLang);
+  else sub = boardLang === "ja" ? ic.sub : ic.label;
   return sub === label ? "" : sub;
 }
-function iconSvg(icon, color){
-  return '<svg viewBox="0 0 24 24" fill="none" stroke="'+(color||"currentColor")+
-    '" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icon.p+'</svg>';
+function isDefaultCellWord(ic, cell){
+  var codes = Object.keys(LANGS);
+  var labelOk = codes.some(function(c){ return iconLabel(ic, c) === (cell.label || ""); });
+  var subOk = !(cell.sub || "") || cell.sub === ic.sub ||
+    codes.some(function(c){ return iconLabel(ic, c) === cell.sub; });
+  return labelOk && subOk;
+}
+/* One bold white silhouette on a solid tile, like a station sign.
+   `bg` is the tile colour: negative details (class n / nl) show it. */
+function pictoMarkup(icon, color, bg, extra){
+  return '<svg viewBox="0 0 24 24" ' + (extra || "") +
+    ' style="color:' + color + ';--picto-bg:' + bg + '" fill="currentColor" aria-hidden="true">' +
+    (extra ? '<style>.l,.m,.xl,.nl,.xln{fill:none;stroke-linecap:round;stroke-linejoin:round}' +
+    '.l{stroke:currentColor;stroke-width:2.7}.m{stroke:currentColor;stroke-width:2}' +
+    '.xl{stroke:currentColor;stroke-width:3.5}.nl{stroke:var(--picto-bg)}' +
+    '.xln{stroke:var(--picto-bg);stroke-width:4.8}.n{fill:var(--picto-bg)}</style>' : '') +
+    icon.p + '</svg>';
+}
+function iconSvg(icon, color, bg){
+  return pictoMarkup(icon, color || "#ffffff", bg || "var(--accent)");
 }
 /* neutral badge for every user: a speech bubble, not an ear */
 var BADGE_ICON = {p:'<path d="M4 4.5h16V16H9.5L4 20Z"/>' +
-  '<circle cx="8.2" cy="10.2" r="1.35" fill="#ffffff" stroke="none"/>' +
-  '<circle cx="12" cy="10.2" r="1.35" fill="#ffffff" stroke="none"/>' +
-  '<circle cx="15.8" cy="10.2" r="1.35" fill="#ffffff" stroke="none"/>'};
+  '<circle class="n" cx="8.2" cy="10.2" r="1.35"/>' +
+  '<circle class="n" cx="12" cy="10.2" r="1.35"/>' +
+  '<circle class="n" cx="15.8" cy="10.2" r="1.35"/>'};
 
 /* ================= state ================= */
+/* Front and back are separate boards: each side keeps its own
+   language, title, message and cells. Size, koma count and colour
+   are shared, because they are the two faces of one sheet. */
+function makeSide(){
+  var cells = [];
+  for(var i=0;i<16;i++) cells.push(null);
+  return {lang:"ja", subLang:"ja", title:LANGS.ja.title, message:LANGS.ja.presets[0], cells:cells};
+}
 var state = {
-  sizeId:"a4p", count:6, themeId:"blue", labelScale:1, lang:"ja",
-  title:"指差しボード", message:PRESETS[0],
-  cells:[]
+  sizeId:"a4p", count:6, themeId:"blue", labelScale:1, side:0,
+  sides:[makeSide(), makeSide()]
 };
-for(var i=0;i<16;i++) state.cells.push(null);
+function curSide(){ return state.sides[state.side]; }
+function sideName(i){ return i === 0 ? "表" : "裏"; }
+function sideFilled(i){
+  var n = 0;
+  for(var k=0;k<state.count;k++) if(state.sides[i].cells[k]) n++;
+  return n;
+}
+/* the back counts as made once anything on it differs from a fresh board */
+function backUsed(){
+  var b = state.sides[1];
+  return sideFilled(1) > 0 || b.lang !== "ja" || b.subLang !== "ja" ||
+    b.title !== LANGS[b.lang].title || b.message !== LANGS[b.lang].presets[0];
+}
 function curSize(){ for(var i=0;i<SIZES.length;i++) if(SIZES[i].id===state.sizeId) return SIZES[i]; return SIZES[0]; }
 function curTheme(){ for(var i=0;i<THEMES.length;i++) if(THEMES[i].id===state.themeId) return THEMES[i]; return THEMES[0]; }
 function curCols(){ return COLS[curSize().orient][state.count]; }
@@ -1002,23 +1453,23 @@ function renderBoard(){
   var cellH = (boardH - headerCqw - 7.2 - 2.4 * (rows - 1)) / rows;
   board.style.setProperty("--header-cqw", headerCqw.toFixed(3));
   board.style.setProperty("--cell-h", Math.max(cellH, 4).toFixed(3));
-  var titleCqw = Math.min(headerCqw * 0.37, 74 / textUnits(state.title || LANGS[state.lang].title));
+  var titleCqw = Math.min(headerCqw * 0.37, 74 / textUnits(curSide().title || LANGS[curSide().lang].title));
   board.style.setProperty("--title-cqw", titleCqw.toFixed(3));
   var msgCqw = headerCqw * 0.215;
-  if(state.message && textUnits(state.message) * msgCqw > 68){
-    msgCqw = Math.min(headerCqw * 0.165, 136 / textUnits(state.message));
+  if(curSide().message && textUnits(curSide().message) * msgCqw > 68){
+    msgCqw = Math.min(headerCqw * 0.165, 136 / textUnits(curSide().message));
   }
   board.style.setProperty("--msg-cqw", msgCqw.toFixed(3));
-  document.getElementById("earBadge").innerHTML = iconSvg(BADGE_ICON, "#ffffff");
-  document.getElementById("boardTitle").textContent = state.title || LANGS[state.lang].title;
-  document.getElementById("boardMsg").textContent = state.message || "";
+  document.getElementById("earBadge").innerHTML = iconSvg(BADGE_ICON, "#ffffff", theme.accent);
+  document.getElementById("boardTitle").textContent = curSide().title || LANGS[curSide().lang].title;
+  document.getElementById("boardMsg").textContent = curSide().message || "";
 
   var grid = document.getElementById("boardGrid");
   grid.innerHTML = "";
   var filled = 0;
   for(var idx=0; idx<state.count; idx++){
     (function(idx){
-      var cell = state.cells[idx];
+      var cell = curSide().cells[idx];
       var btn = document.createElement("button");
       btn.type = "button";
       btn.className = "cell" + (cell ? "" : " empty");
@@ -1035,7 +1486,7 @@ function renderBoard(){
         html = '<span class="edit-pill">編集</span><span class="cell-main">';
         if(cell.type==="illust"){
           var ic = iconById(cell.iconId);
-          html += '<span class="icon-circle">'+(ic?iconSvg(ic):"")+'</span>';
+          html += '<span class="picto-tile">'+(ic?iconSvg(ic, "#ffffff", theme.accent):"")+'</span>';
         } else if(cell.type==="photo"){
           html += '<img class="photo '+(cell.fit||"cover")+'" src="'+cell.src+'" alt="" />';
         } else {
@@ -1057,8 +1508,8 @@ function renderBoard(){
         e.preventDefault(); btn.classList.remove("dragover");
         var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
         if(f) loadPhotoFile(f, function(src, img){
-          var prev = state.cells[idx];
-          state.cells[idx] = {type:"photo", src:src, img:img, fit:"cover",
+          var prev = curSide().cells[idx];
+          curSide().cells[idx] = {type:"photo", src:src, img:img, fit:"cover",
             label:(prev&&prev.label)||"", sub:(prev&&prev.sub)||""};
           renderBoard(); toast((idx+1)+"番目のコマに写真を入れました");
         });
@@ -1067,10 +1518,71 @@ function renderBoard(){
     })(idx);
   }
   document.getElementById("fillCount").textContent =
-    size.name + " ・ " + state.count + "コマ ・ 入力済み " + filled + "/" + state.count;
+    size.name + " ・ " + state.count + "コマ ・ " + sideName(state.side) +
+    "の入力済み " + filled + "/" + state.count;
   document.getElementById("previewTitle").textContent =
-    filled === 0 ? "できあがり（コマをタップして入れてください）" : "できあがり";
+    sideName(state.side) + "のできあがり" +
+    (filled === 0 ? "（コマをタップして入れてください）" : "");
+  renderSideTabs();
 }
+
+/* ================= front / back ================= */
+var copyArmed = false, copyTimer = null;
+function renderSideTabs(){
+  var g = document.getElementById("sideTabs"); g.innerHTML = "";
+  [0,1].forEach(function(i){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "side-tab";
+    b.setAttribute("aria-pressed", String(i === state.side));
+    b.setAttribute("aria-label", sideName(i) + "を作る");
+    var sd = state.sides[i];
+    b.innerHTML = "<b>" + sideName(i) + "</b><span>" +
+      LANGS[sd.lang].name +
+      (sd.subLang !== sd.lang ? "／" + LANGS[sd.subLang].name : "") +
+      " ・ 入力済み " + sideFilled(i) + "/" + state.count + "</span>";
+    b.addEventListener("click", function(){ switchSide(i); });
+    g.appendChild(b);
+  });
+  var copyBtn = document.getElementById("copySideBtn");
+  if(!copyArmed){
+    copyBtn.textContent = sideName(state.side) + "を" + sideName(1 - state.side) + "へコピー";
+  }
+  if(!resetArmed){
+    document.getElementById("resetBtn").textContent =
+      sideName(state.side) + "のコマを全部空にする";
+  }
+}
+function switchSide(i){
+  if(i === state.side) return;
+  state.side = i;
+  copyArmed = false;
+  document.getElementById("copySideBtn").classList.remove("armed");
+  document.getElementById("titleInput").value = curSide().title;
+  document.getElementById("titleInput").value = curSide().title;
+document.getElementById("msgInput").value = curSide().message;
+  renderLangs(); renderPresets(); renderBoard();
+  toast(sideName(i) + "を作っています");
+}
+document.getElementById("copySideBtn").addEventListener("click", function(){
+  var btn = this, from = state.side, to = 1 - state.side;
+  var targetUsed = to === 1 ? backUsed() : sideFilled(0) > 0;
+  if(targetUsed && !copyArmed){
+    copyArmed = true; btn.classList.add("armed");
+    btn.textContent = sideName(to) + "は上書きされます。もう一度押してください";
+    copyTimer = setTimeout(function(){
+      copyArmed = false; btn.classList.remove("armed"); renderSideTabs();
+    }, 4000);
+    return;
+  }
+  clearTimeout(copyTimer); copyArmed = false; btn.classList.remove("armed");
+  var src = state.sides[from];
+  state.sides[to] = {
+    lang: src.lang, subLang: src.subLang, title: src.title, message: src.message,
+    cells: src.cells.map(function(c){ return c ? Object.assign({}, c) : null; })
+  };
+  renderBoard();
+  toast(sideName(from) + "を" + sideName(to) + "へコピーしました");
+});
 
 /* ================= controls ================= */
 function renderSizes(){
@@ -1098,64 +1610,117 @@ function renderKoma(){
     g.appendChild(b);
   });
 }
-function renderLangs(){
-  var g = document.getElementById("langGrid"); g.innerHTML = "";
+function renderLangGrid(gridId, current, onPick){
+  var g = document.getElementById(gridId); g.innerHTML = "";
   Object.keys(LANGS).forEach(function(code){
     var l = LANGS[code];
     var b = document.createElement("button");
     b.type = "button"; b.className = "lang-btn";
-    b.setAttribute("aria-pressed", String(code===state.lang));
+    b.setAttribute("aria-pressed", String(code===current));
     b.innerHTML = "<b>" + esc(l.name) + "</b>" + (l.jaName ? "<span>" + esc(l.jaName) + "</span>" : "");
-    b.addEventListener("click", function(){ setLang(code); });
+    b.addEventListener("click", function(){ onPick(code); });
     g.appendChild(b);
   });
 }
-/* Switching language re-words the title, the chosen preset message and
-   any picture words that were left at their defaults; words the person
-   typed themselves stay as they are. */
-function setLang(code){
-  if(code === state.lang || !LANGS[code]) return;
+function renderLangs(){
+  document.getElementById("langSideLabel").textContent = sideName(state.side);
+  renderLangGrid("makerLangGrid", curSide().subLang, setMakerLang);
+  renderLangGrid("boardLangGrid", curSide().lang, setBoardLang);
+  applyMakerUI();
+}
+/* The maker's language words the choosing screens (categories, tabs,
+   confirm), so a maker who cannot read Japanese can still pick. */
+var CAT_I18N = {
+  "よく使う":{en:"Frequent",zh:"常用",ko:"자주 사용",vi:"Thường dùng",tl:"Madalas",hi:"अक्सर",nl:"Veelgebruikt",id:"Sering dipakai",th:"ใช้บ่อย",ne:"अक्सर"},
+  "すべて":{en:"All",zh:"全部",ko:"전체",vi:"Tất cả",tl:"Lahat",hi:"सभी",nl:"Alles",id:"Semua",th:"ทั้งหมด",ne:"सबै"},
+  "あいさつ":{en:"Greetings",zh:"问候",ko:"인사",vi:"Chào hỏi",tl:"Pagbati",hi:"अभिवादन",nl:"Groeten",id:"Salam",th:"ทักทาย",ne:"अभिवादन"},
+  "食べ物":{en:"Food",zh:"食物",ko:"음식",vi:"Thức ăn",tl:"Pagkain",hi:"खाना",nl:"Eten",id:"Makanan",th:"อาหาร",ne:"खाना"},
+  "お店":{en:"Shop",zh:"商店",ko:"가게",vi:"Cửa hàng",tl:"Tindahan",hi:"दुकान",nl:"Winkel",id:"Toko",th:"ร้านค้า",ne:"पसल"},
+  "場所":{en:"Places",zh:"地点",ko:"장소",vi:"Địa điểm",tl:"Lugar",hi:"जगह",nl:"Plaatsen",id:"Tempat",th:"สถานที่",ne:"ठाउँ"},
+  "くらし":{en:"Daily life",zh:"生活",ko:"생활",vi:"Đời sống",tl:"Pamumuhay",hi:"रोज़मर्रा",nl:"Dagelijks leven",id:"Kehidupan",th:"ชีวิตประจำวัน",ne:"दैनिक जीवन"},
+  "体調":{en:"Health",zh:"身体",ko:"건강",vi:"Sức khỏe",tl:"Kalusugan",hi:"स्वास्थ्य",nl:"Gezondheid",id:"Kesehatan",th:"สุขภาพ",ne:"स्वास्थ्य"}
+};
+var MAKER_UI = {
+  ja:{picto:"ピクトグラム",photo:"自分の写真",text:"文字だけ",search:"絵を探す（例：トイレ、水、お金、非常口）",confirm:"これを入れますか？",yes:"はい、入れる",no:"やめる（選び直す）"},
+  en:{picto:"Pictograms",photo:"Your photo",text:"Text only",search:"Search pictures (e.g. toilet, water)",confirm:"Use this one?",yes:"Yes, use it",no:"No, choose again"},
+  zh:{picto:"图标",photo:"自己的照片",text:"只有文字",search:"搜索图标（例：洗手间、水）",confirm:"要用这个吗？",yes:"是的，用这个",no:"不用，重新选"},
+  ko:{picto:"픽토그램",photo:"내 사진",text:"글자만",search:"그림 찾기 (예: 화장실, 물)",confirm:"이것을 넣을까요?",yes:"네, 넣기",no:"아니요, 다시 고르기"},
+  vi:{picto:"Hình tượng trưng",photo:"Ảnh của bạn",text:"Chỉ chữ",search:"Tìm hình (vd: nhà vệ sinh, nước)",confirm:"Dùng hình này?",yes:"Vâng, dùng",no:"Không, chọn lại"},
+  tl:{picto:"Pictogram",photo:"Larawan mo",text:"Teksto lang",search:"Maghanap ng larawan (hal. palikuran, tubig)",confirm:"Ito ba ang ilalagay?",yes:"Oo, ilagay",no:"Hindi, pumili ulit"},
+  hi:{picto:"पिक्टोग्राम",photo:"आपकी फ़ोटो",text:"केवल अक्षर",search:"चित्र खोजें (जैसे शौचालय, पानी)",confirm:"क्या यही लगाएँ?",yes:"हाँ, लगाएँ",no:"नहीं, फिर चुनें"},
+  nl:{picto:"Pictogrammen",photo:"Je foto",text:"Alleen tekst",search:"Zoek een plaatje (bijv. toilet, water)",confirm:"Deze gebruiken?",yes:"Ja, gebruik deze",no:"Nee, opnieuw kiezen"},
+  id:{picto:"Piktogram",photo:"Foto Anda",text:"Teks saja",search:"Cari gambar (mis. toilet, air)",confirm:"Pakai yang ini?",yes:"Ya, pakai",no:"Tidak, pilih lagi"},
+  th:{picto:"ภาพสัญลักษณ์",photo:"รูปของคุณ",text:"เฉพาะตัวอักษร",search:"ค้นหาภาพ (เช่น ห้องน้ำ น้ำ)",confirm:"ใช้ภาพนี้ไหม?",yes:"ใช่ ใช้ภาพนี้",no:"ไม่ เลือกใหม่"},
+  ne:{picto:"पिक्टोग्राम",photo:"तपाईंको फोटो",text:"केवल अक्षर",search:"चित्र खोज्नुहोस् (जस्तै शौचालय, पानी)",confirm:"के यही लगाउने?",yes:"हो, लगाउनुहोस्",no:"होइन, फेरि छान्नुहोस्"}
+};
+function makerUI(){ return MAKER_UI[curSide().subLang] || MAKER_UI.ja; }
+function applyMakerUI(){
+  var ui = makerUI();
+  document.querySelectorAll(".tabs button").forEach(function(b){
+    var tab = b.getAttribute("data-tab");
+    b.textContent = tab === "illust" ? ui.picto : tab === "photo" ? ui.photo : ui.text;
+  });
+  var search = document.getElementById("iconSearch");
+  search.placeholder = ui.search;
+  search.setAttribute("aria-label", ui.search);
+  document.getElementById("confirmYes").textContent = ui.yes;
+  document.getElementById("confirmNo").textContent = ui.no;
+}
+/* Switching the board language re-words the title, the chosen preset
+   message and any picture words left at their defaults; words typed
+   by hand stay as they are. The maker's language only re-words the
+   small line under each picture (and the choosing screens). */
+function setBoardLang(code){
+  if(code === curSide().lang || !LANGS[code]) return;
   var codes = Object.keys(LANGS);
-  var titleIsDefault = codes.some(function(c){ return LANGS[c].title === state.title; });
+  var titleIsDefault = codes.some(function(c){ return LANGS[c].title === curSide().title; });
   var presetIdx = -1;
   codes.forEach(function(c){
-    var i = LANGS[c].presets.indexOf(state.message);
+    var i = LANGS[c].presets.indexOf(curSide().message);
     if(i >= 0) presetIdx = i;
   });
-  state.lang = code;
+  curSide().lang = code;
   if(titleIsDefault){
-    state.title = LANGS[code].title;
-    document.getElementById("titleInput").value = state.title;
+    curSide().title = LANGS[code].title;
+    document.getElementById("titleInput").value = curSide().title;
   }
   if(presetIdx >= 0){
-    state.message = LANGS[code].presets[presetIdx];
-    document.getElementById("msgInput").value = state.message;
+    curSide().message = LANGS[code].presets[presetIdx];
+    document.getElementById("msgInput").value = curSide().message;
   }
-  state.cells.forEach(function(cell){
+  curSide().cells.forEach(function(cell){
     if(!cell || cell.type !== "illust") return;
     var ic = iconById(cell.iconId);
-    if(!ic) return;
-    var isDefault = codes.some(function(c){
-      return iconLabel(ic, c) === (cell.label || "") &&
-        (iconSub(ic, c) === (cell.sub || "") || !(cell.sub || ""));
-    });
-    if(isDefault){
+    if(ic && isDefaultCellWord(ic, cell)){
       cell.label = iconLabel(ic, code);
-      cell.sub = iconSub(ic, code);
+      cell.sub = iconSub(ic, code, curSide().subLang);
     }
   });
   renderLangs(); renderPresets(); renderBoard(); renderIconGrid();
-  toast("ボードのことばを「" + LANGS[code].name + "」にしました");
+  toast(sideName(state.side) + "のボードのことばを「" + LANGS[code].name + "」にしました");
+}
+function setMakerLang(code){
+  if(code === curSide().subLang || !LANGS[code]) return;
+  curSide().subLang = code;
+  curSide().cells.forEach(function(cell){
+    if(!cell || cell.type !== "illust") return;
+    var ic = iconById(cell.iconId);
+    if(ic && isDefaultCellWord(ic, cell)){
+      cell.sub = iconSub(ic, curSide().lang, code);
+    }
+  });
+  renderLangs(); renderBoard(); renderCats(); renderIconGrid();
+  toast("作る人のことばを「" + LANGS[code].name + "」にしました");
 }
 function renderPresets(){
   var g = document.getElementById("presetList"); g.innerHTML = "";
-  LANGS[state.lang].presets.forEach(function(p){
+  LANGS[curSide().lang].presets.forEach(function(p){
     var b = document.createElement("button");
     b.type = "button"; b.className = "preset-btn";
-    b.setAttribute("aria-pressed", String(p===state.message));
+    b.setAttribute("aria-pressed", String(p===curSide().message));
     b.textContent = p;
     b.addEventListener("click", function(){
-      state.message = p;
+      curSide().message = p;
       document.getElementById("msgInput").value = p;
       renderPresets(); renderBoard();
     });
@@ -1175,10 +1740,10 @@ function renderSwatches(){
   });
 }
 document.getElementById("titleInput").addEventListener("input", function(e){
-  state.title = e.target.value; renderBoard();
+  curSide().title = e.target.value; renderBoard();
 });
 document.getElementById("msgInput").addEventListener("input", function(e){
-  state.message = e.target.value; renderPresets(); renderBoard();
+  curSide().message = e.target.value; renderPresets(); renderBoard();
 });
 document.getElementById("labelSeg").addEventListener("click", function(e){
   var b = e.target.closest("button"); if(!b) return;
@@ -1193,24 +1758,23 @@ document.getElementById("resetBtn").addEventListener("click", function(){
   var btn = this;
   if(!resetArmed){
     resetArmed = true; btn.classList.add("armed");
-    btn.textContent = "本当に全部空にしますか？ もう一度押してください";
+    btn.textContent = sideName(state.side) + "を本当に全部空にしますか？ もう一度押してください";
     resetTimer = setTimeout(function(){
-      resetArmed = false; btn.classList.remove("armed");
-      btn.textContent = "コマを全部空にする";
+      resetArmed = false; btn.classList.remove("armed"); renderSideTabs();
     }, 4000);
     return;
   }
   clearTimeout(resetTimer); resetArmed = false;
-  btn.classList.remove("armed"); btn.textContent = "コマを全部空にする";
-  for(var i=0;i<16;i++) state.cells[i] = null;
-  renderBoard(); toast("コマを全部空にしました");
+  btn.classList.remove("armed");
+  for(var i=0;i<16;i++) curSide().cells[i] = null;
+  renderBoard(); toast(sideName(state.side) + "のコマを全部空にしました");
 });
 </script>
 
 <script>
 "use strict";
 /* ================= cell editor ================= */
-var editor = { index:0, tab:"illust", iconId:null, photoSrc:null, photoImg:null, fit:"cover", cat:"すべて",
+var editor = { index:0, tab:"illust", iconId:null, photoSrc:null, photoImg:null, fit:"cover", cat:"よく使う",
   pending:null, draft:null };
 
 function loadPhotoFile(file, done){
@@ -1241,11 +1805,19 @@ document.querySelector(".tabs").addEventListener("click", function(e){
   var b = e.target.closest("button"); if(b) setTab(b.getAttribute("data-tab"));
 });
 
+function catCount(c){
+  if(c === "すべて") return ICONS.length;
+  if(c === "よく使う") return FREQUENT.length;
+  return ICONS.filter(function(ic){ return ic.cat === c; }).length;
+}
 function renderCats(){
   var row = document.getElementById("catRow"); row.innerHTML = "";
   CATS.forEach(function(c){
     var b = document.createElement("button");
-    b.type = "button"; b.className = "cat-btn"; b.textContent = c;
+    b.type = "button"; b.className = "cat-btn";
+    var catName = (CAT_I18N[c] && CAT_I18N[c][curSide().subLang]) || c;
+    b.innerHTML = "<span>" + esc(catName) + "</span><small>" +
+      (catName !== c ? esc(c) + "・" : "") + catCount(c) + "種類</small>";
     b.setAttribute("aria-pressed", String(c===editor.cat));
     b.addEventListener("click", function(){ editor.cat = c; renderCats(); renderIconGrid(); });
     row.appendChild(b);
@@ -1255,14 +1827,21 @@ function renderIconGrid(){
   var q = (document.getElementById("iconSearch").value || "").trim();
   var grid = document.getElementById("iconGrid"); grid.innerHTML = "";
   var list = ICONS.filter(function(ic){
-    if(editor.cat !== "すべて" && ic.cat !== editor.cat) return false;
+    if(editor.cat === "よく使う" && FREQUENT.indexOf(ic.id) === -1) return false;
+    if(editor.cat !== "すべて" && editor.cat !== "よく使う" && ic.cat !== editor.cat) return false;
     if(q){
-      var words = ic.label + ic.sub + ic.cat +
+      var words = ic.label + ic.sub + ic.cat + (ic.kw || "") +
         Object.keys(LANGS).map(function(c){ return iconLabel(ic, c); }).join("");
       if(words.toLowerCase().indexOf(q.toLowerCase()) === -1) return false;
     }
     return true;
   });
+  if(editor.cat === "よく使う" && !q){
+    list.sort(function(a, b){ return FREQUENT.indexOf(a.id) - FREQUENT.indexOf(b.id); });
+  }
+  document.getElementById("iconCount").textContent =
+    (q ? "「" + q + "」で探した結果：" : editor.cat + "：") + list.length + "種類" +
+    "（全部で" + ICONS.length + "種類あります）";
   if(list.length === 0){
     grid.innerHTML = '<div class="icon-empty">見つかりませんでした。別の言葉で探してみてください。</div>';
     return;
@@ -1271,10 +1850,11 @@ function renderIconGrid(){
     var b = document.createElement("button");
     b.type = "button"; b.className = "icon-btn";
     b.setAttribute("aria-pressed", String(ic.id===editor.iconId));
-    var mainLabel = iconLabel(ic, state.lang);
-    b.setAttribute("aria-label", mainLabel + (state.lang !== "ja" && ic.label !== mainLabel ? "（" + ic.label + "）" : ""));
-    b.innerHTML = iconSvg(ic) + "<span>" + esc(mainLabel) + "</span>" +
-      (state.lang !== "ja" && ic.label !== mainLabel ? "<small>" + esc(ic.label) + "</small>" : "");
+    var mainLabel = iconLabel(ic, curSide().subLang);
+    var boardLabel = iconLabel(ic, curSide().lang);
+    b.setAttribute("aria-label", mainLabel + (boardLabel !== mainLabel ? "（" + boardLabel + "）" : ""));
+    b.innerHTML = '<span class="picto-tile">' + iconSvg(ic) + '</span><span>' + esc(mainLabel) + "</span>" +
+      (boardLabel !== mainLabel ? "<small>" + esc(boardLabel) + "</small>" : "");
     b.addEventListener("click", function(){
       editor.iconId = ic.id;
       renderIconGrid();
@@ -1312,9 +1892,12 @@ fileInput.addEventListener("change", function(){
 
 function openEditor(idx){
   editor.index = idx;
-  var cell = state.cells[idx];
+  var cell = curSide().cells[idx];
   document.getElementById("editorTitle").textContent =
-    (idx+1) + "番目のコマ" + (cell ? "を変える" : "に入れる");
+    sideName(state.side) + "・" + (idx+1) + "番目のコマ" + (cell ? "を変える" : "に入れる");
+  document.getElementById("editorSub").textContent =
+    "非常口のマークみたいなシンプルな絵が全部で" + ICONS.length +
+    "種類あります。入れたい絵をタップしてください。「これを入れますか？」と聞くので、「はい」を押すだけです。";
   editor.iconId = cell && cell.type==="illust" ? cell.iconId : null;
   editor.photoSrc = cell && cell.type==="photo" ? cell.src : null;
   editor.photoImg = cell && cell.type==="photo" ? cell.img : null;
@@ -1322,7 +1905,6 @@ function openEditor(idx){
   editor.pending = null; editor.draft = null;
   document.getElementById("bigTextInput").value = cell && cell.type==="text" ? (cell.bigText||"") : "";
   document.getElementById("iconSearch").value = "";
-  editor.cat = "すべて";
   if(editor.photoSrc){
     document.getElementById("photoPreviewImg").src = editor.photoSrc;
     document.getElementById("photoPreview").classList.add("show");
@@ -1353,15 +1935,17 @@ function pendingKey(p){
 }
 function openConfirm(pending){
   editor.pending = pending;
-  var cell = state.cells[editor.index];
-  var title = "これを入れますか？", preview = "", label = "", sub = "";
+  var cell = curSide().cells[editor.index];
+  var title = makerUI().confirm, preview = "", label = "", sub = "";
   if(pending.type === "illust"){
     var ic = iconById(pending.iconId);
-    preview = '<span class="icon-circle">' + iconSvg(ic) + '</span>' +
-      '<span class="preview-name">' + esc(iconLabel(ic, state.lang)) + '</span>';
+    preview = '<span class="picto-tile">' + iconSvg(ic) + '</span>' +
+      '<span class="preview-name">' + esc(iconLabel(ic, curSide().subLang)) +
+      (iconLabel(ic, curSide().lang) !== iconLabel(ic, curSide().subLang)
+        ? "（" + esc(iconLabel(ic, curSide().lang)) + "）" : "") + '</span>';
     if(cell && cell.type === "illust" && cell.iconId === ic.id){
       label = cell.label || ""; sub = cell.sub || "";
-    } else { label = iconLabel(ic, state.lang); sub = iconSub(ic, state.lang); }
+    } else { label = iconLabel(ic, curSide().lang); sub = iconSub(ic, curSide().lang, curSide().subLang); }
   } else if(pending.type === "photo"){
     title = "この写真を入れますか？";
     preview = '<img src="' + pending.src + '" alt="選んだ写真" />';
@@ -1379,7 +1963,8 @@ function openConfirm(pending){
   }
   document.getElementById("confirmTitle").textContent = title;
   document.getElementById("confirmSub").textContent =
-    (editor.index+1) + "番目のコマに入れます。下の言葉は、このまま変えても大丈夫です。";
+    sideName(state.side) + "の" + (editor.index+1) +
+    "番目のコマに入れます。下の言葉は、このまま変えても大丈夫です。";
   document.getElementById("confirmPreview").innerHTML = preview;
   document.getElementById("confirmFitField").hidden = pending.type !== "photo";
   setFit(editor.fit);
@@ -1417,10 +2002,10 @@ document.getElementById("confirmYes").addEventListener("click", function(){
   } else {
     cell = {type:"text", bigText:p.bigText, label:label, sub:sub};
   }
-  state.cells[editor.index] = cell;
+  curSide().cells[editor.index] = cell;
   editor.draft = null;
   closeConfirm(false); closeEditor(); renderBoard();
-  toast((editor.index+1)+"番目のコマに入れました");
+  toast(sideName(state.side) + "の" + (editor.index+1) + "番目のコマに入れました");
 });
 document.getElementById("photoUseBtn").addEventListener("click", function(){
   if(!editor.photoSrc){ toast("写真を選んでください"); return; }
@@ -1432,13 +2017,13 @@ document.getElementById("textUseBtn").addEventListener("click", function(){
   openConfirm({type:"text", bigText:big});
 });
 document.getElementById("editorClear").addEventListener("click", function(){
-  state.cells[editor.index] = null;
+  curSide().cells[editor.index] = null;
   closeEditor(); renderBoard(); toast("コマを空にしました");
 });
 function moveCell(dir){
   var i = editor.index, j = i + dir;
   if(j < 0 || j >= state.count) return;
-  var tmp = state.cells[i]; state.cells[i] = state.cells[j]; state.cells[j] = tmp;
+  var tmp = curSide().cells[i]; curSide().cells[i] = curSide().cells[j]; curSide().cells[j] = tmp;
   renderBoard(); openEditor(j);
   toast((j+1)+"番目のコマへ移動しました");
 }
@@ -1461,12 +2046,11 @@ document.addEventListener("keydown", function(e){
 "use strict";
 /* ================= export (image / PDF / share) ================= */
 var iconImgCache = {};
-function loadIconImage(icon, color){
-  var key = (icon.id||"badge") + "|" + color;
+function loadIconImage(icon, color, bg){
+  var key = (icon.id||"badge") + "|" + color + "|" + bg;
   if(iconImgCache[key]) return iconImgCache[key];
-  var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="800" height="800" ' +
-    'fill="none" stroke="'+color+'" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' +
-    icon.p + '</svg>';
+  var svg = pictoMarkup(icon, color, bg,
+    'xmlns="http://www.w3.org/2000/svg" width="800" height="800"');
   var url = URL.createObjectURL(new Blob([svg], {type:"image/svg+xml"}));
   var p = new Promise(function(resolve, reject){
     var img = new Image();
@@ -1515,23 +2099,25 @@ function rr(ctx, x, y, w, h, r){
 var FONT_MAIN = '"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif';
 var FONT_ROUND = '"Zen Maru Gothic","Noto Sans JP",sans-serif';
 
-function renderCanvas(){
+function renderCanvas(sideIdx){
+  var side = state.sides[sideIdx == null ? state.side : sideIdx];
   var size = curSize(), theme = curTheme(), cols = curCols();
-  var W = size.pxW || Math.round(size.mmW * 300 / 25.4);
-  var H = size.pxH || Math.round(size.mmH * 300 / 25.4);
+  var dpi = size.dpi || 300;
+  var W = size.pxW || Math.round(size.mmW * dpi / 25.4);
+  var H = size.pxH || Math.round(size.mmH * dpi / 25.4);
   var canvas = document.createElement("canvas");
   canvas.width = W; canvas.height = H;
   var ctx = canvas.getContext("2d");
 
   var iconJobs = [];
   for(var i=0;i<state.count;i++){
-    var c = state.cells[i];
+    var c = side.cells[i];
     if(c && c.type==="illust"){
       var ic = iconById(c.iconId);
-      if(ic) iconJobs.push(loadIconImage(ic, theme.dark));
+      if(ic) iconJobs.push(loadIconImage(ic, "#ffffff", theme.accent));
     }
   }
-  iconJobs.push(loadIconImage(BADGE_ICON, "#ffffff"));
+  iconJobs.push(loadIconImage(BADGE_ICON, "#ffffff", theme.accent));
   var fontsReady = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
 
   return Promise.all([fontsReady].concat(iconJobs)).then(function(results){
@@ -1539,7 +2125,7 @@ function renderCanvas(){
     var iconImgs = {};
     var k = 1;
     for(var i=0;i<state.count;i++){
-      var c = state.cells[i];
+      var c = side.cells[i];
       if(c && c.type==="illust" && iconById(c.iconId)){ iconImgs[i] = results[k++]; }
     }
 
@@ -1556,10 +2142,10 @@ function renderCanvas(){
     ctx.drawImage(earImg, badgeX-earS/2, badgeY-earS/2, earS, earS);
 
     ctx.fillStyle = "#ffffff"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    var titleFit = fitText(ctx, state.title || LANGS[state.lang].title, W*0.74, headerH*0.37, "900", FONT_ROUND, 1);
+    var titleFit = fitText(ctx, side.title || LANGS[side.lang].title, W*0.74, headerH*0.37, "900", FONT_ROUND, 1);
     var msgFit = null;
-    if(state.message){
-      msgFit = fitText(ctx, state.message, W*0.72, headerH*0.215, "700", FONT_MAIN, 2);
+    if(side.message){
+      msgFit = fitText(ctx, side.message, W*0.72, headerH*0.215, "700", FONT_MAIN, 2);
     }
     var headerGap = headerH*0.07;
     var titleLH = titleFit.size*1.2;
@@ -1600,7 +2186,7 @@ function renderCanvas(){
       var col = idx % cols, row = Math.floor(idx/cols);
       var x = pad + col*(cellW+gap);
       var y0 = headerH + pad + row*(cellH+gap);
-      var cell = state.cells[idx];
+      var cell = side.cells[idx];
 
       ctx.fillStyle = "#ffffff";
       rr(ctx, x, y0, cellW, cellH, radius); ctx.fill();
@@ -1623,11 +2209,11 @@ function renderCanvas(){
             ctx.drawImage(cell.img, x+(cellW-iw*sc2)/2, y0+(mainH-ih*sc2)/2, iw*sc2, ih*sc2);
           }
         } else if(cell.type==="illust" && iconImgs[idx]){
-          var cr = Math.min(cellW, mainH)*0.315;
+          var tile = Math.min(cellW, mainH)*0.74;
           var cx = x+cellW/2, cy = y0+mainH/2;
-          ctx.fillStyle = theme.tint;
-          ctx.beginPath(); ctx.arc(cx, cy, cr, 0, Math.PI*2); ctx.fill();
-          var is = cr*1.3;
+          ctx.fillStyle = theme.accent;
+          rr(ctx, cx-tile/2, cy-tile/2, tile, tile, tile*0.18); ctx.fill();
+          var is = tile*0.84;
           ctx.drawImage(iconImgs[idx], cx-is/2, cy-is/2, is, is);
         } else if(cell.type==="text"){
           var tf = fitText(ctx, cell.bigText||"", cellW*0.86,
@@ -1671,19 +2257,19 @@ function renderCanvas(){
   });
 }
 
-function filledCount(){
-  var n = 0;
-  for(var i=0;i<state.count;i++) if(state.cells[i]) n++;
-  return n;
+function filledCount(sideIdx){
+  return sideFilled(sideIdx == null ? state.side : sideIdx);
 }
 /* Empty cells are fine to export: they come out blank for handwriting. */
-function emptyNote(){
-  return filledCount() === 0
-    ? "コマはまだ空なので、白紙のボードとして出しています。印刷して手書きで書き足せます。"
+function emptyNote(sideIdx){
+  var i = sideIdx == null ? state.side : sideIdx;
+  return sideFilled(i) === 0
+    ? sideName(i) + "のコマはまだ空なので、白紙のボードとして出しています。印刷して手書きで書き足せます。"
     : "";
 }
-function fileName(ext){
-  return "指差しボード_" + curSize().name.replace(/\s+/g,"") + "." + ext;
+function fileName(ext, sideIdx){
+  var sidePart = sideIdx == null ? "" : "_" + sideName(sideIdx);
+  return "指差しボード_" + curSize().name.replace(/\s+/g,"") + sidePart + "." + ext;
 }
 function downloadBlob(blob, name){
   var url = URL.createObjectURL(blob);
@@ -1719,7 +2305,7 @@ function showSaveSheet(opts){
   saveState.name = opts.name;
   saveState.previewUrl = opts.previewUrl;
   document.getElementById("saveTitle").textContent = opts.title;
-  document.getElementById("saveSub").textContent = emptyNote();
+  document.getElementById("saveSub").textContent = opts.note || "";
   document.getElementById("savePreviewImg").src = opts.previewUrl;
   var shareable = canShareFile(opts.blob, opts.name);
   document.getElementById("saveHint").innerHTML = opts.kind === "pdf"
@@ -1764,71 +2350,86 @@ document.getElementById("savePrimaryBtn").addEventListener("click", function(){
 function makeImage(title){
   setBusy(true);
   toast("画像を作っています…");
-  return renderCanvas().then(function(canvas){
+  var sideIdx = state.side;
+  return renderCanvas(sideIdx).then(function(canvas){
     return canvasToBlob(canvas, "image/png");
   }).then(function(blob){
     if(!blob) throw new Error("no blob");
     showSaveSheet({
-      kind:"png", title:title, blob:blob, name:fileName("png"),
+      kind:"png", title:title, blob:blob, name:fileName("png", sideIdx),
+      note:emptyNote(sideIdx) ||
+        (backUsed() ? "これは" + sideName(sideIdx) + "の画像です。もう片面は、" +
+          sideName(1-sideIdx) + "に切り替えてから保存してください。PDFなら表・裏が2ページで出ます。" : ""),
       previewUrl:URL.createObjectURL(blob)
     });
   }).catch(function(){ toast("作れませんでした。もう一度お試しください"); })
   .then(function(){ setBusy(false); });
 }
 document.getElementById("btnPng").addEventListener("click", function(){
-  makeImage("画像ができました");
+  makeImage(sideName(state.side) + "の画像ができました");
 });
 
-/* minimal PDF with one JPEG page, exact paper size */
-function buildPdfBlob(canvas){
+/* minimal PDF, one JPEG page per side, exact paper size.
+   With a back side made, page 1 is the front and page 2 the back,
+   so a duplex printer puts them on one sheet. */
+function buildPdfBlob(canvases){
   var size = curSize();
   var pageW = size.mmW*72/25.4, pageH = size.mmH*72/25.4;
-  var dataUrl = canvas.toDataURL("image/jpeg", 0.92);
-  var b64 = dataUrl.split(",")[1];
-  var bin = atob(b64);
-  var jpeg = new Uint8Array(bin.length);
-  for(var i=0;i<bin.length;i++) jpeg[i] = bin.charCodeAt(i);
-
   var enc = new TextEncoder();
   var parts = [], offsets = [], len = 0;
   function push(bytes){ parts.push(bytes); len += bytes.length; }
-  function pushStr(s){ push(enc.encode(s)); }
+  function pushStr(str){ push(enc.encode(str)); }
   function obj(n, body){
     offsets[n] = len;
-    pushStr(n + " 0 obj\n"); 
+    pushStr(n + " 0 obj\n");
     if(typeof body === "string") pushStr(body); else body();
     pushStr("\nendobj\n");
   }
+  var kids = canvases.map(function(_, i){ return (3 + i*3) + " 0 R"; }).join(" ");
   pushStr("%PDF-1.4\n%\xE2\xE3\xCF\xD3\n");
   obj(1, "<< /Type /Catalog /Pages 2 0 R >>");
-  obj(2, "<< /Type /Pages /Kids [3 0 R] /Count 1 >>");
-  obj(3, "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + pageW.toFixed(2) + " " + pageH.toFixed(2) +
-         "] /Resources << /XObject << /Im0 5 0 R >> >> /Contents 4 0 R >>");
-  var content = "q " + pageW.toFixed(2) + " 0 0 " + pageH.toFixed(2) + " 0 0 cm /Im0 Do Q";
-  obj(4, "<< /Length " + content.length + " >>\nstream\n" + content + "\nendstream");
-  obj(5, function(){
-    pushStr("<< /Type /XObject /Subtype /Image /Width " + canvas.width + " /Height " + canvas.height +
-      " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + jpeg.length + " >>\nstream\n");
-    push(jpeg);
-    pushStr("\nendstream");
+  obj(2, "<< /Type /Pages /Kids [" + kids + "] /Count " + canvases.length + " >>");
+  canvases.forEach(function(canvas, i){
+    var pageObj = 3 + i*3, contentObj = 4 + i*3, imageObj = 5 + i*3;
+    var dataUrl = canvas.toDataURL("image/jpeg", 0.92);
+    var bin = atob(dataUrl.split(",")[1]);
+    var jpeg = new Uint8Array(bin.length);
+    for(var j=0;j<bin.length;j++) jpeg[j] = bin.charCodeAt(j);
+    obj(pageObj, "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + pageW.toFixed(2) + " " + pageH.toFixed(2) +
+      "] /Resources << /XObject << /Im0 " + imageObj + " 0 R >> >> /Contents " + contentObj + " 0 R >>");
+    var content = "q " + pageW.toFixed(2) + " 0 0 " + pageH.toFixed(2) + " 0 0 cm /Im0 Do Q";
+    obj(contentObj, "<< /Length " + content.length + " >>\nstream\n" + content + "\nendstream");
+    obj(imageObj, function(){
+      pushStr("<< /Type /XObject /Subtype /Image /Width " + canvas.width + " /Height " + canvas.height +
+        " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + jpeg.length + " >>\nstream\n");
+      push(jpeg);
+      pushStr("\nendstream");
+    });
   });
+  var total = 2 + canvases.length*3;
   var xrefPos = len;
-  var xref = "xref\n0 6\n0000000000 65535 f \n";
-  for(var n=1;n<=5;n++){
+  var xref = "xref\n0 " + (total+1) + "\n0000000000 65535 f \n";
+  for(var n=1;n<=total;n++){
     xref += ("0000000000" + offsets[n]).slice(-10) + " 00000 n \n";
   }
-  xref += "trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n" + xrefPos + "\n%%EOF";
+  xref += "trailer\n<< /Size " + (total+1) + " /Root 1 0 R >>\nstartxref\n" + xrefPos + "\n%%EOF";
   pushStr(xref);
   return new Blob(parts, {type:"application/pdf"});
 }
 function savePdf(){
   setBusy(true);
   toast("PDFを作っています…");
-  return renderCanvas().then(function(canvas){
-    var pdfBlob = buildPdfBlob(canvas);
-    return canvasToBlob(canvas, "image/jpeg", 0.85).then(function(previewBlob){
+  var jobs = backUsed() ? [renderCanvas(0), renderCanvas(1)] : [renderCanvas(0)];
+  return Promise.all(jobs).then(function(canvases){
+    var pdfBlob = buildPdfBlob(canvases);
+    return canvasToBlob(canvases[0], "image/jpeg", 0.85).then(function(previewBlob){
       showSaveSheet({
-        kind:"pdf", title:"PDFができました", blob:pdfBlob, name:fileName("pdf"),
+        kind:"pdf",
+        title: canvases.length > 1 ? "表・裏2ページのPDFができました" : "PDFができました",
+        blob:pdfBlob, name:fileName("pdf"),
+        note: canvases.length > 1
+          ? "1ページ目が表、2ページ目が裏です。プリンターの両面印刷で1枚にできます。"
+          : emptyNote(0),
         previewUrl:URL.createObjectURL(previewBlob)
       });
       return true;
@@ -1841,7 +2442,7 @@ function savePdf(){
 document.getElementById("btnPdf").addEventListener("click", savePdf);
 
 document.getElementById("btnShare").addEventListener("click", function(){
-  makeImage("共有する画像ができました");
+  makeImage("共有する" + sideName(state.side) + "の画像ができました");
 });
 
 /* print help */
@@ -1869,7 +2470,7 @@ var pageStyle = document.createElement("style");
 document.head.appendChild(pageStyle);
 function updatePageStyle(){
   var map = {
-    a4p:"A4 portrait", a4l:"A4 landscape", a5p:"A5 portrait",
+    a3p:"A3 portrait", a3l:"A3 landscape", a4p:"A4 portrait", a4l:"A4 landscape", a5p:"A5 portrait",
     hagaki:"100mm 148mm", card:"91mm 55mm", phone:"A4 portrait"
   };
   pageStyle.textContent = "@media print{ @page{ size:" + (map[state.sizeId]||"A4 portrait") + "; margin:6mm; } }";
@@ -1879,7 +2480,7 @@ document.getElementById("sizeGrid").addEventListener("click", function(){
 });
 
 /* ================= init ================= */
-document.getElementById("msgInput").value = state.message;
+document.getElementById("msgInput").value = curSide().message;
 renderSizes();
 renderKoma();
 renderLangs();
