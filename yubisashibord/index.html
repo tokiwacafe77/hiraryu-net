@@ -165,6 +165,17 @@
     border-radius:13px;padding:11px 14px;min-height:48px;font-size:14.5px;line-height:1.55;font-weight:500;
   }
   .preset-btn[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);font-weight:700}
+  /* when the maker's and board's languages differ, the choice is read
+     in the maker's language first, with the words that will actually
+     appear on the board kept small underneath */
+  .preset-btn .preset-main{display:block}
+  .preset-btn .preset-board{
+    display:block;margin-top:3px;font-size:12.5px;font-weight:500;
+    color:var(--ink-2);line-height:1.5;
+  }
+  .field-translation{
+    margin:6px 2px 0;font-size:13px;line-height:1.6;color:var(--ink-2);
+  }
   .field{margin-top:12px}
   .field label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
   .field input[type="text"],.field textarea{
@@ -695,10 +706,12 @@
       <div class="field">
         <label for="titleInput" data-i18n="titleLabel">タイトル</label>
         <input type="text" id="titleInput" value="指差しボード" maxlength="24" />
+        <p class="field-translation" id="titleTranslation" hidden></p>
       </div>
       <div class="field">
         <label for="msgInput" data-i18n="msgLabel">メッセージ</label>
         <textarea id="msgInput" maxlength="80" rows="2"></textarea>
+        <p class="field-translation" id="msgTranslation" hidden></p>
       </div>
     </section>
 
@@ -1908,16 +1921,44 @@ function setMakerLang(code){
       cell.sub = iconSub(ic, curSide().lang, code);
     }
   });
-  renderLangs();
+  renderLangs(); renderPresets();
   toast(t("toastMakerLang", {name: LANGS[code].name}));
+}
+/* The preset choices and the title/message fields hold board-language
+   words, which the maker may not read. Show each choice in the maker's
+   language first (board words small underneath), and put the maker's
+   wording under the fields while they still hold a preset/default. */
+function renderFieldTranslations(){
+  var maker = LANGS[curSide().subLang];
+  var titleText = "", msgText = "";
+  Object.keys(LANGS).forEach(function(c){
+    if(LANGS[c].title === curSide().title) titleText = maker.title;
+    var i = LANGS[c].presets.indexOf(curSide().message);
+    if(i >= 0) msgText = maker.presets[i];
+  });
+  if(titleText === curSide().title) titleText = "";
+  if(msgText === curSide().message) msgText = "";
+  var titleEl = document.getElementById("titleTranslation");
+  titleEl.textContent = titleText ? t("makerLang") + ": " + titleText : "";
+  titleEl.hidden = !titleText;
+  var msgEl = document.getElementById("msgTranslation");
+  msgEl.textContent = msgText ? t("makerLang") + ": " + msgText : "";
+  msgEl.hidden = !msgText;
 }
 function renderPresets(){
   var g = document.getElementById("presetList"); g.innerHTML = "";
-  LANGS[curSide().lang].presets.forEach(function(p){
+  var makerPresets = LANGS[curSide().subLang].presets;
+  LANGS[curSide().lang].presets.forEach(function(p, i){
     var b = document.createElement("button");
     b.type = "button"; b.className = "preset-btn";
     b.setAttribute("aria-pressed", String(p===curSide().message));
-    b.textContent = p;
+    if(curSide().subLang !== curSide().lang){
+      b.innerHTML = '<span class="preset-main">' + esc(makerPresets[i]) + "</span>" +
+        '<span class="preset-board">' + esc(t("boardLang")) + ": " + esc(p) + "</span>";
+      b.setAttribute("aria-label", makerPresets[i] + " (" + p + ")");
+    } else {
+      b.textContent = p;
+    }
     b.addEventListener("click", function(){
       curSide().message = p;
       document.getElementById("msgInput").value = p;
@@ -1925,6 +1966,7 @@ function renderPresets(){
     });
     g.appendChild(b);
   });
+  renderFieldTranslations();
 }
 function renderSwatches(){
   var g = document.getElementById("swatches"); g.innerHTML = "";
@@ -1939,7 +1981,7 @@ function renderSwatches(){
   });
 }
 document.getElementById("titleInput").addEventListener("input", function(e){
-  curSide().title = e.target.value; renderBoard();
+  curSide().title = e.target.value; renderFieldTranslations(); renderBoard();
 });
 document.getElementById("msgInput").addEventListener("input", function(e){
   curSide().message = e.target.value; renderPresets(); renderBoard();
