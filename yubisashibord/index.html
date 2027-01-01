@@ -295,15 +295,22 @@
     background:rgba(255,255,255,.18);display:grid;place-items:center;
   }
   .board-head .ear-badge svg{width:66%;height:66%}
+  .board-head .side-no{
+    position:absolute;right:4cqw;top:50%;transform:translateY(-50%);
+    background:rgba(255,255,255,.94);color:var(--board-accent-dark);
+    font-family:"Zen Maru Gothic","Noto Sans JP",sans-serif;font-weight:900;
+    font-size:min(3.8cqw,calc(var(--header-cqw) * .24cqw));line-height:1;
+    padding:.9cqw 2cqw;border-radius:999px;white-space:nowrap;
+  }
   .board-title{
     font-family:"Zen Maru Gothic","Noto Sans JP",sans-serif;font-weight:900;
     font-size:calc(var(--title-cqw) * 1cqw);line-height:1.2;margin:0;
-    max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    max-width:100%;padding:0 12cqw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   }
   .board-msg{
     font-size:calc(var(--msg-cqw) * 1cqw);line-height:1.45;
     margin:calc(var(--header-cqw) * .07cqw) 0 0;font-weight:700;overflow-wrap:anywhere;
-    padding:0 12cqw;max-width:100%;
+    padding:0 13cqw;max-width:100%;
     display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
   }
   .board-msg:empty{display:none}
@@ -640,6 +647,7 @@
         <div class="board" id="board">
           <div class="board-head">
             <span class="ear-badge" id="earBadge" aria-hidden="true"></span>
+            <span class="side-no" id="sideNo">No.1</span>
             <p class="board-title" id="boardTitle">指差しボード</p>
             <p class="board-msg" id="boardMsg"></p>
           </div>
@@ -1505,7 +1513,7 @@ function renderBoard(){
   var cellH = (boardH - headerCqw - 7.2 - 2.4 * (rows - 1)) / rows;
   board.style.setProperty("--header-cqw", headerCqw.toFixed(3));
   board.style.setProperty("--cell-h", Math.max(cellH, 4).toFixed(3));
-  var titleCqw = Math.min(headerCqw * 0.37, 74 / textUnits(curSide().title || LANGS[curSide().lang].title));
+  var titleCqw = Math.min(headerCqw * 0.37, 68 / textUnits(curSide().title || LANGS[curSide().lang].title));
   board.style.setProperty("--title-cqw", titleCqw.toFixed(3));
   var msgCqw = headerCqw * 0.215;
   if(curSide().message && textUnits(curSide().message) * msgCqw > 68){
@@ -1513,6 +1521,7 @@ function renderBoard(){
   }
   board.style.setProperty("--msg-cqw", msgCqw.toFixed(3));
   document.getElementById("earBadge").innerHTML = iconSvg(BADGE_ICON, "#ffffff", theme.accent);
+  document.getElementById("sideNo").textContent = "No." + (state.side + 1);
   document.getElementById("boardTitle").textContent = curSide().title || LANGS[curSide().lang].title;
   document.getElementById("boardMsg").textContent = curSide().message || "";
 
@@ -2283,10 +2292,10 @@ function renderCanvas(sideIdx){
     ctx.drawImage(earImg, badgeX-earS/2, badgeY-earS/2, earS, earS);
 
     ctx.fillStyle = "#ffffff"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    var titleFit = fitText(ctx, side.title || LANGS[side.lang].title, W*0.74, headerH*0.37, "900", FONT_ROUND, 1);
+    var titleFit = fitText(ctx, side.title || LANGS[side.lang].title, W*0.68, headerH*0.37, "900", FONT_ROUND, 1);
     var msgFit = null;
     if(side.message){
-      msgFit = fitText(ctx, side.message, W*0.72, headerH*0.215, "700", FONT_MAIN, 2);
+      msgFit = fitText(ctx, side.message, W*0.68, headerH*0.215, "700", FONT_MAIN, 2);
     }
     var headerGap = headerH*0.07;
     var titleLH = titleFit.size*1.2;
@@ -2313,6 +2322,18 @@ function renderCanvas(sideIdx){
         ctx.fillText(line, W/2, my); my += msgLH;
       });
     }
+
+    /* side number pill, top-right of the header: No.1 front, No.2 back */
+    var noText = "No." + ((sideIdx == null ? state.side : sideIdx) + 1);
+    var noSize = Math.min(W*0.038, headerH*0.24);
+    ctx.font = "900 " + noSize + "px " + FONT_ROUND;
+    var noW = ctx.measureText(noText).width + W*0.04;
+    var noH = noSize + W*0.018;
+    var noX = W - W*0.04 - noW, noY = headerH/2 - noH/2;
+    ctx.fillStyle = "rgba(255,255,255,0.94)";
+    rr(ctx, noX, noY, noW, noH, noH/2); ctx.fill();
+    ctx.fillStyle = theme.dark; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText(noText, noX + noW/2, headerH/2 + noSize*0.04);
 
     /* grid */
     var pad = W*0.036, gap = W*0.024;
