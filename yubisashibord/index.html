@@ -279,6 +279,7 @@
     --header-cqw:17.7;--cell-h:30;--title-cqw:6.5;--msg-cqw:3.8;
     background:#fff;color:#16283c;border-radius:16px;overflow:hidden;
     box-shadow:var(--shadow);display:flex;flex-direction:column;width:100%;
+    position:relative;
     border:1px solid rgba(22,40,60,.14);
   }
   .board-head{
@@ -318,6 +319,12 @@
     flex:1;min-height:0;display:grid;gap:2.4cqw;padding:3.6cqw;
     grid-template-columns:repeat(var(--cols),1fr);
     grid-template-rows:repeat(var(--rows),minmax(0,1fr));
+  }
+  /* small credit in the bottom-right margin, below the cells */
+  .board-credit{
+    position:absolute;right:3.6cqw;bottom:.9cqw;z-index:3;
+    font-size:2.2cqw;line-height:1;font-weight:700;color:#8499b0;
+    letter-spacing:.04em;white-space:nowrap;pointer-events:none;
   }
   .cell{
     position:relative;border:2.5px solid #d7e1ec;border-radius:3.2cqw;background:#fff;
@@ -675,6 +682,7 @@
             <p class="board-msg" id="boardMsg"></p>
           </div>
           <div class="board-grid" id="boardGrid"></div>
+          <span class="board-credit">指差しボードツクール／平本龍之介 hiraryu.net</span>
         </div>
       </div>
       <p class="preview-note" data-i18n="previewNote">コマをタップすると、ピクトグラムや写真を入れられます。パソコンでは、写真をコマへドラッグしても入れられます。空のままのコマは白紙になるので、印刷してから手書きで書き足すこともできます。</p>
@@ -2457,6 +2465,13 @@ function renderCanvas(sideIdx){
       ctx.strokeStyle = "#d7e1ec"; ctx.lineWidth = borderW;
       rr(ctx, x+borderW/2, y0+borderW/2, cellW-borderW, cellH-borderW, radius); ctx.stroke();
     }
+
+    /* small credit in the bottom-right margin, below the cells */
+    ctx.fillStyle = "#8499b0";
+    ctx.font = "700 " + (W*0.022) + "px " + FONT_MAIN;
+    ctx.textAlign = "right"; ctx.textBaseline = "alphabetic";
+    ctx.fillText("指差しボードツクール／平本龍之介 hiraryu.net", W - pad, H - W*0.009);
+
     return canvas;
   });
 }
