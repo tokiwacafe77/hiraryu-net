@@ -1,0 +1,1892 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>指差しボード</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    color-scheme: light dark;
+    --bg:#eef3f8;
+    --surface:#ffffff;
+    --surface-2:#f4f8fc;
+    --ink:#16283c;
+    --ink-2:#51657c;
+    --line:#d8e2ec;
+    --accent:#2563eb;
+    --accent-dark:#1e40af;
+    --accent-soft:#e3edfd;
+    --warn:#b45309;
+    --shadow:0 18px 44px rgba(22,40,60,.16);
+    --bar-shadow:0 10px 34px rgba(22,40,60,.24);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d1622;
+      --surface:#16222f;
+      --surface-2:#1c2b3c;
+      --ink:#eef4fb;
+      --ink-2:#a9bccd;
+      --line:#2b3d50;
+      --accent:#5b93ff;
+      --accent-dark:#9dbdff;
+      --accent-soft:#21344d;
+      --shadow:0 18px 44px rgba(0,0,0,.45);
+      --bar-shadow:0 10px 34px rgba(0,0,0,.55);
+    }
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+    padding-bottom:calc(118px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    -webkit-text-size-adjust:100%;
+  }
+  button,input,textarea,select{font:inherit;color:inherit}
+  button{cursor:pointer}
+  button:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{
+    outline:3px solid var(--accent);outline-offset:2px;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:20px 16px 8px}
+
+  /* ---------- intro ---------- */
+  .intro{padding:10px 2px 18px}
+  .intro h1{
+    font-family:"Zen Maru Gothic","Noto Sans JP",sans-serif;
+    font-size:clamp(27px,5.4vw,44px);line-height:1.28;margin:0 0 10px;font-weight:900;
+    letter-spacing:.01em;
+  }
+  .intro h1 .hl{color:var(--accent);box-shadow:inset 0 -.32em 0 var(--accent-soft)}
+  .intro p{margin:0;color:var(--ink-2);font-size:15.5px;line-height:1.85;max-width:44em}
+  .intro p strong{color:var(--ink)}
+  .steps{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:18px;
+  }
+  .step{
+    background:var(--surface);border:1px solid var(--line);border-radius:14px;
+    padding:11px 12px;display:flex;gap:9px;align-items:flex-start;min-height:64px;
+  }
+  .step .n{
+    flex:0 0 auto;width:26px;height:26px;border-radius:50%;
+    background:var(--accent);color:#fff;font-weight:900;font-size:14px;
+    display:grid;place-items:center;margin-top:1px;
+  }
+  .step b{display:block;font-size:14px;line-height:1.35}
+  .step span{display:block;font-size:12px;color:var(--ink-2);line-height:1.45;margin-top:2px}
+  @media (max-width:720px){
+    .steps{grid-template-columns:1fr 1fr}
+    .step{min-height:0}
+  }
+
+  /* ---------- layout ---------- */
+  .layout{display:flex;flex-direction:column;gap:16px}
+  @media (min-width:960px){
+    .layout{
+      display:grid;grid-template-columns:392px minmax(0,1fr);
+      grid-template-areas:"size preview" "koma preview" "lang preview" "msg preview" "style preview" "reset preview";
+      align-items:start;column-gap:26px;
+    }
+    .sec-size{grid-area:size}.sec-koma{grid-area:koma}.sec-lang{grid-area:lang}.sec-msg{grid-area:msg}
+    .sec-style{grid-area:style}.sec-reset{grid-area:reset}
+    .preview-col{grid-area:preview;position:sticky;top:16px}
+  }
+  @media (max-width:959px){
+    .sec-size{order:1}.sec-koma{order:2}.sec-lang{order:3}.preview-col{order:4}
+    .sec-msg{order:5}.sec-style{order:6}.sec-reset{order:7}
+  }
+
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:20px;
+    padding:18px 18px 20px;
+  }
+  .card h2{
+    font-family:"Zen Maru Gothic","Noto Sans JP",sans-serif;
+    font-size:18px;margin:0 0 4px;font-weight:900;display:flex;align-items:center;gap:9px;
+  }
+  .card h2 .n{
+    width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;
+    font-size:14px;display:grid;place-items:center;flex:0 0 auto;
+    font-family:"Noto Sans JP",sans-serif;
+  }
+  .card .hint{margin:0 0 14px;color:var(--ink-2);font-size:13px;line-height:1.7}
+  .card .hint:last-child{margin-bottom:0}
+
+  /* size picker */
+  .size-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+  .size-btn{
+    border:2px solid var(--line);background:var(--surface-2);border-radius:14px;
+    padding:12px 6px 10px;min-height:96px;display:flex;flex-direction:column;
+    align-items:center;justify-content:flex-end;gap:7px;text-align:center;
+  }
+  .size-btn .shape{
+    border:2.5px solid var(--ink-2);border-radius:3px;background:var(--surface);
+    display:block;
+  }
+  .size-btn b{font-size:14px;line-height:1.25}
+  .size-btn span{font-size:11px;color:var(--ink-2);line-height:1.3}
+  .size-btn[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+  .size-btn[aria-pressed="true"] .shape{border-color:var(--accent)}
+
+  /* koma picker */
+  .koma-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+  .koma-btn{
+    border:2px solid var(--line);background:var(--surface-2);border-radius:13px;
+    min-height:58px;padding:6px 2px;display:flex;flex-direction:column;align-items:center;gap:1px;
+  }
+  .koma-btn b{font-size:19px;line-height:1.1}
+  .koma-btn span{font-size:10.5px;color:var(--ink-2)}
+  .koma-btn[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-dark)}
+  @media (max-width:420px){.koma-grid{grid-template-columns:repeat(4,1fr)}}
+
+  /* language picker */
+  .lang-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px}
+  .lang-btn{
+    border:2px solid var(--line);background:var(--surface-2);border-radius:13px;
+    min-height:58px;padding:8px 6px;display:flex;flex-direction:column;align-items:center;
+    justify-content:center;gap:1px;text-align:center;
+  }
+  .lang-btn b{font-size:16px;line-height:1.3}
+  .lang-btn span{font-size:11px;color:var(--ink-2)}
+  .lang-btn[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-dark)}
+
+  /* message */
+  .preset-list{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+  .preset-btn{
+    text-align:left;border:2px solid var(--line);background:var(--surface-2);
+    border-radius:13px;padding:11px 14px;min-height:48px;font-size:14.5px;line-height:1.55;font-weight:500;
+  }
+  .preset-btn[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);font-weight:700}
+  .field{margin-top:12px}
+  .field label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+  .field input[type="text"],.field textarea{
+    width:100%;border:2px solid var(--line);border-radius:12px;background:var(--surface);
+    padding:11px 13px;font-size:16px;line-height:1.55;min-height:48px;resize:vertical;
+  }
+  .field textarea{min-height:64px}
+
+  /* style */
+  .swatches{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+  .swatch{
+    display:flex;flex-direction:column;align-items:center;gap:5px;background:none;border:none;
+    padding:4px;min-width:52px;min-height:52px;font-size:12px;color:var(--ink-2);
+  }
+  .swatch .dot{
+    width:38px;height:38px;border-radius:50%;border:3px solid transparent;
+    box-shadow:inset 0 0 0 2px var(--surface);
+  }
+  .swatch[aria-pressed="true"]{color:var(--ink);font-weight:700}
+  .swatch[aria-pressed="true"] .dot{border-color:var(--ink)}
+  .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .seg button{
+    border:2px solid var(--line);background:var(--surface-2);border-radius:12px;
+    min-height:48px;font-weight:700;font-size:14.5px;padding:8px;
+  }
+  .seg button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-dark)}
+  .seg-label{font-size:13px;font-weight:700;margin:0 0 7px}
+
+  .reset-btn{
+    width:100%;border:2px solid var(--line);background:var(--surface);border-radius:13px;
+    min-height:50px;font-weight:700;font-size:14.5px;color:var(--ink-2);
+  }
+  .reset-btn.armed{border-color:#dc2626;color:#dc2626;background:rgba(220,38,38,.07)}
+
+  /* ---------- board preview ---------- */
+  .preview-head{
+    display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+    padding:2px 4px 10px;flex-wrap:wrap;
+  }
+  .preview-head b{font-size:15px}
+  .preview-head span{font-size:12.5px;color:var(--ink-2)}
+  .board-outer{container-type:inline-size}
+  .board{
+    --board-accent:#2563eb;--board-accent-dark:#1e40af;--board-tint:#e3edfd;
+    --cols:2;--rows:3;--label-scale:1;
+    --header-cqw:17.7;--cell-h:30;--title-cqw:6.5;--msg-cqw:3.8;
+    background:#fff;color:#16283c;border-radius:16px;overflow:hidden;
+    box-shadow:var(--shadow);display:flex;flex-direction:column;width:100%;
+    border:1px solid rgba(22,40,60,.14);
+  }
+  .board-head{
+    background:var(--board-accent);color:#fff;position:relative;
+    height:calc(var(--header-cqw) * 1cqw);flex:0 0 auto;overflow:hidden;
+    padding:0 4cqw;text-align:center;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+  }
+  .board-head .ear-badge{
+    position:absolute;left:4cqw;top:50%;transform:translateY(-50%);
+    width:min(11cqw,calc(var(--header-cqw) * .68cqw));
+    height:min(11cqw,calc(var(--header-cqw) * .68cqw));
+    max-width:74px;max-height:74px;border-radius:50%;
+    background:rgba(255,255,255,.18);display:grid;place-items:center;
+  }
+  .board-head .ear-badge svg{width:66%;height:66%}
+  .board-title{
+    font-family:"Zen Maru Gothic","Noto Sans JP",sans-serif;font-weight:900;
+    font-size:calc(var(--title-cqw) * 1cqw);line-height:1.2;margin:0;
+    max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .board-msg{
+    font-size:calc(var(--msg-cqw) * 1cqw);line-height:1.45;
+    margin:calc(var(--header-cqw) * .07cqw) 0 0;font-weight:700;overflow-wrap:anywhere;
+    padding:0 12cqw;max-width:100%;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  .board-msg:empty{display:none}
+  .board-grid{
+    flex:1;min-height:0;display:grid;gap:2.4cqw;padding:3.6cqw;
+    grid-template-columns:repeat(var(--cols),1fr);
+    grid-template-rows:repeat(var(--rows),minmax(0,1fr));
+  }
+  .cell{
+    position:relative;border:2.5px solid #d7e1ec;border-radius:3.2cqw;background:#fff;
+    padding:0;overflow:hidden;display:flex;flex-direction:column;min-height:0;min-width:0;
+    font-family:inherit;text-align:center;
+  }
+  .cell:active{transform:scale(.985)}
+  .cell.dragover{border-color:var(--board-accent);background:var(--board-tint)}
+  .cell .cell-main{
+    flex:1;display:flex;align-items:center;justify-content:center;min-height:0;width:100%;
+    padding:min(2cqw,calc(var(--cell-h) * .04cqw));position:relative;overflow:hidden;
+  }
+  .cell .icon-circle{
+    width:min(58%,17cqw,calc(var(--cell-h) * .46cqw));aspect-ratio:1;max-height:100%;
+    border-radius:50%;background:var(--board-tint);
+    display:grid;place-items:center;color:var(--board-accent-dark);flex:0 0 auto;
+  }
+  .cell .icon-circle svg{width:64%;height:64%}
+  .cell img.photo{position:absolute;inset:0;width:100%;height:100%}
+  .cell img.photo.cover{object-fit:cover}
+  .cell img.photo.contain{object-fit:contain;background:#f4f8fc}
+  .cell .big-text{
+    font-family:"Zen Maru Gothic","Noto Sans JP",sans-serif;font-weight:900;
+    color:#16283c;line-height:1.35;overflow-wrap:anywhere;padding:1cqw;
+    font-size:min(calc(13.5cqw / var(--cols)),calc(var(--cell-h) * .3cqw));
+  }
+  .cell .cell-label{
+    flex:0 0 auto;background:#fff;border-top:2px solid #e6edf5;
+    padding:min(1.7cqw,calc(var(--cell-h) * .04cqw)) 1.5cqw
+            min(1.9cqw,calc(var(--cell-h) * .045cqw));
+    width:100%;
+  }
+  .cell .cell-label b{
+    display:block;font-weight:900;line-height:1.3;overflow-wrap:anywhere;
+    font-size:min(calc(10.6cqw / var(--cols) * var(--label-scale)),
+                  calc(var(--cell-h) * .145cqw * var(--label-scale)));
+  }
+  .cell .cell-label span{
+    display:block;color:#5b7189;line-height:1.3;margin-top:min(.4cqw,calc(var(--cell-h) * .025cqw));overflow-wrap:anywhere;
+    font-size:min(calc(6.2cqw / var(--cols) * var(--label-scale)),
+                  calc(var(--cell-h) * .085cqw * var(--label-scale)));
+  }
+  .cell.empty{border-style:dashed;background:#fbfdff}
+  .cell .empty-inner{
+    color:#8aa2ba;display:flex;flex-direction:column;align-items:center;
+    gap:min(.6cqw,calc(var(--cell-h) * .04cqw));max-height:100%;
+  }
+  .cell .empty-inner .plus{
+    width:min(9.5cqw,calc(var(--cell-h) * .4cqw));
+    height:min(9.5cqw,calc(var(--cell-h) * .4cqw));
+    max-width:52px;max-height:52px;border-radius:50%;
+    border:2.5px dashed #b9cbdd;display:grid;place-items:center;
+    font-size:min(6cqw,calc(var(--cell-h) * .26cqw));
+    line-height:1;font-weight:400;color:#7d97b1;flex:0 0 auto;
+  }
+  .cell .empty-inner span{
+    font-size:min(calc(7.6cqw / var(--cols)),calc(var(--cell-h) * .13cqw));
+    font-weight:700;line-height:1.35;
+  }
+  .cell .cell-num{
+    position:absolute;top:min(1.6cqw,calc(var(--cell-h) * .08cqw));
+    left:min(1.6cqw,calc(var(--cell-h) * .08cqw));z-index:2;
+    background:#e8f0f8;color:#5b7189;border-radius:999px;
+    font-size:min(3cqw,calc(var(--cell-h) * .15cqw));
+    font-weight:700;padding:.5cqw 1.8cqw;line-height:1.3;
+  }
+  .cell .edit-pill{
+    position:absolute;top:min(1.6cqw,calc(var(--cell-h) * .08cqw));
+    right:min(1.6cqw,calc(var(--cell-h) * .08cqw));z-index:2;
+    background:rgba(22,40,60,.62);color:#fff;border-radius:999px;
+    font-size:min(2.9cqw,calc(var(--cell-h) * .14cqw));
+    font-weight:700;padding:.6cqw 2cqw;line-height:1.3;
+    opacity:0;transition:opacity .15s;
+  }
+  .cell:hover .edit-pill,.cell:focus-visible .edit-pill{opacity:1}
+  @media (hover:none){.cell .edit-pill{opacity:.85}}
+  .preview-note{font-size:12.5px;color:var(--ink-2);line-height:1.75;padding:11px 4px 0;margin:0}
+
+  /* usage */
+  .usage{margin-top:22px}
+  .usage h2{font-family:"Zen Maru Gothic","Noto Sans JP",sans-serif;font-size:19px;margin:0 0 12px;font-weight:900}
+  .usage-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  @media (max-width:760px){.usage-grid{grid-template-columns:1fr}}
+  .usage .card{padding:16px 18px}
+  .usage h3{margin:0 0 7px;font-size:15.5px}
+  .usage p{margin:0;color:var(--ink-2);font-size:13.5px;line-height:1.85}
+  .free-note{
+    margin-top:16px;text-align:center;color:var(--ink-2);font-size:13px;line-height:1.8;padding:0 8px;
+  }
+  .free-note b{color:var(--ink)}
+
+  /* ---------- export bar ---------- */
+  .export-bar{
+    position:fixed;left:50%;transform:translateX(-50%);z-index:40;
+    bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    width:min(700px,calc(100% - 20px));
+    background:var(--surface);border:1px solid var(--line);border-radius:20px;
+    box-shadow:var(--bar-shadow);padding:9px;
+    display:grid;grid-template-columns:1.35fr 1fr 1fr 1fr;gap:8px;
+  }
+  .export-bar button{
+    border:none;border-radius:14px;min-height:56px;padding:7px 4px;
+    background:var(--surface-2);color:var(--ink);font-weight:900;font-size:14.5px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  }
+  .export-bar button svg{width:21px;height:21px}
+  .export-bar button.primary{background:var(--accent);color:#fff}
+  .export-bar button:active{transform:scale(.97)}
+  .export-bar button:disabled{opacity:.55}
+
+  /* ---------- modal sheet ---------- */
+  .overlay{
+    position:fixed;inset:0;z-index:60;background:rgba(13,25,40,.55);
+    display:none;align-items:flex-end;justify-content:center;
+  }
+  .overlay.open{display:flex}
+  @media (min-width:720px){.overlay{align-items:center;padding:22px}}
+  .sheet{
+    background:var(--surface);width:min(680px,100%);max-height:94dvh;overflow-y:auto;
+    border-radius:24px 24px 0 0;padding:20px 20px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  }
+  @media (min-width:720px){.sheet{border-radius:24px}}
+  .sheet-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:4px}
+  .sheet-head h2{font-family:"Zen Maru Gothic","Noto Sans JP",sans-serif;font-size:20px;margin:0;font-weight:900}
+  .close-btn{
+    width:44px;height:44px;border-radius:50%;border:1px solid var(--line);
+    background:var(--surface-2);font-size:19px;line-height:1;flex:0 0 auto;
+  }
+  .sheet .sub{color:var(--ink-2);font-size:13px;line-height:1.7;margin:0 0 14px}
+  .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+  .tabs button{
+    border:2px solid var(--line);background:var(--surface-2);border-radius:13px;
+    min-height:52px;font-weight:900;font-size:15px;padding:8px 4px;
+  }
+  .tabs button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-dark)}
+  .tab-panel{display:none}
+  .tab-panel.open{display:block}
+  .cat-row{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}
+  .cat-btn{
+    border:2px solid var(--line);background:var(--surface);border-radius:999px;
+    min-height:40px;padding:6px 15px;font-weight:700;font-size:13.5px;
+  }
+  .cat-btn[aria-pressed="true"]{border-color:var(--accent);background:var(--accent);color:#fff}
+  .search-box{
+    width:100%;border:2px solid var(--line);border-radius:12px;background:var(--surface);
+    padding:11px 14px;font-size:16px;min-height:48px;margin-bottom:12px;
+  }
+  .icon-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+  @media (max-width:460px){.icon-grid{grid-template-columns:repeat(3,1fr)}}
+  .icon-btn{
+    border:2px solid var(--line);background:var(--surface-2);border-radius:15px;
+    padding:12px 5px 9px;min-height:96px;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:7px;color:var(--accent-dark);
+  }
+  .icon-btn svg{width:40px;height:40px}
+  .icon-btn span{font-size:12.5px;font-weight:700;color:var(--ink);line-height:1.35;text-align:center}
+  .icon-btn small{font-size:11px;color:var(--ink-2);line-height:1.3;text-align:center}
+  .icon-btn[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent) inset}
+  .icon-empty{grid-column:1/-1;text-align:center;color:var(--ink-2);padding:22px 0;font-size:14px}
+  .photo-drop{
+    width:100%;border:2.5px dashed var(--line);background:var(--surface-2);border-radius:16px;
+    min-height:150px;padding:18px;display:flex;flex-direction:column;align-items:center;
+    justify-content:center;gap:8px;text-align:center;
+  }
+  .photo-drop svg{width:40px;height:40px;color:var(--accent)}
+  .photo-drop b{font-size:16px}
+  .photo-drop span{font-size:12.5px;color:var(--ink-2);line-height:1.6}
+  .photo-preview{display:none;border-radius:16px;overflow:hidden;border:1px solid var(--line);margin-bottom:12px;background:var(--surface-2)}
+  .photo-preview.show{display:block}
+  .photo-preview img{width:100%;max-height:300px;object-fit:contain;display:block}
+  .sheet-actions{display:grid;grid-template-columns:1fr;gap:9px;margin-top:18px}
+  .btn-apply{
+    background:var(--accent);color:#fff;border:none;border-radius:15px;min-height:58px;
+    font-weight:900;font-size:17px;padding:12px;
+  }
+  .btn-row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .btn-row.three{grid-template-columns:1fr 1fr 1fr}
+  .btn-sub{
+    border:2px solid var(--line);background:var(--surface);border-radius:13px;
+    min-height:50px;font-weight:700;font-size:14px;padding:8px 6px;
+  }
+  .btn-sub.danger{color:#dc2626}
+  .btn-sub:disabled{opacity:.4}
+  .use-btn{width:100%;margin-top:14px}
+
+  /* confirm sheet: tapping an illustration or photo asks right there,
+     so nobody has to scroll to the bottom to put it in */
+  #confirmOverlay{z-index:70}
+  .confirm-sheet{width:min(520px,100%)}
+  .confirm-preview{
+    border:2px solid var(--line);background:var(--surface-2);border-radius:18px;
+    padding:20px 16px;display:flex;flex-direction:column;align-items:center;gap:10px;
+    text-align:center;margin-bottom:6px;
+  }
+  .confirm-preview .icon-circle{
+    width:104px;height:104px;border-radius:50%;background:var(--accent-soft);
+    display:grid;place-items:center;color:var(--accent-dark);
+  }
+  .confirm-preview .icon-circle svg{width:64px;height:64px}
+  .confirm-preview img{
+    max-width:100%;max-height:38dvh;border-radius:12px;display:block;object-fit:contain;
+  }
+  .confirm-preview .big-text{
+    font-family:"Zen Maru Gothic","Noto Sans JP",sans-serif;font-weight:900;
+    font-size:30px;line-height:1.4;overflow-wrap:anywhere;
+  }
+  .confirm-preview .preview-name{font-weight:900;font-size:17px;line-height:1.4}
+
+  /* print overlay */
+  .print-sheet{text-align:left}
+  .print-sheet ol{margin:0 0 16px;padding-left:1.4em;line-height:2;font-size:15px}
+  .print-sheet .note{
+    background:var(--surface-2);border:1px solid var(--line);border-radius:14px;
+    padding:13px 16px;font-size:13.5px;line-height:1.85;color:var(--ink-2);margin-bottom:16px;
+  }
+  .print-sheet .note b{color:var(--ink)}
+
+  /* save sheet: shows the finished image so it can be saved on phones,
+     where a plain download click is often blocked inside an app screen */
+  .save-preview{
+    border:1px solid var(--line);border-radius:16px;overflow:hidden;
+    background:var(--surface-2);margin-bottom:14px;
+  }
+  .save-preview img{
+    display:block;width:auto;max-width:100%;height:auto;max-height:42dvh;
+    margin:0 auto;-webkit-touch-callout:default;
+  }
+  .save-hint{
+    background:var(--accent-soft);border-radius:14px;padding:13px 16px;
+    font-size:14px;line-height:1.85;margin:0 0 4px;
+  }
+  .save-hint b{color:var(--accent-dark)}
+
+  .toast{
+    position:fixed;left:50%;transform:translate(-50%,16px);z-index:50;
+    bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:#16283c;color:#fff;border-radius:999px;padding:12px 22px;
+    font-size:14px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;
+    max-width:calc(100% - 32px);text-align:center;line-height:1.5;
+    box-shadow:var(--bar-shadow);
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  @media (prefers-color-scheme: dark){.toast{background:#eef4fb;color:#16283c}}
+
+  /* ---------- print: board only ---------- */
+  @media print{
+    body{background:#fff;padding:0}
+    .intro,.card,.usage,.free-note,.export-bar,.overlay,.toast,.preview-head,.preview-note{display:none !important}
+    .wrap{padding:0;max-width:none}
+    .layout{display:block}
+    .preview-col{position:static}
+    .board{box-shadow:none;border:none;border-radius:0;width:100%}
+    .cell .edit-pill,.cell .cell-num{display:none !important}
+    .cell.empty{border:2.5px solid #d7e1ec;background:#fff}
+    .cell .empty-inner{display:none}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="intro">
+    <h1>指差しボード、<span class="hl">作りました</span>。<br />無料で、すぐ使えます。</h1>
+    <p>耳が聞こえない人、声が出しにくい人、言葉が通じにくい人と、<strong>指を指して</strong>やり取りできるボードです。会社・お店・窓口で、サイズとコマと<strong>ことば</strong>を選んで、写真やイラストを入れるだけ。英語・中国語・韓国語・ベトナム語でも作れます。印刷してレジ横や受付に置くもよし、スマホに保存してそのまま見せるもよし。どんな業種でも、そのまま使えます。</p>
+    <div class="steps" aria-label="作り方">
+      <div class="step"><span class="n">1</span><div><b>サイズを選ぶ</b><span>A4・はがき・スマホ画面など</span></div></div>
+      <div class="step"><span class="n">2</span><div><b>コマ数を選ぶ</b><span>2コマから16コマまで</span></div></div>
+      <div class="step"><span class="n">3</span><div><b>コマをタップ</b><span>自分の写真か、用意したイラスト</span></div></div>
+      <div class="step"><span class="n">4</span><div><b>保存・印刷</b><span>画像・PDF・印刷・共有</span></div></div>
+    </div>
+  </header>
+
+  <main class="layout">
+
+    <section class="card sec-size" aria-labelledby="h-size">
+      <h2 id="h-size"><span class="n">1</span>サイズを選ぶ</h2>
+      <p class="hint">印刷する紙の大きさ、またはスマホ画面に合わせてください。</p>
+      <div class="size-grid" id="sizeGrid" role="group" aria-label="サイズ"></div>
+    </section>
+
+    <section class="card sec-koma" aria-labelledby="h-koma">
+      <h2 id="h-koma"><span class="n">2</span>コマ数を選ぶ</h2>
+      <p class="hint">伝えたいことが多いときはコマを増やし、大きく見せたいときは減らしてください。</p>
+      <div class="koma-grid" id="komaGrid" role="group" aria-label="コマ数"></div>
+    </section>
+
+    <section class="card sec-lang" aria-labelledby="h-lang">
+      <h2 id="h-lang"><span class="n">3</span>ボードのことばを選ぶ</h2>
+      <p class="hint">使う人に合わせてください。外国から来た人には、その国の言葉で作れます。コマの下には日本語も小さく入るので、お店の人も意味が分かります。</p>
+      <div class="lang-grid" id="langGrid" role="group" aria-label="ボードのことば"></div>
+    </section>
+
+    <div class="preview-col">
+      <div class="preview-head">
+        <b id="previewTitle">できあがり</b>
+        <span id="fillCount"></span>
+      </div>
+      <div class="board-outer">
+        <div class="board" id="board">
+          <div class="board-head">
+            <span class="ear-badge" id="earBadge" aria-hidden="true"></span>
+            <p class="board-title" id="boardTitle">指差しボード</p>
+            <p class="board-msg" id="boardMsg"></p>
+          </div>
+          <div class="board-grid" id="boardGrid"></div>
+        </div>
+      </div>
+      <p class="preview-note">コマをタップすると、写真やイラストを入れられます。パソコンでは、写真をコマへドラッグしても入れられます。空のままのコマは白紙になるので、印刷してから手書きで書き足すこともできます。</p>
+    </div>
+
+    <section class="card sec-msg" aria-labelledby="h-msg">
+      <h2 id="h-msg"><span class="n">4</span>上のメッセージ</h2>
+      <p class="hint">ボードの上欄に入る言葉です。選ぶだけでも、自由に書き換えても大丈夫です。</p>
+      <div class="preset-list" id="presetList" role="group" aria-label="メッセージの例"></div>
+      <div class="field">
+        <label for="titleInput">タイトル</label>
+        <input type="text" id="titleInput" value="指差しボード" maxlength="24" />
+      </div>
+      <div class="field">
+        <label for="msgInput">メッセージ</label>
+        <textarea id="msgInput" maxlength="80" rows="2"></textarea>
+      </div>
+    </section>
+
+    <section class="card sec-style" aria-labelledby="h-style">
+      <h2 id="h-style"><span class="n">5</span>色と文字</h2>
+      <p class="hint">お店や会社の色に合わせてください。白黒印刷でも読みやすい色も用意しています。</p>
+      <p class="seg-label">色</p>
+      <div class="swatches" id="swatches" role="group" aria-label="色"></div>
+      <p class="seg-label">コマの文字の大きさ</p>
+      <div class="seg" id="labelSeg" role="group" aria-label="文字の大きさ">
+        <button type="button" data-scale="1" aria-pressed="true">標準</button>
+        <button type="button" data-scale="1.28" aria-pressed="false">大きく</button>
+      </div>
+    </section>
+
+    <section class="card sec-reset">
+      <button type="button" class="reset-btn" id="resetBtn">コマを全部空にする</button>
+    </section>
+
+  </main>
+
+  <section class="usage" aria-labelledby="h-usage">
+    <h2 id="h-usage">使い方のヒント</h2>
+    <div class="usage-grid">
+      <div class="card">
+        <h3>お店・会社・窓口で</h3>
+        <p>よくある用件を入れて印刷し、レジ横や受付に置いてください。お客さんが指を指すだけで伝わります。耳が聞こえない人、声が出しにくい人、外国から来た人など、いろいろな人に使えます。ことばを変えて、何枚か用意しておくのもおすすめです。</p>
+      </div>
+      <div class="card">
+        <h3>自分のスマホに入れて</h3>
+        <p>サイズで「スマホ画面」を選んで画像を保存すれば、いつでも画面で見せられます。家族の顔や行きたい場所など、自分の写真を入れると伝わりやすくなります。</p>
+      </div>
+      <div class="card">
+        <h3>作り直しは自由です</h3>
+        <p>季節や行事に合わせて何枚でも作れます。PDFで保存しておけば、次に印刷するときも同じものが出せます。</p>
+      </div>
+    </div>
+    <p class="free-note"><b>この道具は無料です。</b>作ったボードは、お店や会社でそのまま使ってください。</p>
+  </section>
+</div>
+
+<!-- export bar -->
+<nav class="export-bar" aria-label="保存と共有">
+  <button type="button" class="primary" id="btnPng">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
+    画像を保存
+  </button>
+  <button type="button" id="btnPdf">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg>
+    PDF
+  </button>
+  <button type="button" id="btnPrint">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8V3h10v5"/><rect x="4" y="8" width="16" height="8" rx="2"/><path d="M7 13h10v8H7z"/></svg>
+    印刷
+  </button>
+  <button type="button" id="btnShare">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.4 10.8 6.7-4M8.4 13.2l6.7 4"/></svg>
+    共有
+  </button>
+</nav>
+
+<!-- cell editor -->
+<div class="overlay" id="editorOverlay" role="dialog" aria-modal="true" aria-labelledby="editorTitle">
+  <div class="sheet">
+    <div class="sheet-head">
+      <h2 id="editorTitle">コマに入れる</h2>
+      <button type="button" class="close-btn" id="editorClose" aria-label="閉じる">✕</button>
+    </div>
+    <p class="sub">入れたいものをタップしてください。「これを入れますか？」と聞くので、「はい」を押すだけです。</p>
+
+    <div class="tabs" role="group" aria-label="入れ方">
+      <button type="button" data-tab="illust" aria-pressed="true">イラスト</button>
+      <button type="button" data-tab="photo" aria-pressed="false">自分の写真</button>
+      <button type="button" data-tab="text" aria-pressed="false">文字だけ</button>
+    </div>
+
+    <div class="tab-panel open" id="panel-illust">
+      <div class="cat-row" id="catRow" role="group" aria-label="イラストの種類"></div>
+      <input type="search" class="search-box" id="iconSearch" placeholder="イラストを探す（例：トイレ、水、お金）" aria-label="イラストを探す" />
+      <div class="icon-grid" id="iconGrid"></div>
+    </div>
+
+    <div class="tab-panel" id="panel-photo">
+      <div class="photo-preview" id="photoPreview"><img id="photoPreviewImg" alt="選んだ写真" /></div>
+      <button type="button" class="photo-drop" id="photoDrop">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2.5"/><circle cx="12" cy="13" r="3.6"/><path d="M8.5 6 10 3.5h4L15.5 6"/></svg>
+        <b>アルバムから写真を選ぶ</b>
+        <span>商品・メニュー・場所・人の顔など、<br />そのまま見せたい写真が使えます。<br />写真はこの端末の中だけで使います。</span>
+      </button>
+      <button type="button" class="btn-apply use-btn" id="photoUseBtn" hidden>この写真を入れる</button>
+    </div>
+
+    <div class="tab-panel" id="panel-text">
+      <div class="field" style="margin-top:0">
+        <label for="bigTextInput">大きく見せる文字</label>
+        <textarea id="bigTextInput" maxlength="40" rows="2" placeholder="例：袋はいりません"></textarea>
+      </div>
+      <p class="sub" style="margin:10px 0 0">絵がなくても、大きな文字だけで伝わることがあります。</p>
+      <button type="button" class="btn-apply use-btn" id="textUseBtn">この文字を入れる</button>
+    </div>
+
+    <div class="sheet-actions">
+      <div class="btn-row three">
+        <button type="button" class="btn-sub" id="movePrev">← 前へ移動</button>
+        <button type="button" class="btn-sub danger" id="editorClear">空にする</button>
+        <button type="button" class="btn-sub" id="moveNext">次へ移動 →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- confirm: asked right when an illustration / photo / text is tapped -->
+<div class="overlay" id="confirmOverlay" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+  <div class="sheet confirm-sheet">
+    <div class="sheet-head">
+      <h2 id="confirmTitle">これを入れますか？</h2>
+      <button type="button" class="close-btn" id="confirmClose" aria-label="閉じる">✕</button>
+    </div>
+    <p class="sub" id="confirmSub"></p>
+    <div class="confirm-preview" id="confirmPreview"></div>
+    <div class="field" id="confirmFitField" hidden>
+      <label>写真の見せ方</label>
+      <div class="seg" id="confirmFitSeg" role="group" aria-label="写真の見せ方">
+        <button type="button" data-fit="cover" aria-pressed="true">いっぱいに表示</button>
+        <button type="button" data-fit="contain" aria-pressed="false">全体を表示</button>
+      </div>
+    </div>
+    <div class="field">
+      <label for="confirmLabel">コマの下の言葉</label>
+      <input type="text" id="confirmLabel" maxlength="24" placeholder="例：トイレ" />
+    </div>
+    <div class="field">
+      <label for="confirmSubInput">小さい文字（英語・ふりがななど、なくてもOK）</label>
+      <input type="text" id="confirmSubInput" maxlength="32" placeholder="例：Restroom" />
+    </div>
+    <div class="sheet-actions">
+      <button type="button" class="btn-apply" id="confirmYes">はい、入れる</button>
+      <button type="button" class="btn-sub" id="confirmNo">やめる（選び直す）</button>
+    </div>
+  </div>
+</div>
+
+<!-- print help -->
+<div class="overlay" id="printOverlay" role="dialog" aria-modal="true" aria-labelledby="printTitle">
+  <div class="sheet print-sheet">
+    <div class="sheet-head">
+      <h2 id="printTitle">印刷のしかた</h2>
+      <button type="button" class="close-btn" id="printClose" aria-label="閉じる">✕</button>
+    </div>
+    <p class="sub">いちばん確実なのは、PDFを保存してから印刷する方法です。選んだサイズちょうどで出ます。</p>
+    <ol>
+      <li>下の「PDFを保存」を押す</li>
+      <li>保存したPDFを開く</li>
+      <li>プリンターやコンビニ印刷で、そのまま印刷する</li>
+    </ol>
+    <div class="note"><b>この画面から直接印刷もできます。</b>ブラウザやスマホのメニューで「印刷」を選ぶと、ボードだけが印刷されます。そのときは用紙サイズを、選んだサイズに合わせてください。</div>
+    <div class="sheet-actions">
+      <button type="button" class="btn-apply" id="printPdfBtn">PDFを保存</button>
+      <button type="button" class="btn-sub" id="printBackBtn">戻る</button>
+    </div>
+  </div>
+</div>
+
+<!-- save result -->
+<div class="overlay" id="saveOverlay" role="dialog" aria-modal="true" aria-labelledby="saveTitle">
+  <div class="sheet">
+    <div class="sheet-head">
+      <h2 id="saveTitle">できました</h2>
+      <button type="button" class="close-btn" id="saveClose" aria-label="閉じる">✕</button>
+    </div>
+    <p class="sub" id="saveSub"></p>
+    <div class="save-preview"><img id="savePreviewImg" alt="できあがった指差しボード" /></div>
+    <p class="save-hint" id="saveHint"></p>
+    <div class="sheet-actions">
+      <button type="button" class="btn-apply" id="savePrimaryBtn">保存する</button>
+      <div class="btn-row">
+        <button type="button" class="btn-sub" id="saveDownloadBtn">ダウンロード</button>
+        <button type="button" class="btn-sub" id="saveBackBtn">戻る</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="fileInput" accept="image/*" hidden />
+
+<script>
+"use strict";
+/* ================= data ================= */
+var SIZES = [
+  {id:"a4p",   name:"A4 たて",     dims:"210×297mm", mmW:210, mmH:297, orient:"p", header:0.125},
+  {id:"a4l",   name:"A4 よこ",     dims:"297×210mm", mmW:297, mmH:210, orient:"l", header:0.175},
+  {id:"a5p",   name:"A5 たて",     dims:"148×210mm", mmW:148, mmH:210, orient:"p", header:0.125},
+  {id:"hagaki",name:"はがき",      dims:"100×148mm", mmW:100, mmH:148, orient:"p", header:0.135},
+  {id:"card",  name:"カード",      dims:"91×55mm",   mmW:91,  mmH:55,  orient:"l", header:0.26},
+  {id:"phone", name:"スマホ画面",  dims:"1080×1920", mmW:90,  mmH:160, orient:"p", header:0.105, pxW:1080, pxH:1920}
+];
+var KOMA = [2,4,6,8,9,12,16];
+var COLS = {
+  p:{2:1,4:2,6:2,8:2,9:3,12:3,16:4},
+  l:{2:2,4:2,6:3,8:4,9:3,12:4,16:4}
+};
+var THEMES = [
+  {id:"blue",  name:"青",     accent:"#2563eb", dark:"#1e40af", tint:"#e3edfd"},
+  {id:"green", name:"緑",     accent:"#0f766e", dark:"#115e59", tint:"#dcf2ee"},
+  {id:"orange",name:"オレンジ",accent:"#ea580c", dark:"#c2410c", tint:"#fdeadd"},
+  {id:"purple",name:"むらさき",accent:"#7c3aed", dark:"#5b21b6", tint:"#ece4fd"},
+  {id:"pink",  name:"ピンク", accent:"#db2777", dark:"#9d174d", tint:"#fce4ef"},
+  {id:"black", name:"白黒",   accent:"#1f2937", dark:"#111827", tint:"#e8ebef"}
+];
+/* The board is not only for deaf people: its language can be switched,
+   and the small line under each picture stays in Japanese (or English
+   on a Japanese board) so both sides can read it. */
+var LANGS = {
+  ja:{name:"日本語", jaName:"", title:"指差しボード", presets:[
+    "私は耳が聞こえません。指を指してください。",
+    "耳が聞こえにくいです。指差しで教えてください。",
+    "声が出しにくいです。指を指してください。",
+    "ご用件を、指で指してください。",
+    "言葉が通じにくいときは、ここを指してください。"
+  ]},
+  en:{name:"English", jaName:"英語", title:"Pointing Board", presets:[
+    "I am deaf. Please point to communicate.",
+    "I have difficulty hearing. Please point to what you mean.",
+    "I have difficulty speaking. Please point to communicate.",
+    "Please point to what you need.",
+    "If we don't share a language, please point here."
+  ]},
+  zh:{name:"中文", jaName:"中国語", title:"指认板", presets:[
+    "我听不见。请用手指指给我看。",
+    "我听力不好。请用手指指给我看。",
+    "我说话不方便。请用手指指给我看。",
+    "请用手指指出您的需求。",
+    "如果语言不通，请指这里。"
+  ]},
+  ko:{name:"한국어", jaName:"韓国語", title:"가리키기 보드", presets:[
+    "저는 귀가 들리지 않습니다. 손가락으로 가리켜 주세요.",
+    "잘 들리지 않습니다. 손가락으로 가리켜 주세요.",
+    "말하기가 어렵습니다. 손가락으로 가리켜 주세요.",
+    "필요한 것을 손가락으로 가리켜 주세요.",
+    "말이 통하지 않을 때는 여기를 가리켜 주세요."
+  ]},
+  vi:{name:"Tiếng Việt", jaName:"ベトナム語", title:"Bảng chỉ tay", presets:[
+    "Tôi không nghe được. Xin hãy chỉ tay.",
+    "Tôi nghe kém. Xin hãy chỉ tay cho tôi.",
+    "Tôi khó nói. Xin hãy chỉ tay.",
+    "Xin hãy chỉ vào điều bạn cần.",
+    "Nếu không cùng ngôn ngữ, xin hãy chỉ vào đây."
+  ]}
+};
+var PRESETS = LANGS.ja.presets;
+var CATS = ["すべて","きほん","くらし","お店・窓口","場所・移動","体調"];
+/* pictograms: simple stroke drawings, 24x24 */
+var ICONS = [
+ {id:"yes",cat:"きほん",label:"はい",sub:"Yes",p:'<circle cx="12" cy="12" r="9"/><path d="m8 12.6 2.7 2.7L16.4 9.4"/>'},
+ {id:"no",cat:"きほん",label:"いいえ",sub:"No",p:'<circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/>'},
+ {id:"thanks",cat:"きほん",label:"ありがとう",sub:"Thank you",p:'<path d="M12 20.5C7 16.5 3.5 13.3 3.5 9.6 3.5 7 5.4 5 7.8 5c1.7 0 3.3.9 4.2 2.3C12.9 5.9 14.5 5 16.2 5c2.4 0 4.3 2 4.3 4.6 0 3.7-3.5 6.9-8.5 10.9Z"/>'},
+ {id:"sorry",cat:"きほん",label:"すみません",sub:"Excuse me",p:'<path d="M4 4.5h16V16H9.5L4 20Z"/><path d="M12 8v4.2M12 14.6h.01"/>'},
+ {id:"help",cat:"きほん",label:"助けてください",sub:"Help",p:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.8"/><path d="m5.7 5.7 3.2 3.2M15.1 15.1l3.2 3.2M18.3 5.7l-3.2 3.2M8.9 15.1l-3.2 3.2"/>'},
+ {id:"wait",cat:"きほん",label:"少し待ってください",sub:"Please wait",p:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.6 2.1"/>'},
+ {id:"again",cat:"きほん",label:"もう一度お願いします",sub:"Once more",p:'<path d="M20.2 12a8.2 8.2 0 1 1-2.4-5.8"/><path d="M20.4 3.2v4.2h-4.2"/>'},
+ {id:"understand",cat:"きほん",label:"分かりました",sub:"I understand",p:'<path d="M7 20.5V10"/><path d="M7 10l3.8-6.3c1.6-.3 3 1 2.7 2.7L12.7 10H19a2 2 0 0 1 2 2.4l-1 5.5a2 2 0 0 1-2 1.6H7"/><path d="M3.5 10H7v10.5H3.5Z"/>'},
+ {id:"dontknow",cat:"きほん",label:"分かりません",sub:"I don't understand",p:'<circle cx="12" cy="12" r="9"/><path d="M9.6 9.3A2.6 2.6 0 1 1 12 12.3v1.6M12 17.2h.01"/>'},
+ {id:"write",cat:"きほん",label:"書いてください",sub:"Please write",p:'<path d="M4 20l1.1-4.1L16.5 4.5a2.1 2.1 0 0 1 3 3L8.1 18.9Z"/><path d="m14.4 6.6 3 3"/>'},
+ {id:"ear",cat:"きほん",label:"耳が聞こえません",sub:"I can't hear",p:'<path d="M6.5 10a5.8 5.8 0 0 1 11.5 0c0 3.8-2.8 4.8-2.8 7.8a3 3 0 0 1-6 0"/><path d="M9.8 10a2.4 2.4 0 0 1 4.7.6c0 1.8-1.4 2.3-1.4 4"/><path d="M4 4l16 16"/>'},
+ {id:"toilet",cat:"くらし",label:"トイレ",sub:"Restroom",p:'<circle cx="12" cy="4.8" r="2.3"/><path d="M12 7.6V14M8 10.4h8M12 14l-2.6 7M12 14l2.6 7"/>'},
+ {id:"water",cat:"くらし",label:"水",sub:"Water",p:'<path d="M12 3.4s6.2 6.8 6.2 11.2a6.2 6.2 0 1 1-12.4 0C5.8 10.2 12 3.4 12 3.4Z"/>'},
+ {id:"drink",cat:"くらし",label:"飲み物",sub:"Drink",p:'<path d="M6 4.5h12l-1.4 15.5H7.4Z"/><path d="M6.7 9.5h10.6M13.8 4.5 15.6 2"/>'},
+ {id:"food",cat:"くらし",label:"食べ物",sub:"Food",p:'<path d="M7 3v6.5M4.8 3v3.8a2.2 2.2 0 0 0 4.4 0V3M7 9.5V21"/><ellipse cx="17" cy="6" rx="2.7" ry="3.4"/><path d="M17 9.4V21"/>'},
+ {id:"medicine",cat:"くらし",label:"薬",sub:"Medicine",p:'<path d="m10.4 3.6 7 7a4.95 4.95 0 0 1-7 7l-7-7a4.95 4.95 0 0 1 7-7Z"/><path d="m7 7 7 7"/>'},
+ {id:"phone",cat:"くらし",label:"電話",sub:"Phone",p:'<path d="M5 4h4l1.8 4.8-2.4 1.6a12.5 12.5 0 0 0 5.2 5.2l1.6-2.4L20 15v4a2 2 0 0 1-2.1 2A16.5 16.5 0 0 1 3 6.1 2 2 0 0 1 5 4Z"/>'},
+ {id:"charge",cat:"くらし",label:"充電",sub:"Charging",p:'<rect x="2.8" y="8" width="15" height="8.5" rx="2.2"/><path d="M20.8 11v2.5"/><path d="M11.6 9.2 8.9 12.9h2.2L9.9 15.6l3.5-4.3h-2.2Z" fill="currentColor" stroke="none"/>'},
+ {id:"wifi",cat:"くらし",label:"Wi-Fi",sub:"Wi-Fi",p:'<path d="M2.6 9.2a15 15 0 0 1 18.8 0M5.6 12.8a10 10 0 0 1 12.8 0M8.7 16.2a5 5 0 0 1 6.6 0M12 19.6h.01"/>'},
+ {id:"umbrella",cat:"くらし",label:"傘",sub:"Umbrella",p:'<path d="M12 3.2a9 9 0 0 1 9 8.8H3a9 9 0 0 1 9-8.8Z"/><path d="M12 12v5.8a3 3 0 0 0 6 0M12 3.2V2"/>'},
+ {id:"luggage",cat:"くらし",label:"荷物",sub:"Luggage",p:'<rect x="4.8" y="8" width="14.4" height="12.2" rx="2.2"/><path d="M9 8V6.2a3 3 0 0 1 6 0V8M9.2 12v4.2M14.8 12v4.2"/>'},
+ {id:"key",cat:"くらし",label:"鍵",sub:"Key",p:'<circle cx="8" cy="14.5" r="4.6"/><path d="m11.3 11.2 8.4-8.4M16.6 5.9l3 3M14 8.5l2.6 2.6"/>'},
+ {id:"shower",cat:"くらし",label:"お風呂・シャワー",sub:"Bath / Shower",p:'<path d="M5 21V5.2A2.2 2.2 0 0 1 7.2 3H14"/><path d="m9.6 7.2 8.6 0-1.7 3.2H11.3Z"/><path d="M10.5 14v.01M14 14v.01M17.5 14v.01M12.2 17.4v.01M15.8 17.4v.01"/>'},
+ {id:"pay",cat:"お店・窓口",label:"お会計",sub:"Payment",p:'<circle cx="12" cy="12" r="9"/><path d="m8 7.2 4 4.8 4-4.8M12 12v5.6M8.6 13.8h6.8M8.6 16.2h6.8"/>'},
+ {id:"cash",cat:"お店・窓口",label:"現金",sub:"Cash",p:'<rect x="2.8" y="6.8" width="18.4" height="10.4" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 10h.01M18 14h.01"/>'},
+ {id:"card",cat:"お店・窓口",label:"カード",sub:"Card",p:'<rect x="2.8" y="5.8" width="18.4" height="12.4" rx="2.2"/><path d="M2.8 10h18.4M6.2 14.8h4.2"/>'},
+ {id:"bag",cat:"お店・窓口",label:"袋ください",sub:"Bag, please",p:'<path d="M5 8.2h14l-1.1 12.3H6.1Z"/><path d="M9 8.2V6.4a3 3 0 0 1 6 0v1.8"/>'},
+ {id:"nobag",cat:"お店・窓口",label:"袋はいりません",sub:"No bag",p:'<path d="M5 8.2h14l-1.1 12.3H6.1Z"/><path d="M9 8.2V6.4a3 3 0 0 1 6 0v1.8M4 4l16 16"/>'},
+ {id:"fitting",cat:"お店・窓口",label:"試着室",sub:"Fitting room",p:'<path d="M9 4 4 7l2 4.2 2-1V20h8v-9.8l2 1L20 7l-5-3a3 3 0 0 1-6 0Z"/>'},
+ {id:"size",cat:"お店・窓口",label:"サイズ",sub:"Size",p:'<path d="m3 16.8 13.8-13.8 4.2 4.2L7.2 21Z"/><path d="m8 15.8 2 2M11 12.8l2 2M14 9.8l2 2"/>'},
+ {id:"reserve",cat:"お店・窓口",label:"予約",sub:"Reservation",p:'<rect x="3.8" y="5" width="16.4" height="15.8" rx="2.2"/><path d="M3.8 10h16.4M8 2.8V6M16 2.8V6M9 15.2l2 2 4-4.2"/>'},
+ {id:"reception",cat:"お店・窓口",label:"受付",sub:"Reception",p:'<path d="M5 17.2a7 7 0 0 1 14 0"/><path d="M3 20.4h18M12 10.2V8"/><circle cx="12" cy="6.2" r="1.6"/>'},
+ {id:"ticket",cat:"お店・窓口",label:"番号札・券",sub:"Ticket",p:'<path d="M4 7h16v3.4a2.6 2.6 0 0 0 0 5.2V19H4v-3.4a2.6 2.6 0 0 0 0-5.2Z"/><path d="M14.5 7v12" stroke-dasharray="2.4 2.4"/>'},
+ {id:"return",cat:"お店・窓口",label:"返品・交換",sub:"Return / Exchange",p:'<path d="M3.8 9h13.4l-3.4-3.4M20.2 15H6.8l3.4 3.4"/>'},
+ {id:"entrance",cat:"場所・移動",label:"入口",sub:"Entrance",p:'<path d="M14 3.5h6v17h-6"/><path d="M3.5 12H14M10 7.8 14.2 12 10 16.2"/>'},
+ {id:"exit",cat:"場所・移動",label:"出口",sub:"Exit",p:'<path d="M10 3.5H4v17h6"/><path d="M9.5 12h11M16.3 7.8 20.5 12l-4.2 4.2"/>'},
+ {id:"elevator",cat:"場所・移動",label:"エレベーター",sub:"Elevator",p:'<rect x="5.8" y="3" width="12.4" height="18" rx="1.6"/><path d="M9.6 13.5V7M7.2 9.6 9.6 7.2 12 9.6M14.4 10.5V17M12 14.4l2.4 2.4 2.4-2.4"/>'},
+ {id:"stairs",cat:"場所・移動",label:"階段",sub:"Stairs",p:'<path d="M3 21h5.2v-5H13v-5h4.8V6H21"/>'},
+ {id:"parking",cat:"場所・移動",label:"駐車場",sub:"Parking",p:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M10 17.2V7h3.8a3.4 3.4 0 0 1 0 6.8H10"/>'},
+ {id:"station",cat:"場所・移動",label:"駅・電車",sub:"Station / Train",p:'<rect x="5" y="3" width="14" height="13" rx="3"/><path d="M5 10.8h14M9 13.6h.01M15 13.6h.01M8.8 20.4 10.4 16M15.2 20.4 13.6 16"/>'},
+ {id:"bus",cat:"場所・移動",label:"バス",sub:"Bus",p:'<rect x="4" y="3.8" width="16" height="13.4" rx="2.4"/><path d="M4 11h16M7.8 14.4h.01M16.2 14.4h.01M7 20.4v-3.2M17 20.4v-3.2"/>'},
+ {id:"car",cat:"場所・移動",label:"車・タクシー",sub:"Car / Taxi",p:'<path d="m5.2 15.8 1.6-6A2.4 2.4 0 0 1 9.1 8h5.8a2.4 2.4 0 0 1 2.3 1.8l1.6 6"/><path d="M4 15.8h16v3.4h-2.4M4 19.2h2.4M6.4 19.2h11.2"/><circle cx="7.4" cy="17.6" r="1.3"/><circle cx="16.6" cy="17.6" r="1.3"/>'},
+ {id:"hospital",cat:"場所・移動",label:"病院",sub:"Hospital",p:'<path d="M5 21V5.4A1.9 1.9 0 0 1 6.9 3.5h10.2A1.9 1.9 0 0 1 19 5.4V21"/><path d="M12 7.4v6.2M8.9 10.5h6.2M3 21h18M10 21v-3.4h4V21"/>'},
+ {id:"police",cat:"場所・移動",label:"警察・交番",sub:"Police",p:'<path d="M12 3 19 5.8v6.1c0 4.4-2.9 7.4-7 9.1-4.1-1.7-7-4.7-7-9.1V5.8Z"/><path d="m12 8 .9 1.9 2.1.3-1.5 1.5.4 2.1L12 12.8l-1.9 1 .4-2.1L9 10.2l2.1-.3Z"/>'},
+ {id:"pin",cat:"場所・移動",label:"ここ",sub:"Here",p:'<path d="M12 21.2S5 15.2 5 10.2a7 7 0 1 1 14 0c0 5-7 11-7 11Z"/><circle cx="12" cy="10.2" r="2.6"/>'},
+ {id:"seat",cat:"場所・移動",label:"席",sub:"Seat",p:'<path d="M6.5 3v9.5H18M6.5 12.5V21M18 12.5V21M6.5 17h11.5"/>'},
+ {id:"wheelchair",cat:"場所・移動",label:"車いす",sub:"Wheelchair",p:'<circle cx="13.4" cy="4.4" r="1.9"/><path d="M13.2 7.2v5h5l2.2 5.2M13.2 9.8h3.6"/><circle cx="10.4" cy="16.6" r="5"/>'},
+ {id:"pain",cat:"体調",label:"痛い",sub:"Pain",p:'<path d="M13 2.4 5.2 13.2h5L8.8 21.6l7.9-11h-5Z"/>'},
+ {id:"fever",cat:"体調",label:"熱があります",sub:"Fever",p:'<path d="M10 4.2a2 2 0 0 1 4 0v9.1a4.6 4.6 0 1 1-4 0Z"/><circle cx="12" cy="17.6" r="1.9"/><path d="M12 15.7V8.4"/>'},
+ {id:"sick",cat:"体調",label:"気分が悪い",sub:"I feel sick",p:'<circle cx="12" cy="12" r="9"/><path d="M8.8 10h.01M15.2 10h.01"/><path d="M8.4 16.2c1.2-1.1 2.4 1 3.6 0s2.4 1 3.6 0"/>'},
+ {id:"ambulance",cat:"体調",label:"救急車",sub:"Ambulance",p:'<path d="M3 15.8V7.2h11v8.6M14 10.2h3.8l3.2 3.2v2.4h-7"/><path d="M8.5 9.2v4.8M6.1 11.6h4.8"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/><path d="M3 18h2M9 18h6M19 18h2"/>'},
+ {id:"allergy",cat:"体調",label:"アレルギー",sub:"Allergy",p:'<path d="M12 3.8 2.6 20h18.8Z"/><path d="M12 10v4.4M12 17.2h.01"/>'},
+ {id:"rest",cat:"体調",label:"休みたい",sub:"I need to rest",p:'<path d="M3 7.5V18M3 13.5h18V18M3 16.2h18"/><path d="M5.6 13.5a2.6 2.6 0 0 1 5.2 0"/>'}
+];
+/* picture words in the other board languages (ja = label, en = sub) */
+var ICON_I18N = {
+ yes:{zh:"是的",ko:"네",vi:"Vâng"},
+ no:{zh:"不是",ko:"아니요",vi:"Không"},
+ thanks:{zh:"谢谢",ko:"감사합니다",vi:"Cảm ơn"},
+ sorry:{zh:"不好意思",ko:"실례합니다",vi:"Xin lỗi"},
+ help:{zh:"请帮帮我",ko:"도와주세요",vi:"Xin hãy giúp tôi"},
+ wait:{zh:"请稍等",ko:"잠시 기다려 주세요",vi:"Xin đợi một chút"},
+ again:{zh:"请再说一次",ko:"한 번 더 부탁드립니다",vi:"Xin nhắc lại một lần nữa"},
+ understand:{zh:"明白了",ko:"알겠습니다",vi:"Tôi hiểu rồi"},
+ dontknow:{zh:"我不明白",ko:"모르겠습니다",vi:"Tôi không hiểu"},
+ write:{zh:"请写下来",ko:"써 주세요",vi:"Xin hãy viết ra"},
+ ear:{zh:"我听不见",ko:"귀가 들리지 않습니다",vi:"Tôi không nghe được"},
+ toilet:{zh:"洗手间",ko:"화장실",vi:"Nhà vệ sinh"},
+ water:{zh:"水",ko:"물",vi:"Nước"},
+ drink:{zh:"饮料",ko:"음료",vi:"Đồ uống"},
+ food:{zh:"食物",ko:"음식",vi:"Thức ăn"},
+ medicine:{zh:"药",ko:"약",vi:"Thuốc"},
+ phone:{zh:"电话",ko:"전화",vi:"Điện thoại"},
+ charge:{zh:"充电",ko:"충전",vi:"Sạc pin"},
+ wifi:{zh:"Wi-Fi",ko:"Wi-Fi",vi:"Wi-Fi"},
+ umbrella:{zh:"雨伞",ko:"우산",vi:"Ô (dù)"},
+ luggage:{zh:"行李",ko:"짐",vi:"Hành lý"},
+ key:{zh:"钥匙",ko:"열쇠",vi:"Chìa khóa"},
+ shower:{zh:"洗澡・淋浴",ko:"목욕・샤워",vi:"Tắm / Vòi sen"},
+ pay:{zh:"结账",ko:"계산",vi:"Thanh toán"},
+ cash:{zh:"现金",ko:"현금",vi:"Tiền mặt"},
+ card:{zh:"刷卡",ko:"카드",vi:"Thẻ"},
+ bag:{zh:"请给我袋子",ko:"봉투 주세요",vi:"Cho tôi túi"},
+ nobag:{zh:"不需要袋子",ko:"봉투 필요 없습니다",vi:"Không cần túi"},
+ fitting:{zh:"试衣间",ko:"탈의실",vi:"Phòng thử đồ"},
+ size:{zh:"尺码",ko:"사이즈",vi:"Kích cỡ"},
+ reserve:{zh:"预约",ko:"예약",vi:"Đặt chỗ"},
+ reception:{zh:"前台",ko:"접수",vi:"Quầy tiếp tân"},
+ ticket:{zh:"号码牌・票",ko:"번호표・티켓",vi:"Số thứ tự / Vé"},
+ return:{zh:"退货・换货",ko:"반품・교환",vi:"Trả hàng / Đổi hàng"},
+ entrance:{zh:"入口",ko:"입구",vi:"Lối vào"},
+ exit:{zh:"出口",ko:"출구",vi:"Lối ra"},
+ elevator:{zh:"电梯",ko:"엘리베이터",vi:"Thang máy"},
+ stairs:{zh:"楼梯",ko:"계단",vi:"Cầu thang"},
+ parking:{zh:"停车场",ko:"주차장",vi:"Bãi đậu xe"},
+ station:{zh:"车站・电车",ko:"역・전철",vi:"Ga / Tàu điện"},
+ bus:{zh:"公共汽车",ko:"버스",vi:"Xe buýt"},
+ car:{zh:"汽车・出租车",ko:"자동차・택시",vi:"Ô tô / Taxi"},
+ hospital:{zh:"医院",ko:"병원",vi:"Bệnh viện"},
+ police:{zh:"警察",ko:"경찰",vi:"Cảnh sát"},
+ pin:{zh:"这里",ko:"여기",vi:"Ở đây"},
+ seat:{zh:"座位",ko:"좌석",vi:"Chỗ ngồi"},
+ wheelchair:{zh:"轮椅",ko:"휠체어",vi:"Xe lăn"},
+ pain:{zh:"疼痛",ko:"아픕니다",vi:"Đau"},
+ fever:{zh:"发烧了",ko:"열이 있습니다",vi:"Tôi bị sốt"},
+ sick:{zh:"不舒服",ko:"몸이 안 좋습니다",vi:"Tôi thấy không khỏe"},
+ ambulance:{zh:"救护车",ko:"구급차",vi:"Xe cấp cứu"},
+ allergy:{zh:"过敏",ko:"알레르기",vi:"Dị ứng"},
+ rest:{zh:"想休息",ko:"쉬고 싶습니다",vi:"Tôi muốn nghỉ ngơi"}
+};
+function iconById(id){ for(var i=0;i<ICONS.length;i++) if(ICONS[i].id===id) return ICONS[i]; return null; }
+function iconLabel(ic, lang){
+  if(lang === "ja") return ic.label;
+  if(lang === "en") return ic.sub;
+  return (ICON_I18N[ic.id] && ICON_I18N[ic.id][lang]) || ic.label;
+}
+function iconSub(ic, lang){
+  var label = iconLabel(ic, lang);
+  var sub = lang === "ja" ? ic.sub : ic.label;
+  return sub === label ? "" : sub;
+}
+function iconSvg(icon, color){
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="'+(color||"currentColor")+
+    '" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icon.p+'</svg>';
+}
+/* neutral badge for every user: a speech bubble, not an ear */
+var BADGE_ICON = {p:'<path d="M4 4.5h16V16H9.5L4 20Z"/>' +
+  '<circle cx="8.2" cy="10.2" r="1.35" fill="#ffffff" stroke="none"/>' +
+  '<circle cx="12" cy="10.2" r="1.35" fill="#ffffff" stroke="none"/>' +
+  '<circle cx="15.8" cy="10.2" r="1.35" fill="#ffffff" stroke="none"/>'};
+
+/* ================= state ================= */
+var state = {
+  sizeId:"a4p", count:6, themeId:"blue", labelScale:1, lang:"ja",
+  title:"指差しボード", message:PRESETS[0],
+  cells:[]
+};
+for(var i=0;i<16;i++) state.cells.push(null);
+function curSize(){ for(var i=0;i<SIZES.length;i++) if(SIZES[i].id===state.sizeId) return SIZES[i]; return SIZES[0]; }
+function curTheme(){ for(var i=0;i<THEMES.length;i++) if(THEMES[i].id===state.themeId) return THEMES[i]; return THEMES[0]; }
+function curCols(){ return COLS[curSize().orient][state.count]; }
+function esc(s){ return String(s||"").replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+
+var toastTimer = null;
+function toast(msg){
+  var t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 3200);
+}
+
+/* ================= board render ================= */
+/* rough text width in ems: full-width chars count as 1 */
+function textUnits(s){
+  var u = 0;
+  String(s || "").split("").forEach(function(ch){
+    if(ch === " " || ch === "　") u += 0.35;
+    else if(ch.charCodeAt(0) > 255) u += 1;
+    else u += 0.55;
+  });
+  return Math.max(u, 1);
+}
+function renderBoard(){
+  var size = curSize(), theme = curTheme(), cols = curCols();
+  var rows = Math.ceil(state.count / cols);
+  var board = document.getElementById("board");
+  board.style.aspectRatio = size.mmW + " / " + size.mmH;
+  board.style.setProperty("--board-accent", theme.accent);
+  board.style.setProperty("--board-accent-dark", theme.dark);
+  board.style.setProperty("--board-tint", theme.tint);
+  board.style.setProperty("--cols", cols);
+  board.style.setProperty("--rows", rows);
+  board.style.setProperty("--label-scale", state.labelScale);
+  /* Header and cell sizes follow the same proportions as the exported
+     image, in cqw (board width = 100), so every row fits the board. */
+  var boardH = size.mmH / size.mmW * 100;
+  var headerCqw = boardH * size.header;
+  var cellH = (boardH - headerCqw - 7.2 - 2.4 * (rows - 1)) / rows;
+  board.style.setProperty("--header-cqw", headerCqw.toFixed(3));
+  board.style.setProperty("--cell-h", Math.max(cellH, 4).toFixed(3));
+  var titleCqw = Math.min(headerCqw * 0.37, 74 / textUnits(state.title || LANGS[state.lang].title));
+  board.style.setProperty("--title-cqw", titleCqw.toFixed(3));
+  var msgCqw = headerCqw * 0.215;
+  if(state.message && textUnits(state.message) * msgCqw > 68){
+    msgCqw = Math.min(headerCqw * 0.165, 136 / textUnits(state.message));
+  }
+  board.style.setProperty("--msg-cqw", msgCqw.toFixed(3));
+  document.getElementById("earBadge").innerHTML = iconSvg(BADGE_ICON, "#ffffff");
+  document.getElementById("boardTitle").textContent = state.title || LANGS[state.lang].title;
+  document.getElementById("boardMsg").textContent = state.message || "";
+
+  var grid = document.getElementById("boardGrid");
+  grid.innerHTML = "";
+  var filled = 0;
+  for(var idx=0; idx<state.count; idx++){
+    (function(idx){
+      var cell = state.cells[idx];
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "cell" + (cell ? "" : " empty");
+      var html = "";
+      if(!cell){
+        btn.setAttribute("aria-label", (idx+1)+"番目のコマ。タップして入れる");
+        html = '<span class="cell-num">'+(idx+1)+'</span>' +
+          '<span class="cell-main"><span class="empty-inner">' +
+          '<span class="plus">+</span><span>タップして入れる</span></span></span>';
+      } else {
+        filled++;
+        var name = cell.label || cell.bigText || "入れたもの";
+        btn.setAttribute("aria-label", (idx+1)+"番目のコマ："+name+"。タップして変える");
+        html = '<span class="edit-pill">編集</span><span class="cell-main">';
+        if(cell.type==="illust"){
+          var ic = iconById(cell.iconId);
+          html += '<span class="icon-circle">'+(ic?iconSvg(ic):"")+'</span>';
+        } else if(cell.type==="photo"){
+          html += '<img class="photo '+(cell.fit||"cover")+'" src="'+cell.src+'" alt="" />';
+        } else {
+          html += '<span class="big-text">'+esc(cell.bigText).replace(/\n/g,"<br>")+'</span>';
+        }
+        html += '</span>';
+        if(cell.label || cell.sub){
+          html += '<span class="cell-label">';
+          if(cell.label) html += '<b>'+esc(cell.label)+'</b>';
+          if(cell.sub) html += '<span>'+esc(cell.sub)+'</span>';
+          html += '</span>';
+        }
+      }
+      btn.innerHTML = html;
+      btn.addEventListener("click", function(){ openEditor(idx); });
+      btn.addEventListener("dragover", function(e){ e.preventDefault(); btn.classList.add("dragover"); });
+      btn.addEventListener("dragleave", function(){ btn.classList.remove("dragover"); });
+      btn.addEventListener("drop", function(e){
+        e.preventDefault(); btn.classList.remove("dragover");
+        var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if(f) loadPhotoFile(f, function(src, img){
+          var prev = state.cells[idx];
+          state.cells[idx] = {type:"photo", src:src, img:img, fit:"cover",
+            label:(prev&&prev.label)||"", sub:(prev&&prev.sub)||""};
+          renderBoard(); toast((idx+1)+"番目のコマに写真を入れました");
+        });
+      });
+      grid.appendChild(btn);
+    })(idx);
+  }
+  document.getElementById("fillCount").textContent =
+    size.name + " ・ " + state.count + "コマ ・ 入力済み " + filled + "/" + state.count;
+  document.getElementById("previewTitle").textContent =
+    filled === 0 ? "できあがり（コマをタップして入れてください）" : "できあがり";
+}
+
+/* ================= controls ================= */
+function renderSizes(){
+  var g = document.getElementById("sizeGrid"); g.innerHTML = "";
+  SIZES.forEach(function(s){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "size-btn";
+    b.setAttribute("aria-pressed", String(s.id===state.sizeId));
+    var maxH = 44, maxW = 44, r = s.mmW/s.mmH, w, h;
+    if(r >= 1){ w = maxW; h = Math.max(14, maxW/r); } else { h = maxH; w = Math.max(14, maxH*r); }
+    b.innerHTML = '<span class="shape" style="width:'+w+'px;height:'+h+'px"></span>' +
+      '<b>'+esc(s.name)+'</b><span>'+esc(s.dims)+'</span>';
+    b.addEventListener("click", function(){ state.sizeId = s.id; renderSizes(); renderBoard(); });
+    g.appendChild(b);
+  });
+}
+function renderKoma(){
+  var g = document.getElementById("komaGrid"); g.innerHTML = "";
+  KOMA.forEach(function(n){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "koma-btn";
+    b.setAttribute("aria-pressed", String(n===state.count));
+    b.innerHTML = '<b>'+n+'</b><span>コマ</span>';
+    b.addEventListener("click", function(){ state.count = n; renderKoma(); renderBoard(); });
+    g.appendChild(b);
+  });
+}
+function renderLangs(){
+  var g = document.getElementById("langGrid"); g.innerHTML = "";
+  Object.keys(LANGS).forEach(function(code){
+    var l = LANGS[code];
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "lang-btn";
+    b.setAttribute("aria-pressed", String(code===state.lang));
+    b.innerHTML = "<b>" + esc(l.name) + "</b>" + (l.jaName ? "<span>" + esc(l.jaName) + "</span>" : "");
+    b.addEventListener("click", function(){ setLang(code); });
+    g.appendChild(b);
+  });
+}
+/* Switching language re-words the title, the chosen preset message and
+   any picture words that were left at their defaults; words the person
+   typed themselves stay as they are. */
+function setLang(code){
+  if(code === state.lang || !LANGS[code]) return;
+  var codes = Object.keys(LANGS);
+  var titleIsDefault = codes.some(function(c){ return LANGS[c].title === state.title; });
+  var presetIdx = -1;
+  codes.forEach(function(c){
+    var i = LANGS[c].presets.indexOf(state.message);
+    if(i >= 0) presetIdx = i;
+  });
+  state.lang = code;
+  if(titleIsDefault){
+    state.title = LANGS[code].title;
+    document.getElementById("titleInput").value = state.title;
+  }
+  if(presetIdx >= 0){
+    state.message = LANGS[code].presets[presetIdx];
+    document.getElementById("msgInput").value = state.message;
+  }
+  state.cells.forEach(function(cell){
+    if(!cell || cell.type !== "illust") return;
+    var ic = iconById(cell.iconId);
+    if(!ic) return;
+    var isDefault = codes.some(function(c){
+      return iconLabel(ic, c) === (cell.label || "") &&
+        (iconSub(ic, c) === (cell.sub || "") || !(cell.sub || ""));
+    });
+    if(isDefault){
+      cell.label = iconLabel(ic, code);
+      cell.sub = iconSub(ic, code);
+    }
+  });
+  renderLangs(); renderPresets(); renderBoard(); renderIconGrid();
+  toast("ボードのことばを「" + LANGS[code].name + "」にしました");
+}
+function renderPresets(){
+  var g = document.getElementById("presetList"); g.innerHTML = "";
+  LANGS[state.lang].presets.forEach(function(p){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "preset-btn";
+    b.setAttribute("aria-pressed", String(p===state.message));
+    b.textContent = p;
+    b.addEventListener("click", function(){
+      state.message = p;
+      document.getElementById("msgInput").value = p;
+      renderPresets(); renderBoard();
+    });
+    g.appendChild(b);
+  });
+}
+function renderSwatches(){
+  var g = document.getElementById("swatches"); g.innerHTML = "";
+  THEMES.forEach(function(t){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "swatch";
+    b.setAttribute("aria-pressed", String(t.id===state.themeId));
+    b.setAttribute("aria-label", "色：" + t.name);
+    b.innerHTML = '<span class="dot" style="background:'+t.accent+'"></span>' + esc(t.name);
+    b.addEventListener("click", function(){ state.themeId = t.id; renderSwatches(); renderBoard(); });
+    g.appendChild(b);
+  });
+}
+document.getElementById("titleInput").addEventListener("input", function(e){
+  state.title = e.target.value; renderBoard();
+});
+document.getElementById("msgInput").addEventListener("input", function(e){
+  state.message = e.target.value; renderPresets(); renderBoard();
+});
+document.getElementById("labelSeg").addEventListener("click", function(e){
+  var b = e.target.closest("button"); if(!b) return;
+  state.labelScale = parseFloat(b.getAttribute("data-scale"));
+  Array.prototype.forEach.call(this.querySelectorAll("button"), function(x){
+    x.setAttribute("aria-pressed", String(x===b));
+  });
+  renderBoard();
+});
+var resetArmed = false, resetTimer = null;
+document.getElementById("resetBtn").addEventListener("click", function(){
+  var btn = this;
+  if(!resetArmed){
+    resetArmed = true; btn.classList.add("armed");
+    btn.textContent = "本当に全部空にしますか？ もう一度押してください";
+    resetTimer = setTimeout(function(){
+      resetArmed = false; btn.classList.remove("armed");
+      btn.textContent = "コマを全部空にする";
+    }, 4000);
+    return;
+  }
+  clearTimeout(resetTimer); resetArmed = false;
+  btn.classList.remove("armed"); btn.textContent = "コマを全部空にする";
+  for(var i=0;i<16;i++) state.cells[i] = null;
+  renderBoard(); toast("コマを全部空にしました");
+});
+</script>
+
+<script>
+"use strict";
+/* ================= cell editor ================= */
+var editor = { index:0, tab:"illust", iconId:null, photoSrc:null, photoImg:null, fit:"cover", cat:"すべて",
+  pending:null, draft:null };
+
+function loadPhotoFile(file, done){
+  if(!file.type || file.type.indexOf("image/") !== 0){
+    toast("画像ファイルを選んでください"); return;
+  }
+  var reader = new FileReader();
+  reader.onload = function(){
+    var img = new Image();
+    img.onload = function(){ done(reader.result, img); };
+    img.onerror = function(){ toast("この写真は読み込めませんでした"); };
+    img.src = reader.result;
+  };
+  reader.onerror = function(){ toast("写真を読み込めませんでした"); };
+  reader.readAsDataURL(file);
+}
+
+function setTab(tab){
+  editor.tab = tab;
+  document.querySelectorAll(".tabs button").forEach(function(b){
+    b.setAttribute("aria-pressed", String(b.getAttribute("data-tab")===tab));
+  });
+  ["illust","photo","text"].forEach(function(t){
+    document.getElementById("panel-"+t).classList.toggle("open", t===tab);
+  });
+}
+document.querySelector(".tabs").addEventListener("click", function(e){
+  var b = e.target.closest("button"); if(b) setTab(b.getAttribute("data-tab"));
+});
+
+function renderCats(){
+  var row = document.getElementById("catRow"); row.innerHTML = "";
+  CATS.forEach(function(c){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "cat-btn"; b.textContent = c;
+    b.setAttribute("aria-pressed", String(c===editor.cat));
+    b.addEventListener("click", function(){ editor.cat = c; renderCats(); renderIconGrid(); });
+    row.appendChild(b);
+  });
+}
+function renderIconGrid(){
+  var q = (document.getElementById("iconSearch").value || "").trim();
+  var grid = document.getElementById("iconGrid"); grid.innerHTML = "";
+  var list = ICONS.filter(function(ic){
+    if(editor.cat !== "すべて" && ic.cat !== editor.cat) return false;
+    if(q){
+      var words = ic.label + ic.sub + ic.cat +
+        Object.keys(LANGS).map(function(c){ return iconLabel(ic, c); }).join("");
+      if(words.toLowerCase().indexOf(q.toLowerCase()) === -1) return false;
+    }
+    return true;
+  });
+  if(list.length === 0){
+    grid.innerHTML = '<div class="icon-empty">見つかりませんでした。別の言葉で探してみてください。</div>';
+    return;
+  }
+  list.forEach(function(ic){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "icon-btn";
+    b.setAttribute("aria-pressed", String(ic.id===editor.iconId));
+    var mainLabel = iconLabel(ic, state.lang);
+    b.setAttribute("aria-label", mainLabel + (state.lang !== "ja" && ic.label !== mainLabel ? "（" + ic.label + "）" : ""));
+    b.innerHTML = iconSvg(ic) + "<span>" + esc(mainLabel) + "</span>" +
+      (state.lang !== "ja" && ic.label !== mainLabel ? "<small>" + esc(ic.label) + "</small>" : "");
+    b.addEventListener("click", function(){
+      editor.iconId = ic.id;
+      renderIconGrid();
+      openConfirm({type:"illust", iconId:ic.id});
+    });
+    grid.appendChild(b);
+  });
+}
+document.getElementById("iconSearch").addEventListener("input", renderIconGrid);
+
+function setFit(fit){
+  editor.fit = fit;
+  document.querySelectorAll("#confirmFitSeg button").forEach(function(b){
+    b.setAttribute("aria-pressed", String(b.getAttribute("data-fit")===fit));
+  });
+}
+document.getElementById("confirmFitSeg").addEventListener("click", function(e){
+  var b = e.target.closest("button"); if(b) setFit(b.getAttribute("data-fit"));
+});
+
+var fileInput = document.getElementById("fileInput");
+document.getElementById("photoDrop").addEventListener("click", function(){ fileInput.click(); });
+fileInput.addEventListener("change", function(){
+  var f = fileInput.files && fileInput.files[0];
+  fileInput.value = "";
+  if(!f) return;
+  loadPhotoFile(f, function(src, img){
+    editor.photoSrc = src; editor.photoImg = img;
+    document.getElementById("photoPreviewImg").src = src;
+    document.getElementById("photoPreview").classList.add("show");
+    document.getElementById("photoUseBtn").hidden = false;
+    openConfirm({type:"photo", src:src, img:img});
+  });
+});
+
+function openEditor(idx){
+  editor.index = idx;
+  var cell = state.cells[idx];
+  document.getElementById("editorTitle").textContent =
+    (idx+1) + "番目のコマ" + (cell ? "を変える" : "に入れる");
+  editor.iconId = cell && cell.type==="illust" ? cell.iconId : null;
+  editor.photoSrc = cell && cell.type==="photo" ? cell.src : null;
+  editor.photoImg = cell && cell.type==="photo" ? cell.img : null;
+  setFit(cell && cell.fit ? cell.fit : "cover");
+  editor.pending = null; editor.draft = null;
+  document.getElementById("bigTextInput").value = cell && cell.type==="text" ? (cell.bigText||"") : "";
+  document.getElementById("iconSearch").value = "";
+  editor.cat = "すべて";
+  if(editor.photoSrc){
+    document.getElementById("photoPreviewImg").src = editor.photoSrc;
+    document.getElementById("photoPreview").classList.add("show");
+    document.getElementById("photoUseBtn").hidden = false;
+  } else {
+    document.getElementById("photoPreview").classList.remove("show");
+    document.getElementById("photoUseBtn").hidden = true;
+  }
+  document.getElementById("editorClear").disabled = !cell;
+  document.getElementById("movePrev").disabled = idx === 0;
+  document.getElementById("moveNext").disabled = idx >= state.count-1;
+  setTab(cell ? cell.type : "illust");
+  renderCats(); renderIconGrid();
+  document.getElementById("editorOverlay").classList.add("open");
+  document.getElementById("editorClose").focus();
+}
+function closeEditor(){
+  document.getElementById("editorOverlay").classList.remove("open");
+}
+document.getElementById("editorClose").addEventListener("click", closeEditor);
+document.getElementById("editorOverlay").addEventListener("click", function(e){
+  if(e.target === this) closeEditor();
+});
+/* Tapping an illustration / photo / text asks "これを入れますか？" on the
+   spot, with the words editable right there — no trip to the bottom. */
+function pendingKey(p){
+  return p.type + "|" + (p.iconId || p.src || p.bigText || "");
+}
+function openConfirm(pending){
+  editor.pending = pending;
+  var cell = state.cells[editor.index];
+  var title = "これを入れますか？", preview = "", label = "", sub = "";
+  if(pending.type === "illust"){
+    var ic = iconById(pending.iconId);
+    preview = '<span class="icon-circle">' + iconSvg(ic) + '</span>' +
+      '<span class="preview-name">' + esc(iconLabel(ic, state.lang)) + '</span>';
+    if(cell && cell.type === "illust" && cell.iconId === ic.id){
+      label = cell.label || ""; sub = cell.sub || "";
+    } else { label = iconLabel(ic, state.lang); sub = iconSub(ic, state.lang); }
+  } else if(pending.type === "photo"){
+    title = "この写真を入れますか？";
+    preview = '<img src="' + pending.src + '" alt="選んだ写真" />';
+    if(cell && cell.type === "photo" && cell.src === pending.src){
+      label = cell.label || ""; sub = cell.sub || "";
+    }
+  } else {
+    title = "この文字を入れますか？";
+    preview = '<span class="big-text">' + esc(pending.bigText).replace(/\n/g, "<br>") + '</span>';
+    if(cell && cell.type === "text"){ label = cell.label || ""; sub = cell.sub || ""; }
+  }
+  /* words typed in a cancelled confirm come back when the same thing is tapped again */
+  if(editor.draft && editor.draft.key === pendingKey(pending)){
+    label = editor.draft.label; sub = editor.draft.sub;
+  }
+  document.getElementById("confirmTitle").textContent = title;
+  document.getElementById("confirmSub").textContent =
+    (editor.index+1) + "番目のコマに入れます。下の言葉は、このまま変えても大丈夫です。";
+  document.getElementById("confirmPreview").innerHTML = preview;
+  document.getElementById("confirmFitField").hidden = pending.type !== "photo";
+  setFit(editor.fit);
+  document.getElementById("confirmLabel").value = label;
+  document.getElementById("confirmSubInput").value = sub;
+  document.getElementById("confirmOverlay").classList.add("open");
+  document.getElementById("confirmYes").focus();
+}
+function closeConfirm(saveDraft){
+  if(saveDraft && editor.pending){
+    editor.draft = {
+      key: pendingKey(editor.pending),
+      label: document.getElementById("confirmLabel").value,
+      sub: document.getElementById("confirmSubInput").value
+    };
+  }
+  editor.pending = null;
+  document.getElementById("confirmOverlay").classList.remove("open");
+}
+document.getElementById("confirmNo").addEventListener("click", function(){ closeConfirm(true); });
+document.getElementById("confirmClose").addEventListener("click", function(){ closeConfirm(true); });
+document.getElementById("confirmOverlay").addEventListener("click", function(e){
+  if(e.target === this) closeConfirm(true);
+});
+document.getElementById("confirmYes").addEventListener("click", function(){
+  var p = editor.pending;
+  if(!p){ closeConfirm(false); return; }
+  var label = document.getElementById("confirmLabel").value.trim();
+  var sub = document.getElementById("confirmSubInput").value.trim();
+  var cell = null;
+  if(p.type === "illust"){
+    cell = {type:"illust", iconId:p.iconId, label:label, sub:sub};
+  } else if(p.type === "photo"){
+    cell = {type:"photo", src:p.src, img:p.img, fit:editor.fit, label:label, sub:sub};
+  } else {
+    cell = {type:"text", bigText:p.bigText, label:label, sub:sub};
+  }
+  state.cells[editor.index] = cell;
+  editor.draft = null;
+  closeConfirm(false); closeEditor(); renderBoard();
+  toast((editor.index+1)+"番目のコマに入れました");
+});
+document.getElementById("photoUseBtn").addEventListener("click", function(){
+  if(!editor.photoSrc){ toast("写真を選んでください"); return; }
+  openConfirm({type:"photo", src:editor.photoSrc, img:editor.photoImg});
+});
+document.getElementById("textUseBtn").addEventListener("click", function(){
+  var big = document.getElementById("bigTextInput").value.trim();
+  if(!big){ toast("大きく見せる文字を入れてください"); return; }
+  openConfirm({type:"text", bigText:big});
+});
+document.getElementById("editorClear").addEventListener("click", function(){
+  state.cells[editor.index] = null;
+  closeEditor(); renderBoard(); toast("コマを空にしました");
+});
+function moveCell(dir){
+  var i = editor.index, j = i + dir;
+  if(j < 0 || j >= state.count) return;
+  var tmp = state.cells[i]; state.cells[i] = state.cells[j]; state.cells[j] = tmp;
+  renderBoard(); openEditor(j);
+  toast((j+1)+"番目のコマへ移動しました");
+}
+document.getElementById("movePrev").addEventListener("click", function(){ moveCell(-1); });
+document.getElementById("moveNext").addEventListener("click", function(){ moveCell(1); });
+
+document.addEventListener("keydown", function(e){
+  if(e.key === "Escape"){
+    if(document.getElementById("confirmOverlay").classList.contains("open")){
+      closeConfirm(true); return;
+    }
+    closeEditor();
+    document.getElementById("printOverlay").classList.remove("open");
+    document.getElementById("saveOverlay").classList.remove("open");
+  }
+});
+</script>
+
+<script>
+"use strict";
+/* ================= export (image / PDF / share) ================= */
+var iconImgCache = {};
+function loadIconImage(icon, color){
+  var key = (icon.id||"badge") + "|" + color;
+  if(iconImgCache[key]) return iconImgCache[key];
+  var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="800" height="800" ' +
+    'fill="none" stroke="'+color+'" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' +
+    icon.p + '</svg>';
+  var url = URL.createObjectURL(new Blob([svg], {type:"image/svg+xml"}));
+  var p = new Promise(function(resolve, reject){
+    var img = new Image();
+    img.onload = function(){ resolve(img); };
+    img.onerror = reject;
+    img.src = url;
+  });
+  iconImgCache[key] = p;
+  return p;
+}
+function wrapLines(ctx, text, maxW){
+  var lines = [];
+  String(text||"").split("\n").forEach(function(part){
+    if(part === ""){ lines.push(""); return; }
+    var line = "";
+    for(var i=0;i<part.length;i++){
+      var ch = part[i];
+      if(line && ctx.measureText(line+ch).width > maxW){ lines.push(line); line = ch; }
+      else line += ch;
+    }
+    if(line) lines.push(line);
+  });
+  return lines.length ? lines : [""];
+}
+function fitText(ctx, text, maxW, startSize, weight, family, maxLines){
+  var size = startSize, lines = [text];
+  while(size > 8){
+    ctx.font = weight + " " + size + "px " + family;
+    lines = wrapLines(ctx, text, maxW);
+    if(lines.length <= maxLines) break;
+    size *= 0.92;
+  }
+  ctx.font = weight + " " + size + "px " + family;
+  return {size:size, lines:lines.slice(0, maxLines)};
+}
+function rr(ctx, x, y, w, h, r){
+  r = Math.min(r, w/2, h/2);
+  ctx.beginPath();
+  ctx.moveTo(x+r, y);
+  ctx.arcTo(x+w, y, x+w, y+h, r);
+  ctx.arcTo(x+w, y+h, x, y+h, r);
+  ctx.arcTo(x, y+h, x, y, r);
+  ctx.arcTo(x, y, x+w, y, r);
+  ctx.closePath();
+}
+var FONT_MAIN = '"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif';
+var FONT_ROUND = '"Zen Maru Gothic","Noto Sans JP",sans-serif';
+
+function renderCanvas(){
+  var size = curSize(), theme = curTheme(), cols = curCols();
+  var W = size.pxW || Math.round(size.mmW * 300 / 25.4);
+  var H = size.pxH || Math.round(size.mmH * 300 / 25.4);
+  var canvas = document.createElement("canvas");
+  canvas.width = W; canvas.height = H;
+  var ctx = canvas.getContext("2d");
+
+  var iconJobs = [];
+  for(var i=0;i<state.count;i++){
+    var c = state.cells[i];
+    if(c && c.type==="illust"){
+      var ic = iconById(c.iconId);
+      if(ic) iconJobs.push(loadIconImage(ic, theme.dark));
+    }
+  }
+  iconJobs.push(loadIconImage(BADGE_ICON, "#ffffff"));
+  var fontsReady = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+
+  return Promise.all([fontsReady].concat(iconJobs)).then(function(results){
+    var earImg = results[results.length-1];
+    var iconImgs = {};
+    var k = 1;
+    for(var i=0;i<state.count;i++){
+      var c = state.cells[i];
+      if(c && c.type==="illust" && iconById(c.iconId)){ iconImgs[i] = results[k++]; }
+    }
+
+    ctx.fillStyle = "#ffffff"; ctx.fillRect(0,0,W,H);
+
+    /* header */
+    var headerH = H * size.header;
+    ctx.fillStyle = theme.accent; ctx.fillRect(0,0,W,headerH);
+    var badgeR = Math.min(headerH*0.34, W*0.055);
+    var badgeX = W*0.04 + badgeR, badgeY = headerH/2;
+    ctx.fillStyle = "rgba(255,255,255,0.18)";
+    ctx.beginPath(); ctx.arc(badgeX, badgeY, badgeR, 0, Math.PI*2); ctx.fill();
+    var earS = badgeR*1.32;
+    ctx.drawImage(earImg, badgeX-earS/2, badgeY-earS/2, earS, earS);
+
+    ctx.fillStyle = "#ffffff"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    var titleFit = fitText(ctx, state.title || LANGS[state.lang].title, W*0.74, headerH*0.37, "900", FONT_ROUND, 1);
+    var msgFit = null;
+    if(state.message){
+      msgFit = fitText(ctx, state.message, W*0.72, headerH*0.215, "700", FONT_MAIN, 2);
+    }
+    var headerGap = headerH*0.07;
+    var titleLH = titleFit.size*1.2;
+    var msgLH = msgFit ? msgFit.size*1.45 : 0;
+    var blockH = titleLH + (msgFit ? headerGap + msgLH*msgFit.lines.length : 0);
+    /* a two-line message can make the block taller than the header;
+       shrink both lines together so nothing is clipped at the top */
+    if(blockH > headerH*0.94){
+      var shrink = headerH*0.94/blockH;
+      titleFit.size *= shrink;
+      if(msgFit) msgFit.size *= shrink;
+      headerGap *= shrink;
+      titleLH = titleFit.size*1.2;
+      msgLH = msgFit ? msgFit.size*1.45 : 0;
+      blockH = titleLH + (msgFit ? headerGap + msgLH*msgFit.lines.length : 0);
+    }
+    var y = (headerH - blockH)/2 + titleLH/2;
+    ctx.font = "900 " + titleFit.size + "px " + FONT_ROUND;
+    ctx.fillText(titleFit.lines[0], W/2, y);
+    if(msgFit){
+      ctx.font = "700 " + msgFit.size + "px " + FONT_MAIN;
+      var my = y + titleLH/2 + headerGap + msgLH/2;
+      msgFit.lines.forEach(function(line){
+        ctx.fillText(line, W/2, my); my += msgLH;
+      });
+    }
+
+    /* grid */
+    var pad = W*0.036, gap = W*0.024;
+    var rows = Math.ceil(state.count/cols);
+    var gw = W - pad*2, gh = H - headerH - pad*2;
+    var cellW = (gw - gap*(cols-1))/cols;
+    var cellH = (gh - gap*(rows-1))/rows;
+    var radius = Math.min(cellW, cellH)*0.09;
+    var borderW = Math.max(2, W*0.0016);
+
+    for(var idx=0; idx<state.count; idx++){
+      var col = idx % cols, row = Math.floor(idx/cols);
+      var x = pad + col*(cellW+gap);
+      var y0 = headerH + pad + row*(cellH+gap);
+      var cell = state.cells[idx];
+
+      ctx.fillStyle = "#ffffff";
+      rr(ctx, x, y0, cellW, cellH, radius); ctx.fill();
+
+      if(cell){
+        var hasLabel = !!(cell.label || cell.sub);
+        var labelH = hasLabel ? cellH*0.27 : 0;
+        var mainH = cellH - labelH;
+
+        ctx.save();
+        rr(ctx, x, y0, cellW, cellH, radius); ctx.clip();
+        if(cell.type==="photo" && cell.img){
+          var iw = cell.img.naturalWidth, ih = cell.img.naturalHeight;
+          if(cell.fit === "contain"){
+            ctx.fillStyle = "#f4f8fc"; ctx.fillRect(x, y0, cellW, mainH);
+            var sc = Math.min(cellW/iw, mainH/ih);
+            ctx.drawImage(cell.img, x+(cellW-iw*sc)/2, y0+(mainH-ih*sc)/2, iw*sc, ih*sc);
+          } else {
+            var sc2 = Math.max(cellW/iw, mainH/ih);
+            ctx.drawImage(cell.img, x+(cellW-iw*sc2)/2, y0+(mainH-ih*sc2)/2, iw*sc2, ih*sc2);
+          }
+        } else if(cell.type==="illust" && iconImgs[idx]){
+          var cr = Math.min(cellW, mainH)*0.315;
+          var cx = x+cellW/2, cy = y0+mainH/2;
+          ctx.fillStyle = theme.tint;
+          ctx.beginPath(); ctx.arc(cx, cy, cr, 0, Math.PI*2); ctx.fill();
+          var is = cr*1.3;
+          ctx.drawImage(iconImgs[idx], cx-is/2, cy-is/2, is, is);
+        } else if(cell.type==="text"){
+          var tf = fitText(ctx, cell.bigText||"", cellW*0.86,
+            Math.min(cellW, mainH)*0.36, "900", FONT_ROUND, 4);
+          ctx.fillStyle = "#16283c";
+          ctx.font = "900 " + tf.size + "px " + FONT_ROUND;
+          var tlh = tf.size*1.35;
+          var ty = y0 + mainH/2 - (tlh*tf.lines.length)/2 + tlh/2;
+          tf.lines.forEach(function(line){ ctx.fillText(line, x+cellW/2, ty); ty += tlh; });
+        }
+        ctx.restore();
+
+        if(hasLabel){
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(x+borderW, y0+mainH, cellW-borderW*2, labelH-borderW);
+          ctx.strokeStyle = "#e6edf5"; ctx.lineWidth = borderW;
+          ctx.beginPath(); ctx.moveTo(x+radius*0.4, y0+mainH); ctx.lineTo(x+cellW-radius*0.4, y0+mainH); ctx.stroke();
+          var labelSize = W*0.106/cols*state.labelScale;
+          var lf = cell.label ? fitText(ctx, cell.label, cellW*0.9, labelSize, "900", FONT_MAIN, 1) : null;
+          var subSize = labelSize*0.58;
+          var sf = cell.sub ? fitText(ctx, cell.sub, cellW*0.9, subSize, "500", FONT_MAIN, 1) : null;
+          var lh1 = lf ? lf.size*1.3 : 0, lh2 = sf ? sf.size*1.3 : 0;
+          var ly = y0 + mainH + (labelH - lh1 - lh2)/2;
+          if(lf){
+            ctx.fillStyle = "#16283c";
+            ctx.font = "900 " + lf.size + "px " + FONT_MAIN;
+            ctx.fillText(lf.lines[0], x+cellW/2, ly + lh1/2);
+            ly += lh1;
+          }
+          if(sf){
+            ctx.fillStyle = "#5b7189";
+            ctx.font = "500 " + sf.size + "px " + FONT_MAIN;
+            ctx.fillText(sf.lines[0], x+cellW/2, ly + lh2/2);
+          }
+        }
+      }
+      ctx.strokeStyle = "#d7e1ec"; ctx.lineWidth = borderW;
+      rr(ctx, x+borderW/2, y0+borderW/2, cellW-borderW, cellH-borderW, radius); ctx.stroke();
+    }
+    return canvas;
+  });
+}
+
+function filledCount(){
+  var n = 0;
+  for(var i=0;i<state.count;i++) if(state.cells[i]) n++;
+  return n;
+}
+/* Empty cells are fine to export: they come out blank for handwriting. */
+function emptyNote(){
+  return filledCount() === 0
+    ? "コマはまだ空なので、白紙のボードとして出しています。印刷して手書きで書き足せます。"
+    : "";
+}
+function fileName(ext){
+  return "指差しボード_" + curSize().name.replace(/\s+/g,"") + "." + ext;
+}
+function downloadBlob(blob, name){
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href = url; a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+}
+function setBusy(busy){
+  ["btnPng","btnPdf","btnPrint","btnShare"].forEach(function(id){
+    document.getElementById(id).disabled = busy;
+  });
+}
+function canvasToBlob(canvas, type, q){
+  return new Promise(function(resolve){ canvas.toBlob(resolve, type, q); });
+}
+
+/* ---------- save sheet ----------
+   A plain download click is silently blocked inside many phone app
+   screens, so the finished file is shown here instead: the person can
+   long-press the image, or use the share sheet, to put it in Photos.
+   The extra tap also gives the share call a fresh user gesture. */
+var saveState = { blob:null, name:"", previewUrl:null };
+function canShareFile(blob, name){
+  try{
+    if(!navigator.canShare || !navigator.share) return false;
+    return navigator.canShare({files:[new File([blob], name, {type:blob.type})]});
+  }catch(e){ return false; }
+}
+function showSaveSheet(opts){
+  if(saveState.previewUrl) URL.revokeObjectURL(saveState.previewUrl);
+  saveState.blob = opts.blob;
+  saveState.name = opts.name;
+  saveState.previewUrl = opts.previewUrl;
+  document.getElementById("saveTitle").textContent = opts.title;
+  document.getElementById("saveSub").textContent = emptyNote();
+  document.getElementById("savePreviewImg").src = opts.previewUrl;
+  var shareable = canShareFile(opts.blob, opts.name);
+  document.getElementById("saveHint").innerHTML = opts.kind === "pdf"
+    ? "<b>保存のしかた：</b>下のボタンを押して、保存先を選んでください。保存したPDFをそのまま印刷できます。"
+    : "<b>保存のしかた：</b>上の画像を<b>長押し</b>して「写真に保存」を選ぶか、下のボタンを押して「画像を保存」を選んでください。";
+  document.getElementById("savePrimaryBtn").textContent = shareable
+    ? (opts.kind === "pdf" ? "保存先を選ぶ" : "写真に保存する")
+    : "ダウンロードする";
+  document.getElementById("saveOverlay").classList.add("open");
+  document.getElementById("saveClose").focus();
+}
+function closeSaveSheet(){
+  document.getElementById("saveOverlay").classList.remove("open");
+}
+document.getElementById("saveClose").addEventListener("click", closeSaveSheet);
+document.getElementById("saveBackBtn").addEventListener("click", closeSaveSheet);
+document.getElementById("saveOverlay").addEventListener("click", function(e){
+  if(e.target === this) closeSaveSheet();
+});
+document.getElementById("saveDownloadBtn").addEventListener("click", function(){
+  if(!saveState.blob) return;
+  downloadBlob(saveState.blob, saveState.name);
+  toast("ダウンロードを始めました。見つからないときは画像の長押しをお試しください");
+});
+document.getElementById("savePrimaryBtn").addEventListener("click", function(){
+  if(!saveState.blob) return;
+  if(canShareFile(saveState.blob, saveState.name)){
+    var file = new File([saveState.blob], saveState.name, {type:saveState.blob.type});
+    navigator.share({files:[file], title:"指差しボード"}).then(function(){
+      toast("保存・共有しました");
+    }).catch(function(err){
+      if(err && err.name === "AbortError") return;
+      downloadBlob(saveState.blob, saveState.name);
+      toast("共有できなかったため、ダウンロードを始めました");
+    });
+  } else {
+    downloadBlob(saveState.blob, saveState.name);
+    toast("ダウンロードを始めました。見つからないときは画像の長押しをお試しください");
+  }
+});
+
+function makeImage(title){
+  setBusy(true);
+  toast("画像を作っています…");
+  return renderCanvas().then(function(canvas){
+    return canvasToBlob(canvas, "image/png");
+  }).then(function(blob){
+    if(!blob) throw new Error("no blob");
+    showSaveSheet({
+      kind:"png", title:title, blob:blob, name:fileName("png"),
+      previewUrl:URL.createObjectURL(blob)
+    });
+  }).catch(function(){ toast("作れませんでした。もう一度お試しください"); })
+  .then(function(){ setBusy(false); });
+}
+document.getElementById("btnPng").addEventListener("click", function(){
+  makeImage("画像ができました");
+});
+
+/* minimal PDF with one JPEG page, exact paper size */
+function buildPdfBlob(canvas){
+  var size = curSize();
+  var pageW = size.mmW*72/25.4, pageH = size.mmH*72/25.4;
+  var dataUrl = canvas.toDataURL("image/jpeg", 0.92);
+  var b64 = dataUrl.split(",")[1];
+  var bin = atob(b64);
+  var jpeg = new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++) jpeg[i] = bin.charCodeAt(i);
+
+  var enc = new TextEncoder();
+  var parts = [], offsets = [], len = 0;
+  function push(bytes){ parts.push(bytes); len += bytes.length; }
+  function pushStr(s){ push(enc.encode(s)); }
+  function obj(n, body){
+    offsets[n] = len;
+    pushStr(n + " 0 obj\n"); 
+    if(typeof body === "string") pushStr(body); else body();
+    pushStr("\nendobj\n");
+  }
+  pushStr("%PDF-1.4\n%\xE2\xE3\xCF\xD3\n");
+  obj(1, "<< /Type /Catalog /Pages 2 0 R >>");
+  obj(2, "<< /Type /Pages /Kids [3 0 R] /Count 1 >>");
+  obj(3, "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + pageW.toFixed(2) + " " + pageH.toFixed(2) +
+         "] /Resources << /XObject << /Im0 5 0 R >> >> /Contents 4 0 R >>");
+  var content = "q " + pageW.toFixed(2) + " 0 0 " + pageH.toFixed(2) + " 0 0 cm /Im0 Do Q";
+  obj(4, "<< /Length " + content.length + " >>\nstream\n" + content + "\nendstream");
+  obj(5, function(){
+    pushStr("<< /Type /XObject /Subtype /Image /Width " + canvas.width + " /Height " + canvas.height +
+      " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + jpeg.length + " >>\nstream\n");
+    push(jpeg);
+    pushStr("\nendstream");
+  });
+  var xrefPos = len;
+  var xref = "xref\n0 6\n0000000000 65535 f \n";
+  for(var n=1;n<=5;n++){
+    xref += ("0000000000" + offsets[n]).slice(-10) + " 00000 n \n";
+  }
+  xref += "trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n" + xrefPos + "\n%%EOF";
+  pushStr(xref);
+  return new Blob(parts, {type:"application/pdf"});
+}
+function savePdf(){
+  setBusy(true);
+  toast("PDFを作っています…");
+  return renderCanvas().then(function(canvas){
+    var pdfBlob = buildPdfBlob(canvas);
+    return canvasToBlob(canvas, "image/jpeg", 0.85).then(function(previewBlob){
+      showSaveSheet({
+        kind:"pdf", title:"PDFができました", blob:pdfBlob, name:fileName("pdf"),
+        previewUrl:URL.createObjectURL(previewBlob)
+      });
+      return true;
+    });
+  }).catch(function(){
+    toast("PDFを作れませんでした。もう一度お試しください");
+    return false;
+  }).then(function(ok){ setBusy(false); return ok; });
+}
+document.getElementById("btnPdf").addEventListener("click", savePdf);
+
+document.getElementById("btnShare").addEventListener("click", function(){
+  makeImage("共有する画像ができました");
+});
+
+/* print help */
+var printOverlay = document.getElementById("printOverlay");
+document.getElementById("btnPrint").addEventListener("click", function(){
+  printOverlay.classList.add("open");
+  document.getElementById("printClose").focus();
+});
+document.getElementById("printClose").addEventListener("click", function(){
+  printOverlay.classList.remove("open");
+});
+document.getElementById("printBackBtn").addEventListener("click", function(){
+  printOverlay.classList.remove("open");
+});
+printOverlay.addEventListener("click", function(e){
+  if(e.target === this) printOverlay.classList.remove("open");
+});
+document.getElementById("printPdfBtn").addEventListener("click", function(){
+  printOverlay.classList.remove("open");
+  savePdf();
+});
+
+/* @page size follows the chosen paper */
+var pageStyle = document.createElement("style");
+document.head.appendChild(pageStyle);
+function updatePageStyle(){
+  var map = {
+    a4p:"A4 portrait", a4l:"A4 landscape", a5p:"A5 portrait",
+    hagaki:"100mm 148mm", card:"91mm 55mm", phone:"A4 portrait"
+  };
+  pageStyle.textContent = "@media print{ @page{ size:" + (map[state.sizeId]||"A4 portrait") + "; margin:6mm; } }";
+}
+document.getElementById("sizeGrid").addEventListener("click", function(){
+  setTimeout(updatePageStyle, 0);
+});
+
+/* ================= init ================= */
+document.getElementById("msgInput").value = state.message;
+renderSizes();
+renderKoma();
+renderLangs();
+renderPresets();
+renderSwatches();
+renderBoard();
+updatePageStyle();
+</script>
+</body>
+</html>
