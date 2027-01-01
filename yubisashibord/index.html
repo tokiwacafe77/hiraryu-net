@@ -1551,10 +1551,50 @@ var BADGE_ICON = {p:'<path d="M4 4.5h16V16H9.5L4 20Z"/>' +
    the bottom-right logo are shared, because they are the two faces
    of one sheet. The logo starts shown; unchecking its box removes
    it from both sides. */
+/* A shared link can open already in the recipient's language, so
+   nobody has to find the language menu first:
+     ?lang=en            screen and board both in English
+     ?lang=tl            screen and board both in Filipino
+     ?maker=en&board=tl  screen in English, board in Filipino
+   Any of the 11 language codes works. An unknown code is ignored
+   and the page opens in Japanese, as before. */
+function langFromUrl(value){
+  if(!value) return null;
+  var code = String(value).trim().toLowerCase().split(/[-_]/)[0];
+  var aliases = {
+    japanese:"ja", jp:"ja", english:"en", chinese:"zh", cn:"zh",
+    korean:"ko", kr:"ko", vietnamese:"vi", filipino:"tl",
+    tagalog:"tl", fil:"tl", hindi:"hi", dutch:"nl",
+    indonesian:"id", thai:"th", nepali:"ne"
+  };
+  code = aliases[code] || code;
+  return LANGS[code] ? code : null;
+}
+function initialLangs(){
+  try{
+    var q = new URLSearchParams(window.location.search);
+    if(!q.get("lang") && !q.get("maker") && !q.get("board") &&
+       window.location.hash.length > 1){
+      q = new URLSearchParams(window.location.hash.slice(1));
+    }
+    var both = langFromUrl(q.get("lang"));
+    return {
+      maker: langFromUrl(q.get("maker")) || both || "ja",
+      board: langFromUrl(q.get("board")) || both || "ja"
+    };
+  }catch(e){
+    return {maker:"ja", board:"ja"};
+  }
+}
+var INITIAL_LANGS = initialLangs();
 function makeSide(){
   var cells = [];
   for(var i=0;i<16;i++) cells.push(null);
-  return {lang:"ja", subLang:"ja", title:LANGS.ja.title, message:LANGS.ja.presets[0], cells:cells};
+  return {
+    lang:INITIAL_LANGS.board, subLang:INITIAL_LANGS.maker,
+    title:LANGS[INITIAL_LANGS.board].title,
+    message:LANGS[INITIAL_LANGS.board].presets[0], cells:cells
+  };
 }
 var state = {
   sizeId:"a4p", count:6, themeId:"blue", labelScale:1, side:0, showCredit:true,
@@ -1570,7 +1610,8 @@ function sideFilled(i){
 /* the back counts as made once anything on it differs from a fresh board */
 function backUsed(){
   var b = state.sides[1];
-  return sideFilled(1) > 0 || b.lang !== "ja" || b.subLang !== "ja" ||
+  return sideFilled(1) > 0 || b.lang !== INITIAL_LANGS.board ||
+    b.subLang !== INITIAL_LANGS.maker ||
     b.title !== LANGS[b.lang].title || b.message !== LANGS[b.lang].presets[0];
 }
 function curSize(){ for(var i=0;i<SIZES.length;i++) if(SIZES[i].id===state.sizeId) return SIZES[i]; return SIZES[0]; }
@@ -2800,6 +2841,7 @@ document.getElementById("copyLineBtn").addEventListener("click", function(){
 });
 
 /* ================= init ================= */
+document.getElementById("titleInput").value = curSide().title;
 document.getElementById("msgInput").value = curSide().message;
 renderSizes();
 renderKoma();
