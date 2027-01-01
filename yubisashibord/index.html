@@ -199,14 +199,44 @@
   }
   .reset-btn.armed{border-color:#dc2626;color:#dc2626;background:rgba(220,38,38,.07)}
 
-  /* language first: anyone can find their own language at the very top */
-  .lang-first{border:2px solid var(--accent);margin:4px 0 20px;padding:18px}
+  /* language first, but compact: two menu buttons showing the current
+     pair; the 11 languages themselves live in a menu sheet that opens
+     on tap, so the top of the page stays short */
+  .lang-first{border:2px solid var(--accent);margin:4px 0 16px;padding:16px 18px 18px}
   .lang-first h2{font-size:21px;flex-wrap:wrap;line-height:1.45}
-  .lang-first .lang-q-sub{font-size:13.5px;color:var(--ink-2);font-weight:700}
-  .lang-first .lang-grid{grid-template-columns:repeat(3,1fr)}
-  @media (min-width:720px){.lang-first .lang-grid{grid-template-columns:repeat(6,1fr)}}
-  .lang-first .lang-btn{min-height:54px;padding:6px 3px}
-  .lang-first .lang-btn b{font-size:15.5px;line-height:1.25}
+  .lang-first .lang-q-sub{font-size:12.5px;color:var(--ink-2);font-weight:700}
+  .lang-first .hint{margin-bottom:12px}
+  .lang-menus{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:stretch}
+  .lang-menu-btn{
+    border:2px solid var(--line);background:var(--surface-2);border-radius:15px;
+    min-height:84px;padding:10px 12px;text-align:left;min-width:0;
+    display:flex;flex-direction:column;gap:2px;
+  }
+  .lang-menu-btn:active{border-color:var(--accent);background:var(--accent-soft)}
+  .lang-menu-top{
+    display:flex;align-items:center;justify-content:space-between;gap:6px;
+    font-size:12.5px;font-weight:900;color:var(--ink-2);line-height:1.4;
+  }
+  .lang-menu-open{
+    flex:0 0 auto;background:var(--accent);color:#fff;border-radius:999px;
+    font-size:11.5px;font-weight:900;padding:2px 9px;line-height:1.5;
+  }
+  .lang-menu-btn b{font-size:20px;line-height:1.3;overflow-wrap:anywhere}
+  .lang-menu-note{font-size:11.5px;color:var(--ink-2);line-height:1.45}
+  .lang-menu-arrow{
+    align-self:center;color:var(--accent);font-size:20px;font-weight:900;line-height:1;
+  }
+  @media (max-width:420px){
+    .lang-first{padding:14px 14px 16px}
+    .lang-menu-btn{min-height:80px;padding:9px 10px}
+    .lang-menu-btn b{font-size:17.5px}
+    .lang-menu-top{font-size:11.5px}
+  }
+  /* the language menu sheet: all 11, in their own scripts */
+  .lang-menu-grid{grid-template-columns:repeat(3,1fr)}
+  @media (min-width:720px){.lang-menu-grid{grid-template-columns:repeat(4,1fr)}}
+  .lang-menu-grid .lang-btn{min-height:60px;padding:7px 3px}
+  .lang-menu-grid .lang-btn b{font-size:15.5px;line-height:1.25;overflow-wrap:anywhere}
 
   /* front / back switch */
   .side-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:9px}
@@ -226,9 +256,6 @@
   .copy-side-btn.armed{border-color:#dc2626;color:#dc2626;background:rgba(220,38,38,.07)}
   .side-actions span{font-size:12.5px;color:var(--ink-2);line-height:1.6}
 
-  .lang-row-label{font-size:14.5px;font-weight:900;margin:16px 0 8px;line-height:1.6}
-  .lang-row-label span{color:var(--ink-2);font-weight:700;font-size:13px}
-  .lang-row-label:first-of-type{margin-top:4px}
   /* pictogram line/negative classes (exported SVG carries its own copy) */
   svg .l,svg .m,svg .xl,svg .nl,svg .xln{fill:none;stroke-linecap:round;stroke-linejoin:round}
   svg .l{stroke:currentColor;stroke-width:2.7}
@@ -555,46 +582,55 @@
 <div class="wrap">
 
   <section class="card lang-first" aria-labelledby="h-lang">
-    <h2 id="h-lang"><span class="n">1</span>どの言語にしますか？
+    <h2 id="h-lang"><span class="n">1</span><span data-i18n="langQ">どの言語にしますか？</span>
       <span class="lang-q-sub">What language? · 请选择语言 · 어떤 언어로 할까요? · Chọn ngôn ngữ · Anong wika? · कौन-सी भाषा? · Welke taal? · Bahasa apa? · ภาษาอะไร? · कुन भाषा?</span>
     </h2>
-    <p class="hint"><b id="langSideLabel">表</b>のことばです。たとえばインドの人が日本のお店で使うなら、作る人＝हिन्दी、ボード＝日本語。大きい文字がボード、小さい文字が作る人の言葉です。裏は別の組み合わせにもできます。</p>
-    <p class="lang-row-label">作る人のことば <span>（選ぶときの言葉・小さい文字）</span></p>
-    <div class="lang-grid" id="makerLangGrid" role="group" aria-label="作る人のことば"></div>
-    <p class="lang-row-label">ボードのことば <span>（見せる相手の言葉・大きい文字）</span></p>
-    <div class="lang-grid" id="boardLangGrid" role="group" aria-label="ボードのことば"></div>
+    <p class="hint" id="langHint">表のことばです。下のボタンをタップすると、11言語のメニューが開きます。たとえばインドの人が日本のお店で使うなら、作る人＝हिन्दी、ボード＝日本語。裏は別の組み合わせにもできます。</p>
+    <div class="lang-menus">
+      <button type="button" class="lang-menu-btn" id="makerLangBtn" aria-haspopup="dialog" aria-controls="langOverlay">
+        <span class="lang-menu-top"><span data-i18n="makerLang">作る人のことば</span><span class="lang-menu-open"><span data-i18n="choose">選ぶ</span> ▾</span></span>
+        <b id="makerLangValue">日本語</b>
+        <span class="lang-menu-note" id="makerLangNote">選ぶときの言葉・小さい文字</span>
+      </button>
+      <span class="lang-menu-arrow" aria-hidden="true">→</span>
+      <button type="button" class="lang-menu-btn" id="boardLangBtn" aria-haspopup="dialog" aria-controls="langOverlay">
+        <span class="lang-menu-top"><span data-i18n="boardLang">ボードのことば</span><span class="lang-menu-open"><span data-i18n="choose">選ぶ</span> ▾</span></span>
+        <b id="boardLangValue">日本語</b>
+        <span class="lang-menu-note" id="boardLangNote">見せる相手の言葉・大きい文字</span>
+      </button>
+    </div>
   </section>
 
   <header class="intro">
-    <h1>指差しボード、<span class="hl">作りました</span>。<br />無料で、すぐ使えます。</h1>
-    <p>耳が聞こえない人、声が出しにくい人、言葉が通じにくい人と、<strong>指を指して</strong>やり取りできるボードです。まず<strong>ことば</strong>を選んで、サイズとコマを決め、非常口のマークみたいな<strong>ピクトグラム</strong>や自分の写真を入れるだけ。日本語・英語・中国語・韓国語・ベトナム語・フィリピン語・ヒンディー語・オランダ語・インドネシア語・タイ語・ネパール語で作れて、作る人の言葉とボードの言葉を逆にもできて、<strong>表と裏</strong>で別の内容にもできます。印刷してレジ横や受付に置くもよし、スマホに保存してそのまま見せるもよし。どんな業種でも、そのまま使えます。</p>
-    <div class="steps" aria-label="作り方">
-      <div class="step"><span class="n">1</span><div><b>言語を選ぶ</b><span>作る人とボード、11言語から</span></div></div>
-      <div class="step"><span class="n">2</span><div><b>サイズとコマ数</b><span>A3・A4・はがき・スマホ画面、2〜16コマ</span></div></div>
-      <div class="step"><span class="n">3</span><div><b>コマをタップ</b><span>ピクトグラムか、自分の写真</span></div></div>
-      <div class="step"><span class="n">4</span><div><b>表・裏を作って保存</b><span>画像・PDF（表裏2ページ）・印刷・共有</span></div></div>
+    <h1 data-i18n-html="introTitle">指差しボード、<span class="hl">作りました</span>。<br />無料で、すぐ使えます。</h1>
+    <p data-i18n-html="introBody">耳が聞こえない人、声が出しにくい人、言葉が通じにくい人と、<strong>指を指して</strong>やり取りできるボードです。まず<strong>ことば</strong>を選んで、サイズとコマを決め、非常口のマークみたいな<strong>ピクトグラム</strong>や自分の写真を入れるだけ。日本語・英語・中国語・韓国語・ベトナム語・フィリピン語・ヒンディー語・オランダ語・インドネシア語・タイ語・ネパール語で作れて、作る人の言葉とボードの言葉を逆にもできて、<strong>表と裏</strong>で別の内容にもできます。印刷してレジ横や受付に置くもよし、スマホに保存してそのまま見せるもよし。どんな業種でも、そのまま使えます。</p>
+    <div class="steps" data-i18n-aria="stepsAria" aria-label="作り方">
+      <div class="step"><span class="n">1</span><div><b data-i18n="step1">言語を選ぶ</b><span data-i18n="step1sub">作る人とボード、11言語から</span></div></div>
+      <div class="step"><span class="n">2</span><div><b data-i18n="step2">サイズとコマ数</b><span data-i18n="step2sub">A3・A4・はがき・スマホ画面、2〜16コマ</span></div></div>
+      <div class="step"><span class="n">3</span><div><b data-i18n="step3">コマをタップ</b><span data-i18n="step3sub">ピクトグラムか、自分の写真</span></div></div>
+      <div class="step"><span class="n">4</span><div><b data-i18n="step4">表・裏を作って保存</b><span data-i18n="step4sub">画像・PDF（表裏2ページ）・印刷・共有</span></div></div>
     </div>
   </header>
 
   <main class="layout">
 
     <section class="card sec-size" aria-labelledby="h-size">
-      <h2 id="h-size"><span class="n">2</span>サイズを選ぶ</h2>
-      <p class="hint">印刷する紙の大きさ、またはスマホ画面に合わせてください。A3は壁や窓に貼る大きなポスター向けです。</p>
-      <div class="size-grid" id="sizeGrid" role="group" aria-label="サイズ"></div>
+      <h2 id="h-size"><span class="n">2</span><span data-i18n="sizeH">サイズを選ぶ</span></h2>
+      <p class="hint" data-i18n="sizeHint">印刷する紙の大きさ、またはスマホ画面に合わせてください。A3は壁や窓に貼る大きなポスター向けです。</p>
+      <div class="size-grid" id="sizeGrid" role="group" data-i18n-aria="sizeH" aria-label="サイズ"></div>
     </section>
 
     <section class="card sec-koma" aria-labelledby="h-koma">
-      <h2 id="h-koma"><span class="n">3</span>コマ数を選ぶ</h2>
-      <p class="hint">伝えたいことが多いときはコマを増やし、大きく見せたいときは減らしてください。</p>
-      <div class="koma-grid" id="komaGrid" role="group" aria-label="コマ数"></div>
+      <h2 id="h-koma"><span class="n">3</span><span data-i18n="komaH">コマ数を選ぶ</span></h2>
+      <p class="hint" data-i18n="komaHint">伝えたいことが多いときはコマを増やし、大きく見せたいときは減らしてください。</p>
+      <div class="koma-grid" id="komaGrid" role="group" data-i18n-aria="komaH" aria-label="コマ数"></div>
     </section>
 
     <div class="preview-col">
-      <div class="side-tabs" id="sideTabs" role="group" aria-label="表と裏の切り替え"></div>
+      <div class="side-tabs" id="sideTabs" role="group" data-i18n-aria="sideTabsAria" aria-label="表と裏の切り替え"></div>
       <div class="side-actions">
         <button type="button" class="copy-side-btn" id="copySideBtn">表を裏へコピー</button>
-        <span>裏も別々に作れます。PDFは表・裏の2ページになるので、両面印刷できます。</span>
+        <span data-i18n="copyNote">裏も別々に作れます。PDFは表・裏の2ページになるので、両面印刷できます。</span>
       </div>
       <div class="preview-head">
         <b id="previewTitle">できあがり</b>
@@ -610,32 +646,32 @@
           <div class="board-grid" id="boardGrid"></div>
         </div>
       </div>
-      <p class="preview-note">コマをタップすると、ピクトグラムや写真を入れられます。パソコンでは、写真をコマへドラッグしても入れられます。空のままのコマは白紙になるので、印刷してから手書きで書き足すこともできます。</p>
+      <p class="preview-note" data-i18n="previewNote">コマをタップすると、ピクトグラムや写真を入れられます。パソコンでは、写真をコマへドラッグしても入れられます。空のままのコマは白紙になるので、印刷してから手書きで書き足すこともできます。</p>
     </div>
 
     <section class="card sec-msg" aria-labelledby="h-msg">
-      <h2 id="h-msg"><span class="n">4</span>上のメッセージ</h2>
-      <p class="hint">ボードの上欄に入る言葉です。選ぶだけでも、自由に書き換えても大丈夫です。</p>
-      <div class="preset-list" id="presetList" role="group" aria-label="メッセージの例"></div>
+      <h2 id="h-msg"><span class="n">4</span><span data-i18n="msgH">上のメッセージ</span></h2>
+      <p class="hint" data-i18n="msgHint">ボードの上欄に入る言葉です。選ぶだけでも、自由に書き換えても大丈夫です。</p>
+      <div class="preset-list" id="presetList" role="group" data-i18n-aria="msgH" aria-label="メッセージの例"></div>
       <div class="field">
-        <label for="titleInput">タイトル</label>
+        <label for="titleInput" data-i18n="titleLabel">タイトル</label>
         <input type="text" id="titleInput" value="指差しボード" maxlength="24" />
       </div>
       <div class="field">
-        <label for="msgInput">メッセージ</label>
+        <label for="msgInput" data-i18n="msgLabel">メッセージ</label>
         <textarea id="msgInput" maxlength="80" rows="2"></textarea>
       </div>
     </section>
 
     <section class="card sec-style" aria-labelledby="h-style">
-      <h2 id="h-style"><span class="n">5</span>色と文字</h2>
-      <p class="hint">お店や会社の色に合わせてください。白黒印刷でも読みやすい色も用意しています。</p>
-      <p class="seg-label">色</p>
-      <div class="swatches" id="swatches" role="group" aria-label="色"></div>
-      <p class="seg-label">コマの文字の大きさ</p>
-      <div class="seg" id="labelSeg" role="group" aria-label="文字の大きさ">
-        <button type="button" data-scale="1" aria-pressed="true">標準</button>
-        <button type="button" data-scale="1.28" aria-pressed="false">大きく</button>
+      <h2 id="h-style"><span class="n">5</span><span data-i18n="styleH">色と文字</span></h2>
+      <p class="hint" data-i18n="styleHint">お店や会社の色に合わせてください。白黒印刷でも読みやすい色も用意しています。</p>
+      <p class="seg-label" data-i18n="colorLabel">色</p>
+      <div class="swatches" id="swatches" role="group" data-i18n-aria="colorLabel" aria-label="色"></div>
+      <p class="seg-label" data-i18n="textSizeLabel">コマの文字の大きさ</p>
+      <div class="seg" id="labelSeg" role="group" data-i18n-aria="textSizeLabel" aria-label="文字の大きさ">
+        <button type="button" data-scale="1" aria-pressed="true" data-i18n="standard">標準</button>
+        <button type="button" data-scale="1.28" aria-pressed="false" data-i18n="larger">大きく</button>
       </div>
     </section>
 
@@ -646,91 +682,107 @@
   </main>
 
   <section class="usage" aria-labelledby="h-usage">
-    <h2 id="h-usage">使い方のヒント</h2>
+    <h2 id="h-usage" data-i18n="usageH">使い方のヒント</h2>
     <div class="usage-grid">
       <div class="card">
-        <h3>お店・会社・窓口で</h3>
-        <p>よくある用件を入れて印刷し、レジ横や受付に置いてください。お客さんが指を指すだけで伝わります。耳が聞こえない人、声が出しにくい人、外国から来た人など、いろいろな人に使えます。表は日本語、裏は英語、のように両面で言葉を変えるのもおすすめです。</p>
+        <h3 data-i18n="usage1H">お店・会社・窓口で</h3>
+        <p data-i18n="usage1P">よくある用件を入れて印刷し、レジ横や受付に置いてください。お客さんが指を指すだけで伝わります。耳が聞こえない人、声が出しにくい人、外国から来た人など、いろいろな人に使えます。表は日本語、裏は英語、のように両面で言葉を変えるのもおすすめです。</p>
       </div>
       <div class="card">
-        <h3>自分のスマホに入れて</h3>
-        <p>サイズで「スマホ画面」を選んで画像を保存すれば、いつでも画面で見せられます。家族の顔や行きたい場所など、自分の写真を入れると伝わりやすくなります。</p>
+        <h3 data-i18n="usage2H">自分のスマホに入れて</h3>
+        <p data-i18n="usage2P">サイズで「スマホ画面」を選んで画像を保存すれば、いつでも画面で見せられます。家族の顔や行きたい場所など、自分の写真を入れると伝わりやすくなります。</p>
       </div>
       <div class="card">
-        <h3>作り直しは自由です</h3>
-        <p>季節や行事に合わせて何枚でも作れます。PDFで保存しておけば、次に印刷するときも同じものが出せます。</p>
+        <h3 data-i18n="usage3H">作り直しは自由です</h3>
+        <p data-i18n="usage3P">季節や行事に合わせて何枚でも作れます。PDFで保存しておけば、次に印刷するときも同じものが出せます。</p>
       </div>
     </div>
-    <p class="free-note"><b>この道具は無料です。</b>作ったボードは、お店や会社でそのまま使ってください。</p>
+    <p class="free-note" data-i18n-html="freeNote"><b>この道具は無料です。</b>作ったボードは、お店や会社でそのまま使ってください。</p>
   </section>
 </div>
 
 <!-- export bar -->
-<nav class="export-bar" aria-label="保存と共有">
+<nav class="export-bar" data-i18n-aria="exportAria" aria-label="保存と共有">
   <button type="button" class="primary" id="btnPng">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
-    画像を保存
+    <span data-i18n="saveImage">画像を保存</span>
   </button>
   <button type="button" id="btnPdf">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg>
-    PDF
+    <span>PDF</span>
   </button>
   <button type="button" id="btnPrint">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8V3h10v5"/><rect x="4" y="8" width="16" height="8" rx="2"/><path d="M7 13h10v8H7z"/></svg>
-    印刷
+    <span data-i18n="print">印刷</span>
   </button>
   <button type="button" id="btnShare">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.4 10.8 6.7-4M8.4 13.2l6.7 4"/></svg>
-    共有
+    <span data-i18n="share">共有</span>
   </button>
 </nav>
+
+<!-- language menu: opened from the two compact buttons at the top,
+     so the 11 languages do not take over the page -->
+<div class="overlay" id="langOverlay" role="dialog" aria-modal="true" aria-labelledby="langMenuTitle">
+  <div class="sheet">
+    <div class="sheet-head">
+      <h2 id="langMenuTitle">ことばを選ぶ</h2>
+      <button type="button" class="close-btn" id="langMenuClose" data-i18n-aria="close" aria-label="閉じる">✕</button>
+    </div>
+    <p class="sub" id="langMenuSub"></p>
+    <div class="lang-grid lang-menu-grid" id="langMenuGrid" role="group" data-i18n-aria="langQ" aria-label="言語メニュー"></div>
+    <div class="sheet-actions">
+      <button type="button" class="btn-sub" id="langMenuCancel" data-i18n="cancelKeep">やめる（今のまま）</button>
+    </div>
+  </div>
+</div>
 
 <!-- cell editor -->
 <div class="overlay" id="editorOverlay" role="dialog" aria-modal="true" aria-labelledby="editorTitle">
   <div class="sheet">
     <div class="sheet-head">
       <h2 id="editorTitle">コマに入れる</h2>
-      <button type="button" class="close-btn" id="editorClose" aria-label="閉じる">✕</button>
+      <button type="button" class="close-btn" id="editorClose" data-i18n-aria="close" aria-label="閉じる">✕</button>
     </div>
     <p class="sub" id="editorSub">入れたい絵をタップしてください。「これを入れますか？」と聞くので、「はい」を押すだけです。</p>
 
-    <div class="tabs" role="group" aria-label="入れ方">
+    <div class="tabs" role="group" data-i18n-aria="tabsAria" aria-label="入れ方">
       <button type="button" data-tab="illust" aria-pressed="true">ピクトグラム</button>
       <button type="button" data-tab="photo" aria-pressed="false">自分の写真</button>
       <button type="button" data-tab="text" aria-pressed="false">文字だけ</button>
     </div>
 
     <div class="tab-panel open" id="panel-illust">
-      <div class="cat-row" id="catRow" role="group" aria-label="ピクトグラムの種類"></div>
+      <div class="cat-row" id="catRow" role="group" data-i18n-aria="catAria" aria-label="ピクトグラムの種類"></div>
       <input type="search" class="search-box" id="iconSearch" placeholder="絵を探す（例：トイレ、水、お金、非常口）" aria-label="ピクトグラムを探す" />
       <p class="icon-count" id="iconCount" aria-live="polite"></p>
       <div class="icon-grid" id="iconGrid"></div>
     </div>
 
     <div class="tab-panel" id="panel-photo">
-      <div class="photo-preview" id="photoPreview"><img id="photoPreviewImg" alt="選んだ写真" /></div>
+      <div class="photo-preview" id="photoPreview"><img id="photoPreviewImg" data-i18n-alt="photoAlt" alt="選んだ写真" /></div>
       <button type="button" class="photo-drop" id="photoDrop">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2.5"/><circle cx="12" cy="13" r="3.6"/><path d="M8.5 6 10 3.5h4L15.5 6"/></svg>
-        <b>アルバムから写真を選ぶ</b>
-        <span>商品・メニュー・場所・人の顔など、<br />そのまま見せたい写真が使えます。<br />写真はこの端末の中だけで使います。</span>
+        <b data-i18n="photoDropB">アルバムから写真を選ぶ</b>
+        <span data-i18n-html="photoDropSpan">商品・メニュー・場所・人の顔など、<br />そのまま見せたい写真が使えます。<br />写真はこの端末の中だけで使います。</span>
       </button>
-      <button type="button" class="btn-apply use-btn" id="photoUseBtn" hidden>この写真を入れる</button>
+      <button type="button" class="btn-apply use-btn" id="photoUseBtn" hidden data-i18n="photoUse">この写真を入れる</button>
     </div>
 
     <div class="tab-panel" id="panel-text">
       <div class="field" style="margin-top:0">
-        <label for="bigTextInput">大きく見せる文字</label>
-        <textarea id="bigTextInput" maxlength="40" rows="2" placeholder="例：袋はいりません"></textarea>
+        <label for="bigTextInput" data-i18n="bigTextLabel">大きく見せる文字</label>
+        <textarea id="bigTextInput" maxlength="40" rows="2" data-i18n-ph="bigTextPh" placeholder="例：袋はいりません"></textarea>
       </div>
-      <p class="sub" style="margin:10px 0 0">絵がなくても、大きな文字だけで伝わることがあります。</p>
-      <button type="button" class="btn-apply use-btn" id="textUseBtn">この文字を入れる</button>
+      <p class="sub" style="margin:10px 0 0" data-i18n="bigTextNote">絵がなくても、大きな文字だけで伝わることがあります。</p>
+      <button type="button" class="btn-apply use-btn" id="textUseBtn" data-i18n="textUse">この文字を入れる</button>
     </div>
 
     <div class="sheet-actions">
       <div class="btn-row three">
-        <button type="button" class="btn-sub" id="movePrev">← 前へ移動</button>
-        <button type="button" class="btn-sub danger" id="editorClear">空にする</button>
-        <button type="button" class="btn-sub" id="moveNext">次へ移動 →</button>
+        <button type="button" class="btn-sub" id="movePrev" data-i18n="movePrev">← 前へ移動</button>
+        <button type="button" class="btn-sub danger" id="editorClear" data-i18n="clearCell">空にする</button>
+        <button type="button" class="btn-sub" id="moveNext" data-i18n="moveNext">次へ移動 →</button>
       </div>
     </div>
   </div>
@@ -741,24 +793,24 @@
   <div class="sheet confirm-sheet">
     <div class="sheet-head">
       <h2 id="confirmTitle">これを入れますか？</h2>
-      <button type="button" class="close-btn" id="confirmClose" aria-label="閉じる">✕</button>
+      <button type="button" class="close-btn" id="confirmClose" data-i18n-aria="close" aria-label="閉じる">✕</button>
     </div>
     <p class="sub" id="confirmSub"></p>
     <div class="confirm-preview" id="confirmPreview"></div>
     <div class="field" id="confirmFitField" hidden>
-      <label>写真の見せ方</label>
-      <div class="seg" id="confirmFitSeg" role="group" aria-label="写真の見せ方">
-        <button type="button" data-fit="cover" aria-pressed="true">いっぱいに表示</button>
-        <button type="button" data-fit="contain" aria-pressed="false">全体を表示</button>
+      <label data-i18n="fitLabel">写真の見せ方</label>
+      <div class="seg" id="confirmFitSeg" role="group" data-i18n-aria="fitLabel" aria-label="写真の見せ方">
+        <button type="button" data-fit="cover" aria-pressed="true" data-i18n="fitCover">いっぱいに表示</button>
+        <button type="button" data-fit="contain" aria-pressed="false" data-i18n="fitContain">全体を表示</button>
       </div>
     </div>
     <div class="field">
-      <label for="confirmLabel">コマの下の言葉</label>
-      <input type="text" id="confirmLabel" maxlength="24" placeholder="例：トイレ" />
+      <label for="confirmLabel" data-i18n="confirmLabel">コマの下の言葉</label>
+      <input type="text" id="confirmLabel" maxlength="24" data-i18n-ph="confirmLabelPh" placeholder="例：トイレ" />
     </div>
     <div class="field">
-      <label for="confirmSubInput">小さい文字（英語・ふりがななど、なくてもOK）</label>
-      <input type="text" id="confirmSubInput" maxlength="32" placeholder="例：Restroom" />
+      <label for="confirmSubInput" data-i18n="confirmSubLabel">小さい文字（英語・ふりがななど、なくてもOK）</label>
+      <input type="text" id="confirmSubInput" maxlength="32" data-i18n-ph="confirmSubPh" placeholder="例：Restroom" />
     </div>
     <div class="sheet-actions">
       <button type="button" class="btn-apply" id="confirmYes">はい、入れる</button>
@@ -771,19 +823,19 @@
 <div class="overlay" id="printOverlay" role="dialog" aria-modal="true" aria-labelledby="printTitle">
   <div class="sheet print-sheet">
     <div class="sheet-head">
-      <h2 id="printTitle">印刷のしかた</h2>
-      <button type="button" class="close-btn" id="printClose" aria-label="閉じる">✕</button>
+      <h2 id="printTitle" data-i18n="printTitle">印刷のしかた</h2>
+      <button type="button" class="close-btn" id="printClose" data-i18n-aria="close" aria-label="閉じる">✕</button>
     </div>
-    <p class="sub">いちばん確実なのは、PDFを保存してから印刷する方法です。選んだサイズちょうどで出ます。裏も作ったときは表・裏の2ページになるので、プリンターの両面印刷で1枚にできます。</p>
+    <p class="sub" data-i18n="printSub">いちばん確実なのは、PDFを保存してから印刷する方法です。選んだサイズちょうどで出ます。裏も作ったときは表・裏の2ページになるので、プリンターの両面印刷で1枚にできます。</p>
     <ol>
-      <li>下の「PDFを保存」を押す</li>
-      <li>保存したPDFを開く</li>
-      <li>プリンターやコンビニ印刷で、そのまま印刷する</li>
+      <li data-i18n="printStep1">下の「PDFを保存」を押す</li>
+      <li data-i18n="printStep2">保存したPDFを開く</li>
+      <li data-i18n="printStep3">プリンターやコンビニ印刷で、そのまま印刷する</li>
     </ol>
-    <div class="note"><b>この画面から直接印刷もできます。</b>ブラウザやスマホのメニューで「印刷」を選ぶと、ボードだけが印刷されます。そのときは用紙サイズを、選んだサイズに合わせてください。</div>
+    <div class="note" data-i18n-html="printNote"><b>この画面から直接印刷もできます。</b>ブラウザやスマホのメニューで「印刷」を選ぶと、ボードだけが印刷されます。そのときは用紙サイズを、選んだサイズに合わせてください。</div>
     <div class="sheet-actions">
-      <button type="button" class="btn-apply" id="printPdfBtn">PDFを保存</button>
-      <button type="button" class="btn-sub" id="printBackBtn">戻る</button>
+      <button type="button" class="btn-apply" id="printPdfBtn" data-i18n="savePdf">PDFを保存</button>
+      <button type="button" class="btn-sub" id="printBackBtn" data-i18n="goBack">戻る</button>
     </div>
   </div>
 </div>
@@ -793,16 +845,16 @@
   <div class="sheet">
     <div class="sheet-head">
       <h2 id="saveTitle">できました</h2>
-      <button type="button" class="close-btn" id="saveClose" aria-label="閉じる">✕</button>
+      <button type="button" class="close-btn" id="saveClose" data-i18n-aria="close" aria-label="閉じる">✕</button>
     </div>
     <p class="sub" id="saveSub"></p>
-    <div class="save-preview"><img id="savePreviewImg" alt="できあがった指差しボード" /></div>
+    <div class="save-preview"><img id="savePreviewImg" data-i18n-alt="saveAlt" alt="できあがった指差しボード" /></div>
     <p class="save-hint" id="saveHint"></p>
     <div class="sheet-actions">
       <button type="button" class="btn-apply" id="savePrimaryBtn">保存する</button>
       <div class="btn-row">
-        <button type="button" class="btn-sub" id="saveDownloadBtn">ダウンロード</button>
-        <button type="button" class="btn-sub" id="saveBackBtn">戻る</button>
+        <button type="button" class="btn-sub" id="saveDownloadBtn" data-i18n="downloadBtn">ダウンロード</button>
+        <button type="button" class="btn-sub" id="saveBackBtn" data-i18n="goBack">戻る</button>
       </div>
     </div>
   </div>
@@ -1398,7 +1450,7 @@ var state = {
   sides:[makeSide(), makeSide()]
 };
 function curSide(){ return state.sides[state.side]; }
-function sideName(i){ return i === 0 ? "表" : "裏"; }
+function sideName(i){ return t(i === 0 ? "front" : "back"); }
 function sideFilled(i){
   var n = 0;
   for(var k=0;k<state.count;k++) if(state.sides[i].cells[k]) n++;
@@ -1475,15 +1527,15 @@ function renderBoard(){
       btn.className = "cell" + (cell ? "" : " empty");
       var html = "";
       if(!cell){
-        btn.setAttribute("aria-label", (idx+1)+"番目のコマ。タップして入れる");
+        btn.setAttribute("aria-label", t("cellEmptyAria", {n: idx+1}));
         html = '<span class="cell-num">'+(idx+1)+'</span>' +
           '<span class="cell-main"><span class="empty-inner">' +
-          '<span class="plus">+</span><span>タップして入れる</span></span></span>';
+          '<span class="plus">+</span><span>' + esc(t("tapToAdd")) + '</span></span></span>';
       } else {
         filled++;
-        var name = cell.label || cell.bigText || "入れたもの";
-        btn.setAttribute("aria-label", (idx+1)+"番目のコマ："+name+"。タップして変える");
-        html = '<span class="edit-pill">編集</span><span class="cell-main">';
+        var name = cell.label || cell.bigText || t("cellItem");
+        btn.setAttribute("aria-label", t("cellFilledAria", {n: idx+1, name: name}));
+        html = '<span class="edit-pill">' + esc(t("edit")) + '</span><span class="cell-main">';
         if(cell.type==="illust"){
           var ic = iconById(cell.iconId);
           html += '<span class="picto-tile">'+(ic?iconSvg(ic, "#ffffff", theme.accent):"")+'</span>';
@@ -1511,18 +1563,18 @@ function renderBoard(){
           var prev = curSide().cells[idx];
           curSide().cells[idx] = {type:"photo", src:src, img:img, fit:"cover",
             label:(prev&&prev.label)||"", sub:(prev&&prev.sub)||""};
-          renderBoard(); toast((idx+1)+"番目のコマに写真を入れました");
+          renderBoard(); toast(t("toastPhotoAdded", {n: idx+1}));
         });
       });
       grid.appendChild(btn);
     })(idx);
   }
   document.getElementById("fillCount").textContent =
-    size.name + " ・ " + state.count + "コマ ・ " + sideName(state.side) +
-    "の入力済み " + filled + "/" + state.count;
+    t("fillCount", {size: t("size_" + size.id), count: state.count,
+      side: sideName(state.side), filled: filled});
   document.getElementById("previewTitle").textContent =
-    sideName(state.side) + "のできあがり" +
-    (filled === 0 ? "（コマをタップして入れてください）" : "");
+    t("previewDone", {side: sideName(state.side)}) +
+    (filled === 0 ? t("previewTap") : "");
   renderSideTabs();
 }
 
@@ -1534,22 +1586,22 @@ function renderSideTabs(){
     var b = document.createElement("button");
     b.type = "button"; b.className = "side-tab";
     b.setAttribute("aria-pressed", String(i === state.side));
-    b.setAttribute("aria-label", sideName(i) + "を作る");
+    b.setAttribute("aria-label", sideName(i));
     var sd = state.sides[i];
-    b.innerHTML = "<b>" + sideName(i) + "</b><span>" +
-      LANGS[sd.lang].name +
-      (sd.subLang !== sd.lang ? "／" + LANGS[sd.subLang].name : "") +
-      " ・ 入力済み " + sideFilled(i) + "/" + state.count + "</span>";
+    b.innerHTML = "<b>" + esc(sideName(i)) + "</b><span>" +
+      esc(LANGS[sd.lang].name) +
+      (sd.subLang !== sd.lang ? "／" + esc(LANGS[sd.subLang].name) : "") +
+      " ・ " + esc(t("filled", {filled: sideFilled(i), count: state.count})) + "</span>";
     b.addEventListener("click", function(){ switchSide(i); });
     g.appendChild(b);
   });
   var copyBtn = document.getElementById("copySideBtn");
   if(!copyArmed){
-    copyBtn.textContent = sideName(state.side) + "を" + sideName(1 - state.side) + "へコピー";
+    copyBtn.textContent = t("copySide", {from: sideName(state.side), to: sideName(1 - state.side)});
   }
   if(!resetArmed){
     document.getElementById("resetBtn").textContent =
-      sideName(state.side) + "のコマを全部空にする";
+      t("resetSide", {side: sideName(state.side)});
   }
 }
 function switchSide(i){
@@ -1561,14 +1613,14 @@ function switchSide(i){
   document.getElementById("titleInput").value = curSide().title;
 document.getElementById("msgInput").value = curSide().message;
   renderLangs(); renderPresets(); renderBoard();
-  toast(sideName(i) + "を作っています");
+  toast(t("toastSideMaking", {side: sideName(i)}));
 }
 document.getElementById("copySideBtn").addEventListener("click", function(){
   var btn = this, from = state.side, to = 1 - state.side;
   var targetUsed = to === 1 ? backUsed() : sideFilled(0) > 0;
   if(targetUsed && !copyArmed){
     copyArmed = true; btn.classList.add("armed");
-    btn.textContent = sideName(to) + "は上書きされます。もう一度押してください";
+    btn.textContent = t("copyOverwrite", {to: sideName(to)});
     copyTimer = setTimeout(function(){
       copyArmed = false; btn.classList.remove("armed"); renderSideTabs();
     }, 4000);
@@ -1581,7 +1633,7 @@ document.getElementById("copySideBtn").addEventListener("click", function(){
     cells: src.cells.map(function(c){ return c ? Object.assign({}, c) : null; })
   };
   renderBoard();
-  toast(sideName(from) + "を" + sideName(to) + "へコピーしました");
+  toast(t("toastCopied", {from: sideName(from), to: sideName(to)}));
 });
 
 /* ================= controls ================= */
@@ -1594,7 +1646,7 @@ function renderSizes(){
     var maxH = 44, maxW = 44, r = s.mmW/s.mmH, w, h;
     if(r >= 1){ w = maxW; h = Math.max(14, maxW/r); } else { h = maxH; w = Math.max(14, maxH*r); }
     b.innerHTML = '<span class="shape" style="width:'+w+'px;height:'+h+'px"></span>' +
-      '<b>'+esc(s.name)+'</b><span>'+esc(s.dims)+'</span>';
+      '<b>'+esc(t("size_" + s.id))+'</b><span>'+esc(s.dims)+'</span>';
     b.addEventListener("click", function(){ state.sizeId = s.id; renderSizes(); renderBoard(); });
     g.appendChild(b);
   });
@@ -1605,7 +1657,7 @@ function renderKoma(){
     var b = document.createElement("button");
     b.type = "button"; b.className = "koma-btn";
     b.setAttribute("aria-pressed", String(n===state.count));
-    b.innerHTML = '<b>'+n+'</b><span>コマ</span>';
+    b.innerHTML = '<b>'+n+'</b><span>'+esc(t("komaUnit"))+'</span>';
     b.addEventListener("click", function(){ state.count = n; renderKoma(); renderBoard(); });
     g.appendChild(b);
   });
@@ -1623,11 +1675,53 @@ function renderLangGrid(gridId, current, onPick){
   });
 }
 function renderLangs(){
-  document.getElementById("langSideLabel").textContent = sideName(state.side);
-  renderLangGrid("makerLangGrid", curSide().subLang, setMakerLang);
-  renderLangGrid("boardLangGrid", curSide().lang, setBoardLang);
+  var maker = LANGS[curSide().subLang], board = LANGS[curSide().lang];
+  document.getElementById("langHint").textContent =
+    t("langHint", {side: sideName(state.side)});
+  document.getElementById("makerLangValue").textContent = maker.name;
+  document.getElementById("makerLangNote").textContent = t("makerNote");
+  document.getElementById("makerLangBtn").setAttribute("aria-label",
+    t("makerBtnAria", {name: maker.name}));
+  document.getElementById("boardLangValue").textContent = board.name;
+  document.getElementById("boardLangNote").textContent = t("boardNote");
+  document.getElementById("boardLangBtn").setAttribute("aria-label",
+    t("boardBtnAria", {name: board.name}));
   applyMakerUI();
 }
+/* The languages sit in a menu sheet, opened from the two compact
+   buttons at the top, instead of two always-open grids that made
+   the page very long. */
+var langMenuTarget = "maker", langMenuReturnFocus = null;
+function openLangMenu(target){
+  langMenuTarget = target;
+  langMenuReturnFocus = document.getElementById(target === "maker" ? "makerLangBtn" : "boardLangBtn");
+  document.getElementById("langMenuTitle").textContent =
+    t(target === "maker" ? "langMenuMakerTitle" : "langMenuBoardTitle");
+  document.getElementById("langMenuSub").textContent =
+    t(target === "maker" ? "langMenuMakerSub" : "langMenuBoardSub",
+      {side: sideName(state.side)});
+  renderLangGrid("langMenuGrid",
+    target === "maker" ? curSide().subLang : curSide().lang,
+    function(code){
+      closeLangMenu();
+      if(target === "maker") setMakerLang(code); else setBoardLang(code);
+    });
+  document.getElementById("langOverlay").classList.add("open");
+  document.getElementById("langMenuClose").focus();
+}
+function closeLangMenu(){
+  var overlay = document.getElementById("langOverlay");
+  if(!overlay.classList.contains("open")) return;
+  overlay.classList.remove("open");
+  if(langMenuReturnFocus) langMenuReturnFocus.focus();
+}
+document.getElementById("makerLangBtn").addEventListener("click", function(){ openLangMenu("maker"); });
+document.getElementById("boardLangBtn").addEventListener("click", function(){ openLangMenu("board"); });
+document.getElementById("langMenuClose").addEventListener("click", closeLangMenu);
+document.getElementById("langMenuCancel").addEventListener("click", closeLangMenu);
+document.getElementById("langOverlay").addEventListener("click", function(e){
+  if(e.target === this) closeLangMenu();
+});
 /* The maker's language words the choosing screens (categories, tabs,
    confirm), so a maker who cannot read Japanese can still pick. */
 var CAT_I18N = {
@@ -1653,9 +1747,50 @@ var MAKER_UI = {
   th:{picto:"ภาพสัญลักษณ์",photo:"รูปของคุณ",text:"เฉพาะตัวอักษร",search:"ค้นหาภาพ (เช่น ห้องน้ำ น้ำ)",confirm:"ใช้ภาพนี้ไหม?",yes:"ใช่ ใช้ภาพนี้",no:"ไม่ เลือกใหม่"},
   ne:{picto:"पिक्टोग्राम",photo:"तपाईंको फोटो",text:"केवल अक्षर",search:"चित्र खोज्नुहोस् (जस्तै शौचालय, पानी)",confirm:"के यही लगाउने?",yes:"हो, लगाउनुहोस्",no:"होइन, फेरि छान्नुहोस्"}
 };
+/* Full interface wording in the maker's language: choosing a language
+   re-words the whole page, not just the board, so a maker who cannot
+   read Japanese can still read every explanation and button. */
+var UI_I18N = {
+ja:{"langQ": "どの言語にしますか？", "langHint": "{side}のことばです。下のボタンをタップすると、11言語のメニューが開きます。たとえばインドの人が日本のお店で使うなら、作る人＝हिन्दी、ボード＝日本語。裏は別の組み合わせにもできます。", "makerLang": "作る人のことば", "boardLang": "ボードのことば", "choose": "選ぶ", "makerNote": "選ぶときの言葉・小さい文字", "boardNote": "見せる相手の言葉・大きい文字", "introTitle": "指差しボード、<span class=\"hl\">作りました</span>。<br />無料で、すぐ使えます。", "introBody": "耳が聞こえない人、声が出しにくい人、言葉が通じにくい人と、<strong>指を指して</strong>やり取りできるボードです。ことばを選んで、サイズとコマを決め、<strong>ピクトグラム</strong>や自分の写真を入れるだけ。<strong>表と裏</strong>で別の内容にもできます。印刷してレジ横や受付に置くもよし、スマホに保存してそのまま見せるもよし。", "stepsAria": "作り方", "step1": "言語を選ぶ", "step1sub": "作る人とボード、11言語から", "step2": "サイズとコマ数", "step2sub": "A3・A4・はがき・スマホ画面、2〜16コマ", "step3": "コマをタップ", "step3sub": "ピクトグラムか、自分の写真", "step4": "表・裏を作って保存", "step4sub": "画像・PDF（表裏2ページ）・印刷・共有", "sizeH": "サイズを選ぶ", "sizeHint": "印刷する紙の大きさ、またはスマホ画面に合わせてください。A3は壁や窓に貼る大きなポスター向けです。", "komaH": "コマ数を選ぶ", "komaHint": "伝えたいことが多いときはコマを増やし、大きく見せたいときは減らしてください。", "komaUnit": "コマ", "size_a3p": "A3 たて", "size_a3l": "A3 よこ", "size_a4p": "A4 たて", "size_a4l": "A4 よこ", "size_a5p": "A5 たて", "size_hagaki": "はがき", "size_card": "カード", "size_phone": "スマホ画面", "front": "表", "back": "裏", "sideTabsAria": "表と裏の切り替え", "copySide": "{from}を{to}へコピー", "copyOverwrite": "{to}は上書きされます。もう一度押してください", "copyNote": "裏も別々に作れます。PDFは表・裏の2ページになるので、両面印刷できます。", "previewDone": "{side}のできあがり", "previewTap": "（コマをタップして入れてください）", "fillCount": "{size} ・ {count}コマ ・ {side}の入力済み {filled}/{count}", "filled": "入力済み {filled}/{count}", "previewNote": "コマをタップすると、ピクトグラムや写真を入れられます。パソコンでは、写真をコマへドラッグしても入れられます。空のままのコマは白紙になるので、印刷してから手書きで書き足すこともできます。", "tapToAdd": "タップして入れる", "edit": "編集", "cellEmptyAria": "{n}番目のコマ。タップして入れる", "cellFilledAria": "{n}番目のコマ：{name}。タップして変える", "cellItem": "入れたもの", "msgH": "上のメッセージ", "msgHint": "ボードの上欄に入る言葉です。選ぶだけでも、自由に書き換えても大丈夫です。", "titleLabel": "タイトル", "msgLabel": "メッセージ", "styleH": "色と文字", "styleHint": "お店や会社の色に合わせてください。白黒印刷でも読みやすい色も用意しています。", "colorLabel": "色", "textSizeLabel": "コマの文字の大きさ", "standard": "標準", "larger": "大きく", "color_blue": "青", "color_green": "緑", "color_orange": "オレンジ", "color_purple": "むらさき", "color_pink": "ピンク", "color_black": "白黒", "resetSide": "{side}のコマを全部空にする", "resetConfirm": "{side}を本当に全部空にしますか？ もう一度押してください", "usageH": "使い方のヒント", "usage1H": "お店・会社・窓口で", "usage1P": "よくある用件を入れて印刷し、レジ横や受付に置いてください。お客さんが指を指すだけで伝わります。耳が聞こえない人、声が出しにくい人、外国から来た人など、いろいろな人に使えます。表は日本語、裏は英語、のように両面で言葉を変えるのもおすすめです。", "usage2H": "自分のスマホに入れて", "usage2P": "サイズで「スマホ画面」を選んで画像を保存すれば、いつでも画面で見せられます。家族の顔や行きたい場所など、自分の写真を入れると伝わりやすくなります。", "usage3H": "作り直しは自由です", "usage3P": "季節や行事に合わせて何枚でも作れます。PDFで保存しておけば、次に印刷するときも同じものが出せます。", "freeNote": "<b>この道具は無料です。</b>作ったボードは、お店や会社でそのまま使ってください。", "exportAria": "保存と共有", "saveImage": "画像を保存", "print": "印刷", "share": "共有", "close": "閉じる", "cancelKeep": "やめる（今のまま）", "langMenuMakerTitle": "作る人のことばを選ぶ", "langMenuBoardTitle": "ボードのことばを選ぶ", "langMenuMakerSub": "{side}の、選ぶときに使う言葉です。コマの下の小さい文字もこの言葉になります。タップすると決まります。", "langMenuBoardSub": "{side}の、見せる相手の言葉です。ボードの大きい文字がこの言葉になります。タップすると決まります。", "makerBtnAria": "作る人のことば：今は{name}。タップしてメニューから選ぶ", "boardBtnAria": "ボードのことば：今は{name}。タップしてメニューから選ぶ", "editorTitleAdd": "{side}・{n}番目のコマに入れる", "editorTitleChange": "{side}・{n}番目のコマを変える", "editorSub": "非常口のマークみたいなシンプルな絵が全部で{total}種類あります。入れたい絵をタップしてください。「これを入れますか？」と聞くので、「はい」を押すだけです。", "tabsAria": "入れ方", "catAria": "ピクトグラムの種類", "kinds": "{n}種類", "iconCountCat": "{cat}：{n}種類（全部で{total}種類あります）", "iconCountSearch": "「{q}」で探した結果：{n}種類（全部で{total}種類あります）", "iconEmpty": "見つかりませんでした。別の言葉で探してみてください。", "photoDropB": "アルバムから写真を選ぶ", "photoDropSpan": "商品・メニュー・場所・人の顔など、<br />そのまま見せたい写真が使えます。<br />写真はこの端末の中だけで使います。", "photoUse": "この写真を入れる", "photoAlt": "選んだ写真", "bigTextLabel": "大きく見せる文字", "bigTextPh": "例：袋はいりません", "bigTextNote": "絵がなくても、大きな文字だけで伝わることがあります。", "textUse": "この文字を入れる", "movePrev": "← 前へ移動", "clearCell": "空にする", "moveNext": "次へ移動 →", "confirmPhoto": "この写真を入れますか？", "confirmText": "この文字を入れますか？", "confirmSub": "{side}の{n}番目のコマに入れます。下の言葉は、このまま変えても大丈夫です。", "fitLabel": "写真の見せ方", "fitCover": "いっぱいに表示", "fitContain": "全体を表示", "confirmLabel": "コマの下の言葉", "confirmLabelPh": "例：トイレ", "confirmSubLabel": "小さい文字（なくてもOK）", "confirmSubPh": "例：Restroom", "printTitle": "印刷のしかた", "printSub": "いちばん確実なのは、PDFを保存してから印刷する方法です。選んだサイズちょうどで出ます。裏も作ったときは表・裏の2ページになるので、プリンターの両面印刷で1枚にできます。", "printStep1": "下の「PDFを保存」を押す", "printStep2": "保存したPDFを開く", "printStep3": "プリンターやコンビニ印刷で、そのまま印刷する", "printNote": "<b>この画面から直接印刷もできます。</b>ブラウザやスマホのメニューで「印刷」を選ぶと、ボードだけが印刷されます。そのときは用紙サイズを、選んだサイズに合わせてください。", "savePdf": "PDFを保存", "goBack": "戻る", "downloadBtn": "ダウンロード", "saveAlt": "できあがった指差しボード", "imageDone": "{side}の画像ができました", "shareImageDone": "共有する{side}の画像ができました", "pdfDone": "PDFができました", "pdf2Done": "表・裏2ページのPDFができました", "pdf2Note": "1ページ目が表、2ページ目が裏です。プリンターの両面印刷で1枚にできます。", "emptyNote": "{side}のコマはまだ空なので、白紙のボードとして出しています。印刷して手書きで書き足せます。", "otherSideNote": "これは{side}の画像です。もう片面は、{other}に切り替えてから保存してください。PDFなら表・裏が2ページで出ます。", "saveHintPdf": "<b>保存のしかた：</b>下のボタンを押して、保存先を選んでください。保存したPDFをそのまま印刷できます。", "saveHintPng": "<b>保存のしかた：</b>上の画像を<b>長押し</b>して「写真に保存」を選ぶか、下のボタンを押して「画像を保存」を選んでください。", "chooseSavePlace": "保存先を選ぶ", "saveToPhotos": "写真に保存する", "download": "ダウンロードする", "toastPhotoAdded": "{n}番目のコマに写真を入れました", "toastSideMaking": "{side}を作っています", "toastCopied": "{from}を{to}へコピーしました", "toastBoardLang": "{side}のボードのことばを「{name}」にしました", "toastMakerLang": "作る人のことばを「{name}」にしました", "toastResetDone": "{side}のコマを全部空にしました", "toastChooseImageFile": "画像ファイルを選んでください", "toastPhotoUnreadable": "この写真は読み込めませんでした", "toastCellAdded": "{side}の{n}番目のコマに入れました", "toastChoosePhoto": "写真を選んでください", "toastEnterBigText": "大きく見せる文字を入れてください", "toastCellCleared": "コマを空にしました", "toastMoved": "{n}番目のコマへ移動しました", "toastDownloadStarted": "ダウンロードを始めました。見つからないときは画像の長押しをお試しください", "toastSavedShared": "保存・共有しました", "toastShareFailed": "共有できなかったため、ダウンロードを始めました", "toastMakingImage": "画像を作っています…", "toastMakeFailed": "作れませんでした。もう一度お試しください", "toastMakingPdf": "PDFを作っています…", "toastPdfFailed": "PDFを作れませんでした。もう一度お試しください"},
+en:{"langQ": "Which language?", "langHint": "Languages for the {side}. Tap a button below to open the menu of 11 languages. For example, if a person from India uses this in a Japanese shop: maker = हिन्दी, board = 日本語. The back can use a different pair.", "makerLang": "Maker's language", "boardLang": "Board language", "choose": "Choose", "makerNote": "For choosing · small text", "boardNote": "For the other person · large text", "introTitle": "A pointing board,<br /><span class=\"hl\">ready to make</span>. Free and quick.", "introBody": "A board for communicating by <strong>pointing</strong> with people who are deaf, have difficulty speaking, or don't share your language. Choose the languages, size and number of cells, then add <strong>pictograms</strong> or your own photos. The <strong>front and back</strong> can hold different content. Print it for the counter, or save it on your phone and show the screen.", "stepsAria": "How to make it", "step1": "Choose languages", "step1sub": "Maker and board, from 11 languages", "step2": "Size and cells", "step2sub": "A3, A4, postcard, phone screen; 2–16 cells", "step3": "Tap a cell", "step3sub": "A pictogram or your own photo", "step4": "Make front & back, save", "step4sub": "Image, PDF (2 pages), print, share", "sizeH": "Choose a size", "sizeHint": "Match the paper you will print on, or your phone screen. A3 is for a large poster on a wall or window.", "komaH": "Choose the number of cells", "komaHint": "More cells for more things to say; fewer cells to show each one bigger.", "komaUnit": "cells", "size_a3p": "A3 portrait", "size_a3l": "A3 landscape", "size_a4p": "A4 portrait", "size_a4l": "A4 landscape", "size_a5p": "A5 portrait", "size_hagaki": "Postcard", "size_card": "Card", "size_phone": "Phone screen", "front": "Front", "back": "Back", "sideTabsAria": "Switch front and back", "copySide": "Copy {from} to {to}", "copyOverwrite": "{to} will be overwritten. Press again.", "copyNote": "The back can be made separately. The PDF has front and back as 2 pages, so you can print double-sided.", "previewDone": "{side} preview", "previewTap": " (tap a cell to add)", "fillCount": "{size} · {count} cells · {side} filled {filled}/{count}", "filled": "Filled {filled}/{count}", "previewNote": "Tap a cell to add a pictogram or photo. On a computer you can also drag a photo onto a cell. Empty cells print blank, so you can write on them by hand after printing.", "tapToAdd": "Tap to add", "edit": "Edit", "cellEmptyAria": "Cell {n}. Tap to add.", "cellFilledAria": "Cell {n}: {name}. Tap to change.", "cellItem": "added item", "msgH": "Top message", "msgHint": "The words at the top of the board. Pick one, or rewrite it freely.", "titleLabel": "Title", "msgLabel": "Message", "styleH": "Colour and text", "styleHint": "Match your shop or company colour. There is also a colour that reads well in black-and-white printing.", "colorLabel": "Colour", "textSizeLabel": "Cell text size", "standard": "Standard", "larger": "Larger", "color_blue": "Blue", "color_green": "Green", "color_orange": "Orange", "color_purple": "Purple", "color_pink": "Pink", "color_black": "Black & white", "resetSide": "Clear all cells on the {side}", "resetConfirm": "Really clear the whole {side}? Press again.", "usageH": "Tips for using it", "usage1H": "At a shop, company or counter", "usage1P": "Add the things people often need, print it, and put it by the register or reception. Customers just point. It helps deaf people, people who have difficulty speaking, visitors from other countries, and many others. Try a different language on each side, like Japanese on the front and English on the back.", "usage2H": "On your own phone", "usage2P": "Choose “Phone screen” as the size and save the image, then show it any time. Adding your own photos, like family faces or places you want to go, makes it easier to understand.", "usage3H": "Remake it any time", "usage3P": "Make as many as you like for seasons and events. Save the PDF and you can print the same board again later.", "freeNote": "<b>This tool is free.</b> Use the board you make in your shop or company as it is.", "exportAria": "Save and share", "saveImage": "Save image", "print": "Print", "share": "Share", "close": "Close", "cancelKeep": "Cancel (keep as is)", "langMenuMakerTitle": "Choose the maker's language", "langMenuBoardTitle": "Choose the board language", "langMenuMakerSub": "The language you use while choosing on the {side}. The small text under each cell will also be in this language. Tap to decide.", "langMenuBoardSub": "The language of the person you show the {side} to. The large text on the board will be in this language. Tap to decide.", "makerBtnAria": "Maker's language: now {name}. Tap to choose from the menu.", "boardBtnAria": "Board language: now {name}. Tap to choose from the menu.", "editorTitleAdd": "{side} · add to cell {n}", "editorTitleChange": "{side} · change cell {n}", "editorSub": "There are {total} simple pictures, like emergency-exit signs. Tap the picture you want. It will ask “Use this one?” — just press yes.", "tabsAria": "How to add", "catAria": "Pictogram categories", "kinds": "{n} kinds", "iconCountCat": "{cat}: {n} kinds ({total} in total)", "iconCountSearch": "Results for “{q}”: {n} kinds ({total} in total)", "iconEmpty": "Not found. Try another word.", "photoDropB": "Choose a photo from your album", "photoDropSpan": "Products, menus, places, faces —<br />any photo you want to show as it is.<br />Photos stay on this device.", "photoUse": "Use this photo", "photoAlt": "Chosen photo", "bigTextLabel": "Text to show large", "bigTextPh": "e.g. No bag, please", "bigTextNote": "Sometimes large text alone says it, with no picture.", "textUse": "Use this text", "movePrev": "← Move earlier", "clearCell": "Clear", "moveNext": "Move later →", "confirmPhoto": "Use this photo?", "confirmText": "Use this text?", "confirmSub": "It goes into cell {n} on the {side}. You can change the words below.", "fitLabel": "How the photo shows", "fitCover": "Fill the cell", "fitContain": "Show whole photo", "confirmLabel": "Words under the cell", "confirmLabelPh": "e.g. Restroom", "confirmSubLabel": "Small text (optional)", "confirmSubPh": "e.g. トイレ", "printTitle": "How to print", "printSub": "The surest way is to save the PDF first, then print it. It comes out at exactly the chosen size. If you made a back, front and back are 2 pages, so double-sided printing puts them on one sheet.", "printStep1": "Press “Save PDF” below", "printStep2": "Open the saved PDF", "printStep3": "Print it as it is, on a printer or at a convenience store", "printNote": "<b>You can also print directly from this screen.</b> Choose “Print” in your browser or phone menu and only the board prints. Set the paper size to the size you chose.", "savePdf": "Save PDF", "goBack": "Back", "downloadBtn": "Download", "saveAlt": "The finished pointing board", "imageDone": "{side} image is ready", "shareImageDone": "{side} image for sharing is ready", "pdfDone": "PDF is ready", "pdf2Done": "Front-and-back 2-page PDF is ready", "pdf2Note": "Page 1 is the front and page 2 is the back. Double-sided printing puts them on one sheet.", "emptyNote": "The {side} cells are still empty, so this is a blank board. Print it and write on it by hand.", "otherSideNote": "This is the {side} image. For the other side, switch to the {other} and save again. The PDF gives front and back as 2 pages.", "saveHintPdf": "<b>How to save:</b> press the button below and choose where to save. You can print the saved PDF as it is.", "saveHintPng": "<b>How to save:</b> <b>long-press</b> the image above and choose “Save to Photos”, or press the button below and choose “Save image”.", "chooseSavePlace": "Choose where to save", "saveToPhotos": "Save to Photos", "download": "Download", "toastPhotoAdded": "Photo added to cell {n}", "toastSideMaking": "Making the {side}", "toastCopied": "Copied {from} to {to}", "toastBoardLang": "Board language for the {side} is now “{name}”", "toastMakerLang": "Maker's language is now “{name}”", "toastResetDone": "Cleared all cells on the {side}", "toastChooseImageFile": "Please choose an image file", "toastPhotoUnreadable": "That photo could not be read", "toastCellAdded": "Added to cell {n} on the {side}", "toastChoosePhoto": "Please choose a photo", "toastEnterBigText": "Please enter the large text", "toastCellCleared": "Cell cleared", "toastMoved": "Moved to cell {n}", "toastDownloadStarted": "Download started. If you can't find it, try long-pressing the image.", "toastSavedShared": "Saved / shared", "toastShareFailed": "Sharing didn't work, so the download started instead", "toastMakingImage": "Making the image…", "toastMakeFailed": "It couldn't be made. Please try again.", "toastMakingPdf": "Making the PDF…", "toastPdfFailed": "The PDF couldn't be made. Please try again."},
+zh:{"langQ": "请选择语言", "langHint": "这是{side}的语言。点下面的按钮，会打开11种语言的菜单。例如印度人在日本的店里使用时：制作人＝हिन्दी，看板＝日本語。背面可以用不同的组合。", "makerLang": "制作人的语言", "boardLang": "看板的语言", "choose": "选择", "makerNote": "选择时用的语言・小字", "boardNote": "给对方看的语言・大字", "introTitle": "指认板，<span class=\"hl\">做好了</span>。<br />免费，马上能用。", "introBody": "这是和听不见的人、说话不方便的人、语言不通的人用<strong>手指指认</strong>交流的看板。选好语言、大小和格子数，放进<strong>图标</strong>或自己的照片就行。<strong>正面和背面</strong>可以做不同的内容。打印出来放在收银台或接待处，或者存到手机里直接给人看，都可以。", "stepsAria": "制作方法", "step1": "选择语言", "step1sub": "制作人和看板，从11种语言里选", "step2": "大小和格子数", "step2sub": "A3・A4・明信片・手机画面，2〜16格", "step3": "点格子", "step3sub": "图标或自己的照片", "step4": "做正反面并保存", "step4sub": "图片・PDF（正反2页）・打印・分享", "sizeH": "选择大小", "sizeHint": "请配合要打印的纸张大小，或手机画面。A3适合贴在墙上或窗上的大海报。", "komaH": "选择格子数", "komaHint": "想说的事情多就增加格子，想显示得大就减少格子。", "komaUnit": "格", "size_a3p": "A3 竖", "size_a3l": "A3 横", "size_a4p": "A4 竖", "size_a4l": "A4 横", "size_a5p": "A5 竖", "size_hagaki": "明信片", "size_card": "卡片", "size_phone": "手机画面", "front": "正面", "back": "背面", "sideTabsAria": "切换正反面", "copySide": "把{from}复制到{to}", "copyOverwrite": "{to}会被覆盖。请再按一次。", "copyNote": "背面可以单独做。PDF是正面和背面2页，可以双面打印。", "previewDone": "{side}的效果", "previewTap": "（点格子放进去）", "fillCount": "{size} ・ {count}格 ・ {side}已填 {filled}/{count}", "filled": "已填 {filled}/{count}", "previewNote": "点格子可以放进图标或照片。在电脑上也可以把照片拖到格子里。空着的格子打印出来是空白，打印后可以手写补充。", "tapToAdd": "点这里放进去", "edit": "编辑", "cellEmptyAria": "第{n}格。点这里放进去。", "cellFilledAria": "第{n}格：{name}。点这里更改。", "cellItem": "放进去的东西", "msgH": "上方的信息", "msgHint": "这是看板上方栏里的文字。可以直接选，也可以自由改写。", "titleLabel": "标题", "msgLabel": "信息", "styleH": "颜色和文字", "styleHint": "请配合店里或公司的颜色。也有黑白打印时容易看的颜色。", "colorLabel": "颜色", "textSizeLabel": "格子文字的大小", "standard": "标准", "larger": "大一点", "color_blue": "蓝色", "color_green": "绿色", "color_orange": "橙色", "color_purple": "紫色", "color_pink": "粉色", "color_black": "黑白", "resetSide": "清空{side}的所有格子", "resetConfirm": "真的要清空{side}吗？请再按一次。", "usageH": "使用提示", "usage1H": "在店里、公司、窗口", "usage1P": "把常见的事情放进去打印，放在收银台或接待处。客人用手指指就能传达。听不见的人、说话不方便的人、从国外来的人，很多人都能用。正面日语、背面英语，像这样正反面用不同语言也很推荐。", "usage2H": "放进自己的手机", "usage2P": "大小选“手机画面”并保存图片，随时都能在画面上给人看。放进家人的脸、想去的地方等自己的照片，会更容易传达。", "usage3H": "随时可以重做", "usage3P": "配合季节和活动，可以做很多张。保存PDF，下次打印时能出一样的东西。", "freeNote": "<b>这个工具是免费的。</b>做好的看板可以直接在店里或公司使用。", "exportAria": "保存和分享", "saveImage": "保存图片", "print": "打印", "share": "分享", "close": "关闭", "cancelKeep": "取消（保持现在）", "langMenuMakerTitle": "选择制作人的语言", "langMenuBoardTitle": "选择看板的语言", "langMenuMakerSub": "这是{side}选择时用的语言。格子下面的小字也会变成这种语言。点一下就决定了。", "langMenuBoardSub": "这是给对方看的{side}的语言。看板的大字会变成这种语言。点一下就决定了。", "makerBtnAria": "制作人的语言：现在是{name}。点这里从菜单选择。", "boardBtnAria": "看板的语言：现在是{name}。点这里从菜单选择。", "editorTitleAdd": "{side}・放进第{n}格", "editorTitleChange": "{side}・更改第{n}格", "editorSub": "一共有{total}种像紧急出口标志一样简单的图。点想放的图。它会问“要用这个吗？”，按“是的”就行。", "tabsAria": "放进去的方法", "catAria": "图标的种类", "kinds": "{n}种", "iconCountCat": "{cat}：{n}种（全部{total}种）", "iconCountSearch": "用“{q}”找到的结果：{n}种（全部{total}种）", "iconEmpty": "没有找到。请换个词找找。", "photoDropB": "从相册选择照片", "photoDropSpan": "商品、菜单、地点、人的脸等，<br />想直接给人看的照片都可以用。<br />照片只在这个设备里使用。", "photoUse": "放进这张照片", "photoAlt": "选好的照片", "bigTextLabel": "大字显示的文字", "bigTextPh": "例：不需要袋子", "bigTextNote": "没有图，只用大字也能传达。", "textUse": "放进这段文字", "movePrev": "← 向前移", "clearCell": "清空", "moveNext": "向后移 →", "confirmPhoto": "要用这张照片吗？", "confirmText": "要用这段文字吗？", "confirmSub": "放进{side}的第{n}格。下面的文字可以改。", "fitLabel": "照片的显示方法", "fitCover": "填满显示", "fitContain": "显示全部", "confirmLabel": "格子下面的文字", "confirmLabelPh": "例：洗手间", "confirmSubLabel": "小字（没有也可以）", "confirmSubPh": "例：トイレ", "printTitle": "打印方法", "printSub": "最可靠的是先保存PDF再打印。会按选好的大小正好打印出来。做了背面时，正面和背面是2页，用打印机的双面打印可以印在一张纸上。", "printStep1": "按下面的“保存PDF”", "printStep2": "打开保存好的PDF", "printStep3": "用打印机或便利店打印，直接打印", "printNote": "<b>也可以从这个画面直接打印。</b>在浏览器或手机菜单里选“打印”，只会打印看板。那时请把纸张大小设为选好的大小。", "savePdf": "保存PDF", "goBack": "返回", "downloadBtn": "下载", "saveAlt": "做好的指认板", "imageDone": "{side}的图片做好了", "shareImageDone": "要分享的{side}图片做好了", "pdfDone": "PDF做好了", "pdf2Done": "正反2页的PDF做好了", "pdf2Note": "第1页是正面，第2页是背面。用双面打印可以印在一张纸上。", "emptyNote": "{side}的格子还是空的，所以这是空白看板。打印后可以手写补充。", "otherSideNote": "这是{side}的图片。另一面请切换到{other}再保存。PDF的话正面和背面是2页。", "saveHintPdf": "<b>保存方法：</b>按下面的按钮，选择保存位置。保存好的PDF可以直接打印。", "saveHintPng": "<b>保存方法：</b><b>长按</b>上面的图片选“保存到相册”，或者按下面的按钮选“保存图片”。", "chooseSavePlace": "选择保存位置", "saveToPhotos": "保存到相册", "download": "下载", "toastPhotoAdded": "照片放进了第{n}格", "toastSideMaking": "正在做{side}", "toastCopied": "把{from}复制到了{to}", "toastBoardLang": "{side}看板的语言改成了“{name}”", "toastMakerLang": "制作人的语言改成了“{name}”", "toastResetDone": "清空了{side}的所有格子", "toastChooseImageFile": "请选择图片文件", "toastPhotoUnreadable": "这张照片读不出来", "toastCellAdded": "放进了{side}的第{n}格", "toastChoosePhoto": "请选择照片", "toastEnterBigText": "请输入要大字显示的文字", "toastCellCleared": "格子清空了", "toastMoved": "移到了第{n}格", "toastDownloadStarted": "开始下载了。找不到时请长按图片试试。", "toastSavedShared": "已保存・分享", "toastShareFailed": "分享失败，所以开始下载了", "toastMakingImage": "正在做图片…", "toastMakeFailed": "做不出来。请再试一次。", "toastMakingPdf": "正在做PDF…", "toastPdfFailed": "PDF做不出来。请再试一次。"},
+ko:{"langQ": "어떤 언어로 할까요?", "langHint": "{side}의 언어입니다. 아래 버튼을 누르면 11개 언어 메뉴가 열립니다. 예를 들어 인도 사람이 일본 가게에서 쓸 때는 만드는 사람＝हिन्दी, 보드＝日本語. 뒷면은 다른 조합도 가능합니다.", "makerLang": "만드는 사람의 언어", "boardLang": "보드 언어", "choose": "선택", "makerNote": "고를 때 쓰는 언어・작은 글자", "boardNote": "보여 줄 상대의 언어・큰 글자", "introTitle": "가리키기 보드,<br /><span class=\"hl\">만들었습니다</span>. 무료로 바로 쓸 수 있어요.", "introBody": "귀가 들리지 않는 사람, 말하기 어려운 사람, 말이 통하지 않는 사람과 <strong>손가락으로 가리켜</strong> 주고받는 보드입니다. 언어를 고르고 크기와 칸 수를 정한 뒤 <strong>픽토그램</strong>이나 내 사진을 넣으면 됩니다. <strong>앞면과 뒷면</strong>에 다른 내용을 넣을 수도 있어요. 인쇄해서 계산대나 접수처에 두거나, 휴대폰에 저장해서 그대로 보여 주세요.", "stepsAria": "만드는 방법", "step1": "언어 선택", "step1sub": "만드는 사람과 보드, 11개 언어에서", "step2": "크기와 칸 수", "step2sub": "A3・A4・엽서・휴대폰 화면, 2〜16칸", "step3": "칸을 누르기", "step3sub": "픽토그램이나 내 사진", "step4": "앞뒤 만들고 저장", "step4sub": "이미지・PDF(앞뒤 2페이지)・인쇄・공유", "sizeH": "크기 선택", "sizeHint": "인쇄할 종이 크기나 휴대폰 화면에 맞춰 주세요. A3는 벽이나 창에 붙이는 큰 포스터용입니다.", "komaH": "칸 수 선택", "komaHint": "전할 것이 많으면 칸을 늘리고, 크게 보여 주고 싶으면 줄여 주세요.", "komaUnit": "칸", "size_a3p": "A3 세로", "size_a3l": "A3 가로", "size_a4p": "A4 세로", "size_a4l": "A4 가로", "size_a5p": "A5 세로", "size_hagaki": "엽서", "size_card": "카드", "size_phone": "휴대폰 화면", "front": "앞면", "back": "뒷면", "sideTabsAria": "앞면과 뒷면 바꾸기", "copySide": "{from}을(를) {to}로 복사", "copyOverwrite": "{to}이(가) 덮어써집니다. 한 번 더 눌러 주세요.", "copyNote": "뒷면도 따로 만들 수 있어요. PDF는 앞면과 뒷면 2페이지라 양면 인쇄할 수 있습니다.", "previewDone": "{side} 완성 모습", "previewTap": " (칸을 눌러 넣으세요)", "fillCount": "{size} ・ {count}칸 ・ {side} 입력 {filled}/{count}", "filled": "입력 {filled}/{count}", "previewNote": "칸을 누르면 픽토그램이나 사진을 넣을 수 있어요. 컴퓨터에서는 사진을 칸으로 끌어다 놓아도 됩니다. 빈 칸은 백지로 나오니 인쇄한 뒤 손으로 써 넣을 수도 있어요.", "tapToAdd": "눌러서 넣기", "edit": "편집", "cellEmptyAria": "{n}번째 칸. 눌러서 넣기.", "cellFilledAria": "{n}번째 칸: {name}. 눌러서 바꾸기.", "cellItem": "넣은 것", "msgH": "위쪽 메시지", "msgHint": "보드 위쪽 칸에 들어가는 말입니다. 고르기만 해도 되고, 자유롭게 고쳐 써도 됩니다.", "titleLabel": "제목", "msgLabel": "메시지", "styleH": "색과 글자", "styleHint": "가게나 회사 색에 맞춰 주세요. 흑백 인쇄에서도 읽기 쉬운 색도 있어요.", "colorLabel": "색", "textSizeLabel": "칸 글자 크기", "standard": "표준", "larger": "크게", "color_blue": "파랑", "color_green": "초록", "color_orange": "주황", "color_purple": "보라", "color_pink": "분홍", "color_black": "흑백", "resetSide": "{side} 칸을 전부 비우기", "resetConfirm": "{side}을(를) 정말 전부 비울까요? 한 번 더 눌러 주세요.", "usageH": "사용 힌트", "usage1H": "가게・회사・창구에서", "usage1P": "자주 있는 용건을 넣어 인쇄하고 계산대나 접수처에 두세요. 손님이 손가락으로 가리키기만 하면 전해집니다. 귀가 들리지 않는 사람, 말하기 어려운 사람, 외국에서 온 사람 등 여러 사람에게 쓸 수 있어요. 앞면은 일본어, 뒷면은 영어처럼 양면 언어를 다르게 하는 것도 추천합니다.", "usage2H": "내 휴대폰에 넣어", "usage2P": "크기에서 “휴대폰 화면”을 골라 이미지를 저장하면 언제든 화면으로 보여 줄 수 있어요. 가족 얼굴이나 가고 싶은 장소 같은 내 사진을 넣으면 더 잘 전해집니다.", "usage3H": "다시 만드는 것은 자유", "usage3P": "계절과 행사에 맞춰 몇 장이든 만들 수 있어요. PDF로 저장해 두면 다음에 인쇄할 때도 같은 것이 나옵니다.", "freeNote": "<b>이 도구는 무료입니다.</b> 만든 보드는 가게나 회사에서 그대로 쓰세요.", "exportAria": "저장과 공유", "saveImage": "이미지 저장", "print": "인쇄", "share": "공유", "close": "닫기", "cancelKeep": "그만두기 (지금 그대로)", "langMenuMakerTitle": "만드는 사람의 언어 선택", "langMenuBoardTitle": "보드 언어 선택", "langMenuMakerSub": "{side}에서 고를 때 쓰는 언어입니다. 칸 아래 작은 글자도 이 언어가 됩니다. 누르면 결정됩니다.", "langMenuBoardSub": "{side}을(를) 보여 줄 상대의 언어입니다. 보드의 큰 글자가 이 언어가 됩니다. 누르면 결정됩니다.", "makerBtnAria": "만드는 사람의 언어: 지금은 {name}. 눌러서 메뉴에서 고르기.", "boardBtnAria": "보드 언어: 지금은 {name}. 눌러서 메뉴에서 고르기.", "editorTitleAdd": "{side}・{n}번째 칸에 넣기", "editorTitleChange": "{side}・{n}번째 칸 바꾸기", "editorSub": "비상구 표시 같은 단순한 그림이 전부 {total}종류 있어요. 넣고 싶은 그림을 누르세요. “이것을 넣을까요?”라고 물으니 “네”를 누르면 됩니다.", "tabsAria": "넣는 방법", "catAria": "픽토그램 종류", "kinds": "{n}종류", "iconCountCat": "{cat}: {n}종류 (전부 {total}종류)", "iconCountSearch": "“{q}”로 찾은 결과: {n}종류 (전부 {total}종류)", "iconEmpty": "찾지 못했어요. 다른 말로 찾아보세요.", "photoDropB": "앨범에서 사진 선택", "photoDropSpan": "상품・메뉴・장소・사람 얼굴 등,<br />그대로 보여 주고 싶은 사진을 쓸 수 있어요.<br />사진은 이 기기 안에서만 씁니다.", "photoUse": "이 사진 넣기", "photoAlt": "고른 사진", "bigTextLabel": "크게 보여 줄 글자", "bigTextPh": "예: 봉투 필요 없어요", "bigTextNote": "그림이 없어도 큰 글자만으로 전해질 때가 있어요.", "textUse": "이 글자 넣기", "movePrev": "← 앞으로 이동", "clearCell": "비우기", "moveNext": "뒤로 이동 →", "confirmPhoto": "이 사진을 넣을까요?", "confirmText": "이 글자를 넣을까요?", "confirmSub": "{side}의 {n}번째 칸에 넣습니다. 아래 말은 바꿔도 됩니다.", "fitLabel": "사진 보여 주는 방법", "fitCover": "꽉 차게 표시", "fitContain": "전체 표시", "confirmLabel": "칸 아래 말", "confirmLabelPh": "예: 화장실", "confirmSubLabel": "작은 글자 (없어도 OK)", "confirmSubPh": "예: トイレ", "printTitle": "인쇄 방법", "printSub": "가장 확실한 것은 PDF를 저장한 뒤 인쇄하는 방법입니다. 고른 크기 그대로 나옵니다. 뒷면도 만들었을 때는 앞면과 뒷면 2페이지라 프린터 양면 인쇄로 한 장에 할 수 있어요.", "printStep1": "아래 “PDF 저장” 누르기", "printStep2": "저장한 PDF 열기", "printStep3": "프린터나 편의점 인쇄로 그대로 인쇄하기", "printNote": "<b>이 화면에서 직접 인쇄도 됩니다.</b> 브라우저나 휴대폰 메뉴에서 “인쇄”를 고르면 보드만 인쇄됩니다. 그때 종이 크기를 고른 크기에 맞춰 주세요.", "savePdf": "PDF 저장", "goBack": "돌아가기", "downloadBtn": "다운로드", "saveAlt": "완성된 가리키기 보드", "imageDone": "{side} 이미지가 완성됐어요", "shareImageDone": "공유할 {side} 이미지가 완성됐어요", "pdfDone": "PDF가 완성됐어요", "pdf2Done": "앞뒤 2페이지 PDF가 완성됐어요", "pdf2Note": "1페이지가 앞면, 2페이지가 뒷면입니다. 양면 인쇄로 한 장에 할 수 있어요.", "emptyNote": "{side} 칸이 아직 비어 있어 백지 보드로 냈습니다. 인쇄해서 손으로 써 넣으세요.", "otherSideNote": "이것은 {side} 이미지입니다. 다른 면은 {other}로 바꾼 뒤 저장해 주세요. PDF면 앞면과 뒷면이 2페이지로 나옵니다.", "saveHintPdf": "<b>저장 방법:</b> 아래 버튼을 눌러 저장할 곳을 고르세요. 저장한 PDF를 그대로 인쇄할 수 있어요.", "saveHintPng": "<b>저장 방법:</b> 위 이미지를 <b>길게 눌러</b> “사진에 저장”을 고르거나, 아래 버튼을 눌러 “이미지 저장”을 고르세요.", "chooseSavePlace": "저장할 곳 선택", "saveToPhotos": "사진에 저장하기", "download": "다운로드하기", "toastPhotoAdded": "{n}번째 칸에 사진을 넣었어요", "toastSideMaking": "{side}을(를) 만들고 있어요", "toastCopied": "{from}을(를) {to}로 복사했어요", "toastBoardLang": "{side} 보드 언어를 “{name}”(으)로 했어요", "toastMakerLang": "만드는 사람의 언어를 “{name}”(으)로 했어요", "toastResetDone": "{side} 칸을 전부 비웠어요", "toastChooseImageFile": "이미지 파일을 골라 주세요", "toastPhotoUnreadable": "이 사진을 읽을 수 없었어요", "toastCellAdded": "{side}의 {n}번째 칸에 넣었어요", "toastChoosePhoto": "사진을 골라 주세요", "toastEnterBigText": "크게 보여 줄 글자를 넣어 주세요", "toastCellCleared": "칸을 비웠어요", "toastMoved": "{n}번째 칸으로 이동했어요", "toastDownloadStarted": "다운로드를 시작했어요. 못 찾으면 이미지를 길게 눌러 보세요.", "toastSavedShared": "저장・공유했어요", "toastShareFailed": "공유하지 못해 다운로드를 시작했어요", "toastMakingImage": "이미지를 만들고 있어요…", "toastMakeFailed": "만들지 못했어요. 한 번 더 해 보세요.", "toastMakingPdf": "PDF를 만들고 있어요…", "toastPdfFailed": "PDF를 만들지 못했어요. 한 번 더 해 보세요."},
+vi:{"langQ": "Chọn ngôn ngữ", "langHint": "Ngôn ngữ của {side}. Chạm nút bên dưới để mở menu 11 ngôn ngữ. Ví dụ người Ấn Độ dùng ở cửa hàng Nhật: người làm = हिन्दी, bảng = 日本語. Mặt sau có thể dùng cặp khác.", "makerLang": "Ngôn ngữ của người làm", "boardLang": "Ngôn ngữ của bảng", "choose": "Chọn", "makerNote": "Khi chọn · chữ nhỏ", "boardNote": "Cho người đối diện · chữ lớn", "introTitle": "Bảng chỉ tay,<br /><span class=\"hl\">đã làm xong</span>. Miễn phí, dùng ngay.", "introBody": "Bảng để trao đổi bằng cách <strong>chỉ tay</strong> với người không nghe được, khó nói, hoặc không cùng ngôn ngữ. Chọn ngôn ngữ, kích thước và số ô, rồi cho <strong>hình tượng trưng</strong> hoặc ảnh của bạn vào. <strong>Mặt trước và mặt sau</strong> có thể khác nội dung. In ra để ở quầy thu ngân hay lễ tân, hoặc lưu vào điện thoại và đưa màn hình cho họ xem.", "stepsAria": "Cách làm", "step1": "Chọn ngôn ngữ", "step1sub": "Người làm và bảng, từ 11 ngôn ngữ", "step2": "Kích thước và số ô", "step2sub": "A3, A4, bưu thiếp, màn hình điện thoại; 2–16 ô", "step3": "Chạm vào ô", "step3sub": "Hình tượng trưng hoặc ảnh của bạn", "step4": "Làm mặt trước/sau, lưu", "step4sub": "Ảnh, PDF (2 trang), in, chia sẻ", "sizeH": "Chọn kích thước", "sizeHint": "Chọn theo giấy sẽ in, hoặc màn hình điện thoại. A3 cho áp phích lớn dán tường hay cửa sổ.", "komaH": "Chọn số ô", "komaHint": "Nhiều ô khi có nhiều điều muốn nói; ít ô để mỗi ô hiện lớn hơn.", "komaUnit": "ô", "size_a3p": "A3 dọc", "size_a3l": "A3 ngang", "size_a4p": "A4 dọc", "size_a4l": "A4 ngang", "size_a5p": "A5 dọc", "size_hagaki": "Bưu thiếp", "size_card": "Thẻ", "size_phone": "Màn hình điện thoại", "front": "Mặt trước", "back": "Mặt sau", "sideTabsAria": "Chuyển mặt trước và sau", "copySide": "Sao chép {from} sang {to}", "copyOverwrite": "{to} sẽ bị ghi đè. Hãy nhấn lại.", "copyNote": "Mặt sau làm riêng được. PDF có mặt trước và sau là 2 trang, nên in hai mặt được.", "previewDone": "{side} hoàn thành", "previewTap": " (chạm ô để cho vào)", "fillCount": "{size} · {count} ô · {side} đã điền {filled}/{count}", "filled": "Đã điền {filled}/{count}", "previewNote": "Chạm ô để cho hình tượng trưng hoặc ảnh vào. Trên máy tính, kéo ảnh vào ô cũng được. Ô trống in ra sẽ trắng, nên in xong viết tay thêm cũng được.", "tapToAdd": "Chạm để cho vào", "edit": "Sửa", "cellEmptyAria": "Ô {n}. Chạm để cho vào.", "cellFilledAria": "Ô {n}: {name}. Chạm để đổi.", "cellItem": "thứ đã cho vào", "msgH": "Thông điệp phía trên", "msgHint": "Chữ ở hàng trên của bảng. Chọn sẵn hoặc tự viết lại đều được.", "titleLabel": "Tiêu đề", "msgLabel": "Thông điệp", "styleH": "Màu và chữ", "styleHint": "Chọn theo màu cửa hàng hay công ty. Cũng có màu dễ đọc khi in trắng đen.", "colorLabel": "Màu", "textSizeLabel": "Cỡ chữ trong ô", "standard": "Tiêu chuẩn", "larger": "Lớn hơn", "color_blue": "Xanh dương", "color_green": "Xanh lá", "color_orange": "Cam", "color_purple": "Tím", "color_pink": "Hồng", "color_black": "Trắng đen", "resetSide": "Xóa hết ô ở {side}", "resetConfirm": "Thật sự xóa hết {side}? Hãy nhấn lại.", "usageH": "Mẹo sử dụng", "usage1H": "Ở cửa hàng, công ty, quầy", "usage1P": "Cho những việc thường gặp vào, in ra và để ở quầy thu ngân hay lễ tân. Khách chỉ cần chỉ tay là truyền đạt được. Dùng được cho người không nghe được, khó nói, người từ nước ngoài đến và nhiều người khác. Mặt trước tiếng Nhật, mặt sau tiếng Anh — hai mặt khác ngôn ngữ cũng rất nên thử.", "usage2H": "Cho vào điện thoại của bạn", "usage2P": "Chọn kích thước “Màn hình điện thoại” và lưu ảnh, lúc nào cũng đưa màn hình cho họ xem được. Cho ảnh của mình như mặt người nhà hay nơi muốn đi vào sẽ dễ truyền đạt hơn.", "usage3H": "Làm lại tùy ý", "usage3P": "Làm bao nhiêu tấm cũng được theo mùa và sự kiện. Lưu PDF thì lần in sau vẫn ra đúng tấm đó.", "freeNote": "<b>Công cụ này miễn phí.</b> Bảng đã làm cứ dùng nguyên như vậy ở cửa hàng hay công ty.", "exportAria": "Lưu và chia sẻ", "saveImage": "Lưu ảnh", "print": "In", "share": "Chia sẻ", "close": "Đóng", "cancelKeep": "Hủy (giữ nguyên)", "langMenuMakerTitle": "Chọn ngôn ngữ của người làm", "langMenuBoardTitle": "Chọn ngôn ngữ của bảng", "langMenuMakerSub": "Ngôn ngữ dùng khi chọn ở {side}. Chữ nhỏ dưới ô cũng thành ngôn ngữ này. Chạm là quyết định.", "langMenuBoardSub": "Ngôn ngữ của người bạn đưa {side} cho xem. Chữ lớn trên bảng thành ngôn ngữ này. Chạm là quyết định.", "makerBtnAria": "Ngôn ngữ của người làm: hiện là {name}. Chạm để chọn từ menu.", "boardBtnAria": "Ngôn ngữ của bảng: hiện là {name}. Chạm để chọn từ menu.", "editorTitleAdd": "{side} · cho vào ô {n}", "editorTitleChange": "{side} · đổi ô {n}", "editorSub": "Có {total} hình đơn giản như biển lối thoát hiểm. Chạm hình muốn cho vào. Nó sẽ hỏi “Dùng hình này?” — nhấn vâng là xong.", "tabsAria": "Cách cho vào", "catAria": "Loại hình tượng trưng", "kinds": "{n} loại", "iconCountCat": "{cat}: {n} loại (tổng {total} loại)", "iconCountSearch": "Kết quả tìm “{q}”: {n} loại (tổng {total} loại)", "iconEmpty": "Không tìm thấy. Hãy thử từ khác.", "photoDropB": "Chọn ảnh từ album", "photoDropSpan": "Sản phẩm, thực đơn, địa điểm, mặt người…<br />ảnh nào muốn đưa xem nguyên vậy cũng dùng được.<br />Ảnh chỉ dùng trong thiết bị này.", "photoUse": "Cho ảnh này vào", "photoAlt": "Ảnh đã chọn", "bigTextLabel": "Chữ hiện lớn", "bigTextPh": "Ví dụ: Không cần túi", "bigTextNote": "Không có hình, chỉ chữ lớn đôi khi cũng truyền đạt được.", "textUse": "Cho chữ này vào", "movePrev": "← Chuyển lên trước", "clearCell": "Xóa trống", "moveNext": "Chuyển xuống sau →", "confirmPhoto": "Dùng ảnh này?", "confirmText": "Dùng chữ này?", "confirmSub": "Cho vào ô {n} của {side}. Chữ bên dưới đổi cũng được.", "fitLabel": "Cách hiện ảnh", "fitCover": "Hiện đầy ô", "fitContain": "Hiện toàn bộ", "confirmLabel": "Chữ dưới ô", "confirmLabelPh": "Ví dụ: Nhà vệ sinh", "confirmSubLabel": "Chữ nhỏ (không có cũng được)", "confirmSubPh": "Ví dụ: トイレ", "printTitle": "Cách in", "printSub": "Chắc chắn nhất là lưu PDF rồi in. Nó ra đúng kích thước đã chọn. Khi làm cả mặt sau, mặt trước và sau là 2 trang nên in hai mặt của máy in sẽ thành một tờ.", "printStep1": "Nhấn “Lưu PDF” bên dưới", "printStep2": "Mở PDF đã lưu", "printStep3": "In nguyên vậy bằng máy in hoặc in ở cửa hàng tiện lợi", "printNote": "<b>In trực tiếp từ màn hình này cũng được.</b> Chọn “In” trong menu trình duyệt hay điện thoại thì chỉ bảng được in. Lúc đó hãy đặt cỡ giấy đúng kích thước đã chọn.", "savePdf": "Lưu PDF", "goBack": "Quay lại", "downloadBtn": "Tải xuống", "saveAlt": "Bảng chỉ tay đã hoàn thành", "imageDone": "Ảnh {side} đã xong", "shareImageDone": "Ảnh {side} để chia sẻ đã xong", "pdfDone": "PDF đã xong", "pdf2Done": "PDF mặt trước/sau 2 trang đã xong", "pdf2Note": "Trang 1 là mặt trước, trang 2 là mặt sau. In hai mặt sẽ thành một tờ.", "emptyNote": "Ô của {side} còn trống nên đây là bảng trắng. In ra rồi viết tay thêm.", "otherSideNote": "Đây là ảnh {side}. Mặt kia hãy chuyển sang {other} rồi lưu. PDF thì mặt trước và sau ra 2 trang.", "saveHintPdf": "<b>Cách lưu:</b> nhấn nút bên dưới và chọn nơi lưu. PDF đã lưu in nguyên vậy được.", "saveHintPng": "<b>Cách lưu:</b> <b>nhấn giữ</b> ảnh phía trên và chọn “Lưu vào Ảnh”, hoặc nhấn nút bên dưới và chọn “Lưu ảnh”.", "chooseSavePlace": "Chọn nơi lưu", "saveToPhotos": "Lưu vào Ảnh", "download": "Tải xuống", "toastPhotoAdded": "Đã cho ảnh vào ô {n}", "toastSideMaking": "Đang làm {side}", "toastCopied": "Đã sao chép {from} sang {to}", "toastBoardLang": "Ngôn ngữ bảng của {side} thành “{name}”", "toastMakerLang": "Ngôn ngữ của người làm thành “{name}”", "toastResetDone": "Đã xóa hết ô của {side}", "toastChooseImageFile": "Hãy chọn tệp ảnh", "toastPhotoUnreadable": "Không đọc được ảnh này", "toastCellAdded": "Đã cho vào ô {n} của {side}", "toastChoosePhoto": "Hãy chọn ảnh", "toastEnterBigText": "Hãy nhập chữ hiện lớn", "toastCellCleared": "Đã xóa trống ô", "toastMoved": "Đã chuyển đến ô {n}", "toastDownloadStarted": "Đã bắt đầu tải xuống. Không tìm thấy thì thử nhấn giữ ảnh.", "toastSavedShared": "Đã lưu / chia sẻ", "toastShareFailed": "Không chia sẻ được nên đã bắt đầu tải xuống", "toastMakingImage": "Đang làm ảnh…", "toastMakeFailed": "Không làm được. Hãy thử lại.", "toastMakingPdf": "Đang làm PDF…", "toastPdfFailed": "Không làm được PDF. Hãy thử lại."},
+tl:{"langQ": "Anong wika?", "langHint": "Mga wika para sa {side}. I-tap ang button sa ibaba para buksan ang menu ng 11 wika. Halimbawa, kung gagamitin ng taga-India sa tindahan sa Japan: gumagawa = हिन्दी, board = 日本語. Puwedeng iba ang pares sa likod.", "makerLang": "Wika ng gumagawa", "boardLang": "Wika ng board", "choose": "Piliin", "makerNote": "Kapag pumipili · maliit na teksto", "boardNote": "Para sa kausap · malaking teksto", "introTitle": "Board ng pagturo,<br /><span class=\"hl\">gawa na</span>. Libre at mabilis gamitin.", "introBody": "Board para makipag-usap sa pamamagitan ng <strong>pagturo</strong> sa mga bingi, nahihirapang magsalita, o hindi kapareho ng wika. Piliin ang mga wika, laki at bilang ng kahon, tapos ilagay ang <strong>pictogram</strong> o sarili mong larawan. Puwedeng magkaiba ang laman ng <strong>harap at likod</strong>. I-print para sa counter, o i-save sa phone at ipakita ang screen.", "stepsAria": "Paano gumawa", "step1": "Piliin ang mga wika", "step1sub": "Gumagawa at board, mula sa 11 wika", "step2": "Laki at bilang ng kahon", "step2sub": "A3, A4, postcard, screen ng phone; 2–16 kahon", "step3": "I-tap ang kahon", "step3sub": "Pictogram o sarili mong larawan", "step4": "Gawin ang harap/likod, i-save", "step4sub": "Larawan, PDF (2 pahina), print, share", "sizeH": "Piliin ang laki", "sizeHint": "Itugma sa papel na ipi-print, o sa screen ng phone. Ang A3 ay para sa malaking poster sa dingding o bintana.", "komaH": "Piliin ang bilang ng kahon", "komaHint": "Mas maraming kahon kung maraming sasabihin; mas kaunti kung gusto mong mas malaki ang bawat isa.", "komaUnit": "kahon", "size_a3p": "A3 patayo", "size_a3l": "A3 pahiga", "size_a4p": "A4 patayo", "size_a4l": "A4 pahiga", "size_a5p": "A5 patayo", "size_hagaki": "Postcard", "size_card": "Card", "size_phone": "Screen ng phone", "front": "Harap", "back": "Likod", "sideTabsAria": "Palitan ang harap at likod", "copySide": "Kopyahin ang {from} sa {to}", "copyOverwrite": "Mapapatungan ang {to}. Pindutin ulit.", "copyNote": "Puwedeng hiwalay gawin ang likod. Ang PDF ay harap at likod na 2 pahina, kaya puwedeng i-print nang magkabilaan.", "previewDone": "{side}, tapos na", "previewTap": " (i-tap ang kahon para maglagay)", "fillCount": "{size} · {count} kahon · {side} napunan {filled}/{count}", "filled": "Napunan {filled}/{count}", "previewNote": "I-tap ang kahon para maglagay ng pictogram o larawan. Sa computer, puwede ring i-drag ang larawan sa kahon. Ang bakanteng kahon ay blanko pag na-print, kaya puwede mong sulatan pagkatapos i-print.", "tapToAdd": "I-tap para maglagay", "edit": "Baguhin", "cellEmptyAria": "Kahon {n}. I-tap para maglagay.", "cellFilledAria": "Kahon {n}: {name}. I-tap para baguhin.", "cellItem": "inilagay", "msgH": "Mensahe sa itaas", "msgHint": "Ang mga salita sa itaas ng board. Pumili lang, o baguhin nang malaya.", "titleLabel": "Pamagat", "msgLabel": "Mensahe", "styleH": "Kulay at teksto", "styleHint": "Itugma sa kulay ng tindahan o kompanya. May kulay din na madaling basahin sa black-and-white na print.", "colorLabel": "Kulay", "textSizeLabel": "Laki ng teksto sa kahon", "standard": "Karaniwan", "larger": "Mas malaki", "color_blue": "Asul", "color_green": "Berde", "color_orange": "Kahel", "color_purple": "Lila", "color_pink": "Rosas", "color_black": "Itim at puti", "resetSide": "Burahin lahat ng kahon sa {side}", "resetConfirm": "Talaga bang buburahin ang buong {side}? Pindutin ulit.", "usageH": "Mga tip sa paggamit", "usage1H": "Sa tindahan, kompanya o counter", "usage1P": "Ilagay ang madalas na kailangan, i-print, at ilagay sa tabi ng kahera o reception. Ituturo lang ng customer at maiintindihan na. Magagamit ito ng mga bingi, nahihirapang magsalita, bisita mula sa ibang bansa at marami pang iba. Subukan ang magkaibang wika sa bawat panig, tulad ng Japanese sa harap at English sa likod.", "usage2H": "Sa sarili mong phone", "usage2P": "Piliin ang “Screen ng phone” bilang laki at i-save ang larawan, tapos ipakita anumang oras. Mas madaling maintindihan kung ilalagay mo ang sarili mong larawan, tulad ng mukha ng pamilya o lugar na gustong puntahan.", "usage3H": "Puwedeng ulitin anumang oras", "usage3P": "Gumawa ng kahit ilan para sa panahon at okasyon. I-save ang PDF at mai-print mo ulit ang parehong board mamaya.", "freeNote": "<b>Libre ang tool na ito.</b> Gamitin ang ginawa mong board sa tindahan o kompanya nang ganoon lang.", "exportAria": "I-save at i-share", "saveImage": "I-save ang larawan", "print": "I-print", "share": "I-share", "close": "Isara", "cancelKeep": "Huwag na (panatilihin)", "langMenuMakerTitle": "Piliin ang wika ng gumagawa", "langMenuBoardTitle": "Piliin ang wika ng board", "langMenuMakerSub": "Ang wikang gamit mo habang pumipili sa {side}. Ang maliit na teksto sa ilalim ng kahon ay magiging wikang ito rin. I-tap para magdesisyon.", "langMenuBoardSub": "Ang wika ng taong pagpapakitaan mo ng {side}. Ang malaking teksto sa board ay magiging wikang ito. I-tap para magdesisyon.", "makerBtnAria": "Wika ng gumagawa: ngayon ay {name}. I-tap para pumili sa menu.", "boardBtnAria": "Wika ng board: ngayon ay {name}. I-tap para pumili sa menu.", "editorTitleAdd": "{side} · ilagay sa kahon {n}", "editorTitleChange": "{side} · baguhin ang kahon {n}", "editorSub": "May {total} simpleng larawan, tulad ng sign ng emergency exit. I-tap ang larawang gusto mo. Magtatanong ito ng “Ito ba ang ilalagay?” — pindutin lang ang oo.", "tabsAria": "Paano maglagay", "catAria": "Mga kategorya ng pictogram", "kinds": "{n} uri", "iconCountCat": "{cat}: {n} uri ({total} lahat)", "iconCountSearch": "Resulta sa “{q}”: {n} uri ({total} lahat)", "iconEmpty": "Hindi nakita. Subukan ang ibang salita.", "photoDropB": "Pumili ng larawan sa album", "photoDropSpan": "Produkto, menu, lugar, mukha ng tao —<br />anumang larawang gusto mong ipakita nang ganoon.<br />Mananatili ang mga larawan sa device na ito.", "photoUse": "Ilagay ang larawang ito", "photoAlt": "Napiling larawan", "bigTextLabel": "Tekstong ipapakita nang malaki", "bigTextPh": "Hal. Hindi kailangan ng supot", "bigTextNote": "Minsan malaking teksto lang ay sapat na, walang larawan.", "textUse": "Ilagay ang tekstong ito", "movePrev": "← Ilipat nang mas maaga", "clearCell": "Burahin", "moveNext": "Ilipat nang mas huli →", "confirmPhoto": "Ilagay ba ang larawang ito?", "confirmText": "Ilagay ba ang tekstong ito?", "confirmSub": "Ilalagay ito sa kahon {n} ng {side}. Puwede mong baguhin ang mga salita sa ibaba.", "fitLabel": "Paano ipapakita ang larawan", "fitCover": "Punuin ang kahon", "fitContain": "Ipakita ang buong larawan", "confirmLabel": "Mga salita sa ilalim ng kahon", "confirmLabelPh": "Hal. Palikuran", "confirmSubLabel": "Maliit na teksto (puwedeng wala)", "confirmSubPh": "Hal. トイレ", "printTitle": "Paano mag-print", "printSub": "Pinakasigurado ay i-save muna ang PDF, tapos i-print. Lalabas ito sa eksaktong laking pinili. Kung gumawa ka ng likod, ang harap at likod ay 2 pahina, kaya ang double-sided print ay maglalagay sa iisang papel.", "printStep1": "Pindutin ang “I-save ang PDF” sa ibaba", "printStep2": "Buksan ang na-save na PDF", "printStep3": "I-print nang ganoon, sa printer o sa convenience store", "printNote": "<b>Puwede ring direktang mag-print mula sa screen na ito.</b> Piliin ang “Print” sa menu ng browser o phone at ang board lang ang mai-print. Itakda ang laki ng papel sa laking pinili mo.", "savePdf": "I-save ang PDF", "goBack": "Bumalik", "downloadBtn": "I-download", "saveAlt": "Ang tapos na board ng pagturo", "imageDone": "Handa na ang larawan ng {side}", "shareImageDone": "Handa na ang larawan ng {side} para i-share", "pdfDone": "Handa na ang PDF", "pdf2Done": "Handa na ang PDF na harap-likod, 2 pahina", "pdf2Note": "Pahina 1 ang harap at pahina 2 ang likod. Ang double-sided print ay maglalagay sa iisang papel.", "emptyNote": "Bakante pa ang mga kahon ng {side}, kaya blankong board ito. I-print at sulatan ng kamay.", "otherSideNote": "Ito ang larawan ng {side}. Para sa kabilang panig, lumipat sa {other} at i-save ulit. Ang PDF ay nagbibigay ng harap at likod bilang 2 pahina.", "saveHintPdf": "<b>Paano i-save:</b> pindutin ang button sa ibaba at piliin kung saan i-save. Mai-print mo ang na-save na PDF nang ganoon lang.", "saveHintPng": "<b>Paano i-save:</b> <b>i-long-press</b> ang larawan sa itaas at piliin ang “I-save sa Photos”, o pindutin ang button sa ibaba at piliin ang “I-save ang larawan”.", "chooseSavePlace": "Piliin kung saan i-save", "saveToPhotos": "I-save sa Photos", "download": "I-download", "toastPhotoAdded": "Nailagay ang larawan sa kahon {n}", "toastSideMaking": "Ginagawa ang {side}", "toastCopied": "Nakopya ang {from} sa {to}", "toastBoardLang": "Ang wika ng board ng {side} ay “{name}” na", "toastMakerLang": "Ang wika ng gumagawa ay “{name}” na", "toastResetDone": "Nabura lahat ng kahon sa {side}", "toastChooseImageFile": "Pumili ng image file", "toastPhotoUnreadable": "Hindi nabasa ang larawang iyon", "toastCellAdded": "Nailagay sa kahon {n} ng {side}", "toastChoosePhoto": "Pumili ng larawan", "toastEnterBigText": "Ilagay ang malaking teksto", "toastCellCleared": "Nabura ang kahon", "toastMoved": "Nailipat sa kahon {n}", "toastDownloadStarted": "Nagsimula ang download. Kung hindi mo makita, subukang i-long-press ang larawan.", "toastSavedShared": "Na-save / na-share", "toastShareFailed": "Hindi gumana ang share, kaya nagsimula ang download", "toastMakingImage": "Ginagawa ang larawan…", "toastMakeFailed": "Hindi nagawa. Subukan ulit.", "toastMakingPdf": "Ginagawa ang PDF…", "toastPdfFailed": "Hindi nagawa ang PDF. Subukan ulit."},
+hi:{"langQ": "कौन-सी भाषा?", "langHint": "{side} की भाषाएँ। नीचे के बटन को छूने से 11 भाषाओं का मेनू खुलेगा। जैसे भारत का व्यक्ति जापान की दुकान में इस्तेमाल करे तो: बनाने वाला = हिन्दी, बोर्ड = 日本語। पीछे अलग जोड़ी भी हो सकती है।", "makerLang": "बनाने वाले की भाषा", "boardLang": "बोर्ड की भाषा", "choose": "चुनें", "makerNote": "चुनते समय · छोटे अक्षर", "boardNote": "सामने वाले के लिए · बड़े अक्षर", "introTitle": "इशारा बोर्ड,<br /><span class=\"hl\">बन गया</span>। मुफ़्त है, तुरंत इस्तेमाल करें।", "introBody": "जो सुन नहीं सकते, बोलने में कठिनाई है, या भाषा नहीं मिलती, उनसे <strong>उँगली से इशारा करके</strong> बात करने का बोर्ड है। भाषाएँ, आकार और खानों की संख्या चुनकर <strong>पिक्टोग्राम</strong> या अपनी फ़ोटो डालें। <strong>आगे और पीछे</strong> अलग-अलग बातें हो सकती हैं। छापकर काउंटर पर रखें, या फ़ोन में सहेजकर स्क्रीन दिखाएँ।", "stepsAria": "बनाने का तरीका", "step1": "भाषाएँ चुनें", "step1sub": "बनाने वाला और बोर्ड, 11 भाषाओं से", "step2": "आकार और खाने", "step2sub": "A3, A4, पोस्टकार्ड, फ़ोन स्क्रीन; 2–16 खाने", "step3": "खाने को छुएँ", "step3sub": "पिक्टोग्राम या अपनी फ़ोटो", "step4": "आगे-पीछे बनाकर सहेजें", "step4sub": "तस्वीर, PDF (2 पेज), छपाई, साझा", "sizeH": "आकार चुनें", "sizeHint": "जिस कागज़ पर छापेंगे या फ़ोन स्क्रीन के हिसाब से चुनें। A3 दीवार या खिड़की पर लगाने वाले बड़े पोस्टर के लिए है।", "komaH": "खानों की संख्या चुनें", "komaHint": "कहने को बहुत हो तो खाने बढ़ाएँ; हर एक बड़ा दिखाना हो तो घटाएँ।", "komaUnit": "खाने", "size_a3p": "A3 खड़ा", "size_a3l": "A3 आड़ा", "size_a4p": "A4 खड़ा", "size_a4l": "A4 आड़ा", "size_a5p": "A5 खड़ा", "size_hagaki": "पोस्टकार्ड", "size_card": "कार्ड", "size_phone": "फ़ोन स्क्रीन", "front": "आगे", "back": "पीछे", "sideTabsAria": "आगे और पीछे बदलें", "copySide": "{from} को {to} पर कॉपी करें", "copyOverwrite": "{to} बदल जाएगा। फिर से दबाएँ।", "copyNote": "पीछे अलग से बन सकता है। PDF में आगे और पीछे 2 पेज होते हैं, इसलिए दोनों तरफ़ छाप सकते हैं।", "previewDone": "{side} तैयार", "previewTap": " (डालने के लिए खाने को छुएँ)", "fillCount": "{size} · {count} खाने · {side} भरे {filled}/{count}", "filled": "भरे {filled}/{count}", "previewNote": "खाने को छूकर पिक्टोग्राम या फ़ोटो डालें। कंप्यूटर पर फ़ोटो को खाने पर खींचकर भी डाल सकते हैं। खाली खाने छपने पर खाली रहेंगे, इसलिए छापने के बाद हाथ से लिख भी सकते हैं।", "tapToAdd": "डालने के लिए छुएँ", "edit": "बदलें", "cellEmptyAria": "खाना {n}। डालने के लिए छुएँ।", "cellFilledAria": "खाना {n}: {name}। बदलने के लिए छुएँ।", "cellItem": "डाली हुई चीज़", "msgH": "ऊपर का संदेश", "msgHint": "बोर्ड के ऊपर के शब्द। चुन लें, या अपने हिसाब से बदल लें।", "titleLabel": "शीर्षक", "msgLabel": "संदेश", "styleH": "रंग और अक्षर", "styleHint": "दुकान या कंपनी के रंग से मिलाएँ। काले-सफ़ेद छपाई में भी पढ़ने लायक रंग है।", "colorLabel": "रंग", "textSizeLabel": "खाने के अक्षरों का आकार", "standard": "सामान्य", "larger": "बड़े", "color_blue": "नीला", "color_green": "हरा", "color_orange": "नारंगी", "color_purple": "बैंगनी", "color_pink": "गुलाबी", "color_black": "काला-सफ़ेद", "resetSide": "{side} के सारे खाने खाली करें", "resetConfirm": "सच में पूरा {side} खाली करें? फिर से दबाएँ।", "usageH": "इस्तेमाल के सुझाव", "usage1H": "दुकान, कंपनी या काउंटर पर", "usage1P": "आम ज़रूरतें डालकर छापें और कैश काउंटर या स्वागत डेस्क पर रखें। ग्राहक बस उँगली से इशारा करेगा। यह बहरे लोगों, बोलने में कठिनाई वालों, दूसरे देश से आए लोगों और कई अन्य के काम आएगा। आगे जापानी और पीछे अंग्रेज़ी जैसी अलग भाषाएँ भी आज़माएँ।", "usage2H": "अपने फ़ोन में रखें", "usage2P": "आकार में “फ़ोन स्क्रीन” चुनकर तस्वीर सहेजें, फिर कभी भी स्क्रीन दिखाएँ। परिवार के चेहरे या जाने की जगह जैसी अपनी फ़ोटो डालने से बात और साफ़ होगी।", "usage3H": "कभी भी फिर बनाएँ", "usage3P": "मौसम और कार्यक्रम के हिसाब से कितने भी बनाएँ। PDF सहेज लें तो बाद में वही बोर्ड फिर छाप सकते हैं।", "freeNote": "<b>यह साधन मुफ़्त है।</b> बनाया बोर्ड दुकान या कंपनी में वैसा ही इस्तेमाल करें।", "exportAria": "सहेजें और साझा करें", "saveImage": "तस्वीर सहेजें", "print": "छापें", "share": "साझा करें", "close": "बंद करें", "cancelKeep": "रद्द करें (ऐसा ही रखें)", "langMenuMakerTitle": "बनाने वाले की भाषा चुनें", "langMenuBoardTitle": "बोर्ड की भाषा चुनें", "langMenuMakerSub": "{side} पर चुनते समय आपकी भाषा। खाने के नीचे के छोटे अक्षर भी इसी भाषा में होंगे। छूने से तय होगा।", "langMenuBoardSub": "जिसे {side} दिखाएँगे उसकी भाषा। बोर्ड के बड़े अक्षर इसी भाषा में होंगे। छूने से तय होगा।", "makerBtnAria": "बनाने वाले की भाषा: अभी {name}। मेनू से चुनने के लिए छुएँ।", "boardBtnAria": "बोर्ड की भाषा: अभी {name}। मेनू से चुनने के लिए छुएँ।", "editorTitleAdd": "{side} · खाने {n} में डालें", "editorTitleChange": "{side} · खाना {n} बदलें", "editorSub": "आपातकालीन निकास के निशान जैसी {total} सरल तस्वीरें हैं। जो तस्वीर चाहिए उसे छुएँ। यह पूछेगा “क्या यही लगाएँ?” — बस हाँ दबाएँ।", "tabsAria": "डालने का तरीका", "catAria": "पिक्टोग्राम की श्रेणियाँ", "kinds": "{n} प्रकार", "iconCountCat": "{cat}: {n} प्रकार (कुल {total})", "iconCountSearch": "“{q}” के परिणाम: {n} प्रकार (कुल {total})", "iconEmpty": "नहीं मिला। दूसरा शब्द आज़माएँ।", "photoDropB": "एल्बम से फ़ोटो चुनें", "photoDropSpan": "सामान, मेनू, जगह, लोगों के चेहरे —<br />जो फ़ोटो वैसी ही दिखानी हो।<br />फ़ोटो इसी डिवाइस में रहती हैं।", "photoUse": "यह फ़ोटो डालें", "photoAlt": "चुनी हुई फ़ोटो", "bigTextLabel": "बड़े दिखाने वाले अक्षर", "bigTextPh": "जैसे: थैला नहीं चाहिए", "bigTextNote": "कभी-कभी बिना तस्वीर, सिर्फ़ बड़े अक्षर ही बात कह देते हैं।", "textUse": "ये अक्षर डालें", "movePrev": "← पहले ले जाएँ", "clearCell": "खाली करें", "moveNext": "बाद में ले जाएँ →", "confirmPhoto": "क्या यह फ़ोटो लगाएँ?", "confirmText": "क्या ये अक्षर लगाएँ?", "confirmSub": "यह {side} के खाने {n} में जाएगा। नीचे के शब्द बदल सकते हैं।", "fitLabel": "फ़ोटो कैसे दिखे", "fitCover": "खाना भरकर दिखाएँ", "fitContain": "पूरी फ़ोटो दिखाएँ", "confirmLabel": "खाने के नीचे के शब्द", "confirmLabelPh": "जैसे: शौचालय", "confirmSubLabel": "छोटे अक्षर (न हों तो भी ठीक)", "confirmSubPh": "जैसे: トイレ", "printTitle": "छापने का तरीका", "printSub": "सबसे पक्का तरीका है पहले PDF सहेजकर फिर छापना। यह ठीक चुने आकार में निकलेगा। पीछे भी बनाया हो तो आगे और पीछे 2 पेज होंगे, इसलिए दोनों तरफ़ की छपाई एक ही कागज़ पर आ जाएगी।", "printStep1": "नीचे “PDF सहेजें” दबाएँ", "printStep2": "सहेजा PDF खोलें", "printStep3": "प्रिंटर या सुविधा स्टोर पर वैसा ही छापें", "printNote": "<b>इस स्क्रीन से सीधे भी छाप सकते हैं।</b> ब्राउज़र या फ़ोन के मेनू में “छापें” चुनने से सिर्फ़ बोर्ड छपेगा। कागज़ का आकार चुने आकार पर रखें।", "savePdf": "PDF सहेजें", "goBack": "वापस", "downloadBtn": "डाउनलोड", "saveAlt": "तैयार इशारा बोर्ड", "imageDone": "{side} की तस्वीर तैयार है", "shareImageDone": "साझा करने के लिए {side} की तस्वीर तैयार है", "pdfDone": "PDF तैयार है", "pdf2Done": "आगे-पीछे 2 पेज का PDF तैयार है", "pdf2Note": "पेज 1 आगे है और पेज 2 पीछे। दोनों तरफ़ छापने से एक कागज़ पर आ जाएगा।", "emptyNote": "{side} के खाने अभी खाली हैं, इसलिए यह खाली बोर्ड है। छापकर हाथ से लिखें।", "otherSideNote": "यह {side} की तस्वीर है। दूसरी तरफ़ के लिए {other} पर जाकर फिर सहेजें। PDF आगे और पीछे को 2 पेज में देता है।", "saveHintPdf": "<b>सहेजने का तरीका:</b> नीचे का बटन दबाकर सहेजने की जगह चुनें। सहेजा PDF वैसा ही छाप सकते हैं।", "saveHintPng": "<b>सहेजने का तरीका:</b> ऊपर की तस्वीर को <b>देर तक दबाकर</b> “फ़ोटो में सहेजें” चुनें, या नीचे का बटन दबाकर “तस्वीर सहेजें” चुनें।", "chooseSavePlace": "सहेजने की जगह चुनें", "saveToPhotos": "फ़ोटो में सहेजें", "download": "डाउनलोड करें", "toastPhotoAdded": "खाने {n} में फ़ोटो डाली", "toastSideMaking": "{side} बना रहे हैं", "toastCopied": "{from} को {to} पर कॉपी किया", "toastBoardLang": "{side} के बोर्ड की भाषा अब “{name}” है", "toastMakerLang": "बनाने वाले की भाषा अब “{name}” है", "toastResetDone": "{side} के सारे खाने खाली किए", "toastChooseImageFile": "तस्वीर की फ़ाइल चुनें", "toastPhotoUnreadable": "वह फ़ोटो पढ़ी नहीं जा सकी", "toastCellAdded": "{side} के खाने {n} में डाला", "toastChoosePhoto": "फ़ोटो चुनें", "toastEnterBigText": "बड़े अक्षर डालें", "toastCellCleared": "खाना खाली किया", "toastMoved": "खाने {n} पर ले गए", "toastDownloadStarted": "डाउनलोड शुरू हुआ। न मिले तो तस्वीर को देर तक दबाकर देखें।", "toastSavedShared": "सहेजा / साझा किया", "toastShareFailed": "साझा नहीं हुआ, इसलिए डाउनलोड शुरू हुआ", "toastMakingImage": "तस्वीर बना रहे हैं…", "toastMakeFailed": "नहीं बन सका। फिर कोशिश करें।", "toastMakingPdf": "PDF बना रहे हैं…", "toastPdfFailed": "PDF नहीं बन सका। फिर कोशिश करें।"},
+nl:{"langQ": "Welke taal?", "langHint": "Talen voor de {side}. Tik op een knop hieronder om het menu met 11 talen te openen. Bijvoorbeeld als iemand uit India dit in een Japanse winkel gebruikt: maker = हिन्दी, bord = 日本語. De achterkant kan een ander paar gebruiken.", "makerLang": "Taal van de maker", "boardLang": "Taal van het bord", "choose": "Kiezen", "makerNote": "Om te kiezen · kleine tekst", "boardNote": "Voor de ander · grote tekst", "introTitle": "Een aanwijsbord,<br /><span class=\"hl\">klaar om te maken</span>. Gratis en snel.", "introBody": "Een bord om door <strong>aan te wijzen</strong> te praten met mensen die doof zijn, moeilijk spreken, of je taal niet delen. Kies de talen, het formaat en het aantal vakjes, en zet er <strong>pictogrammen</strong> of je eigen foto's in. De <strong>voor- en achterkant</strong> kunnen verschillende inhoud hebben. Print het voor de balie, of bewaar het op je telefoon en laat het scherm zien.", "stepsAria": "Zo maak je het", "step1": "Kies talen", "step1sub": "Maker en bord, uit 11 talen", "step2": "Formaat en vakjes", "step2sub": "A3, A4, ansichtkaart, telefoonscherm; 2–16 vakjes", "step3": "Tik op een vakje", "step3sub": "Een pictogram of je eigen foto", "step4": "Maak voor & achter, bewaar", "step4sub": "Afbeelding, PDF (2 pagina's), printen, delen", "sizeH": "Kies een formaat", "sizeHint": "Stem af op het papier waarop je print, of op je telefoonscherm. A3 is voor een grote poster aan de muur of het raam.", "komaH": "Kies het aantal vakjes", "komaHint": "Meer vakjes voor meer dingen om te zeggen; minder vakjes om elk groter te tonen.", "komaUnit": "vakjes", "size_a3p": "A3 staand", "size_a3l": "A3 liggend", "size_a4p": "A4 staand", "size_a4l": "A4 liggend", "size_a5p": "A5 staand", "size_hagaki": "Ansichtkaart", "size_card": "Kaart", "size_phone": "Telefoonscherm", "front": "Voorkant", "back": "Achterkant", "sideTabsAria": "Wissel voor- en achterkant", "copySide": "Kopieer {from} naar {to}", "copyOverwrite": "{to} wordt overschreven. Druk nog een keer.", "copyNote": "De achterkant kan apart worden gemaakt. De PDF heeft voor- en achterkant als 2 pagina's, dus je kunt dubbelzijdig printen.", "previewDone": "{side} klaar", "previewTap": " (tik op een vakje om toe te voegen)", "fillCount": "{size} · {count} vakjes · {side} gevuld {filled}/{count}", "filled": "Gevuld {filled}/{count}", "previewNote": "Tik op een vakje om een pictogram of foto toe te voegen. Op een computer kun je ook een foto naar een vakje slepen. Lege vakjes printen blanco, dus je kunt er na het printen met de hand op schrijven.", "tapToAdd": "Tik om toe te voegen", "edit": "Bewerken", "cellEmptyAria": "Vakje {n}. Tik om toe te voegen.", "cellFilledAria": "Vakje {n}: {name}. Tik om te veranderen.", "cellItem": "toegevoegd item", "msgH": "Bericht bovenaan", "msgHint": "De woorden bovenaan het bord. Kies er een, of herschrijf het vrij.", "titleLabel": "Titel", "msgLabel": "Bericht", "styleH": "Kleur en tekst", "styleHint": "Stem af op de kleur van je winkel of bedrijf. Er is ook een kleur die goed leest bij zwart-wit printen.", "colorLabel": "Kleur", "textSizeLabel": "Tekstgrootte in vakjes", "standard": "Standaard", "larger": "Groter", "color_blue": "Blauw", "color_green": "Groen", "color_orange": "Oranje", "color_purple": "Paars", "color_pink": "Roze", "color_black": "Zwart-wit", "resetSide": "Maak alle vakjes op de {side} leeg", "resetConfirm": "Echt de hele {side} leegmaken? Druk nog een keer.", "usageH": "Tips voor gebruik", "usage1H": "In een winkel, bedrijf of aan de balie", "usage1P": "Zet de dingen erin die mensen vaak nodig hebben, print het en leg het bij de kassa of receptie. Klanten wijzen alleen aan. Het helpt dove mensen, mensen die moeilijk spreken, bezoekers uit andere landen en vele anderen. Probeer een andere taal aan elke kant, zoals Japans op de voorkant en Engels op de achterkant.", "usage2H": "Op je eigen telefoon", "usage2P": "Kies “Telefoonscherm” als formaat en bewaar de afbeelding, dan kun je die altijd laten zien. Je eigen foto's erin zetten, zoals gezichten van familie of plekken waar je heen wilt, maakt het makkelijker te begrijpen.", "usage3H": "Maak het altijd opnieuw", "usage3P": "Maak er zoveel als je wilt voor seizoenen en evenementen. Bewaar de PDF en je kunt hetzelfde bord later opnieuw printen.", "freeNote": "<b>Dit hulpmiddel is gratis.</b> Gebruik het bord dat je maakt in je winkel of bedrijf zoals het is.", "exportAria": "Bewaren en delen", "saveImage": "Afbeelding bewaren", "print": "Printen", "share": "Delen", "close": "Sluiten", "cancelKeep": "Annuleren (zo laten)", "langMenuMakerTitle": "Kies de taal van de maker", "langMenuBoardTitle": "Kies de taal van het bord", "langMenuMakerSub": "De taal die je gebruikt tijdens het kiezen op de {side}. De kleine tekst onder elk vakje wordt ook deze taal. Tik om te beslissen.", "langMenuBoardSub": "De taal van de persoon aan wie je de {side} laat zien. De grote tekst op het bord wordt deze taal. Tik om te beslissen.", "makerBtnAria": "Taal van de maker: nu {name}. Tik om uit het menu te kiezen.", "boardBtnAria": "Taal van het bord: nu {name}. Tik om uit het menu te kiezen.", "editorTitleAdd": "{side} · toevoegen aan vakje {n}", "editorTitleChange": "{side} · vakje {n} veranderen", "editorSub": "Er zijn {total} eenvoudige plaatjes, zoals nooduitgangborden. Tik op het plaatje dat je wilt. Het vraagt “Deze gebruiken?” — druk gewoon op ja.", "tabsAria": "Hoe toe te voegen", "catAria": "Pictogramcategorieën", "kinds": "{n} soorten", "iconCountCat": "{cat}: {n} soorten ({total} in totaal)", "iconCountSearch": "Resultaten voor “{q}”: {n} soorten ({total} in totaal)", "iconEmpty": "Niet gevonden. Probeer een ander woord.", "photoDropB": "Kies een foto uit je album", "photoDropSpan": "Producten, menu's, plekken, gezichten —<br />elke foto die je zo wilt laten zien.<br />Foto's blijven op dit apparaat.", "photoUse": "Gebruik deze foto", "photoAlt": "Gekozen foto", "bigTextLabel": "Tekst om groot te tonen", "bigTextPh": "Bijv. Geen tas nodig", "bigTextNote": "Soms zegt grote tekst alleen het al, zonder plaatje.", "textUse": "Gebruik deze tekst", "movePrev": "← Eerder zetten", "clearCell": "Leegmaken", "moveNext": "Later zetten →", "confirmPhoto": "Deze foto gebruiken?", "confirmText": "Deze tekst gebruiken?", "confirmSub": "Het komt in vakje {n} op de {side}. Je kunt de woorden hieronder veranderen.", "fitLabel": "Hoe de foto wordt getoond", "fitCover": "Vakje vullen", "fitContain": "Hele foto tonen", "confirmLabel": "Woorden onder het vakje", "confirmLabelPh": "Bijv. Toilet", "confirmSubLabel": "Kleine tekst (optioneel)", "confirmSubPh": "Bijv. トイレ", "printTitle": "Zo print je", "printSub": "Het zekerste is eerst de PDF bewaren en die dan printen. Het komt er in precies het gekozen formaat uit. Als je een achterkant hebt gemaakt, zijn voor- en achterkant 2 pagina's, dus dubbelzijdig printen zet ze op één vel.", "printStep1": "Druk hieronder op “PDF bewaren”", "printStep2": "Open de bewaarde PDF", "printStep3": "Print die zoals die is, op een printer of in een gemakswinkel", "printNote": "<b>Je kunt ook direct vanaf dit scherm printen.</b> Kies “Printen” in het menu van je browser of telefoon en alleen het bord wordt geprint. Zet het papierformaat op het formaat dat je koos.", "savePdf": "PDF bewaren", "goBack": "Terug", "downloadBtn": "Downloaden", "saveAlt": "Het voltooide aanwijsbord", "imageDone": "Afbeelding van de {side} is klaar", "shareImageDone": "Afbeelding van de {side} om te delen is klaar", "pdfDone": "PDF is klaar", "pdf2Done": "PDF met voor- en achterkant, 2 pagina's, is klaar", "pdf2Note": "Pagina 1 is de voorkant en pagina 2 de achterkant. Dubbelzijdig printen zet ze op één vel.", "emptyNote": "De vakjes van de {side} zijn nog leeg, dus dit is een blanco bord. Print het en schrijf erop met de hand.", "otherSideNote": "Dit is de afbeelding van de {side}. Voor de andere kant wissel je naar de {other} en bewaar je opnieuw. De PDF geeft voor- en achterkant als 2 pagina's.", "saveHintPdf": "<b>Zo bewaar je:</b> druk op de knop hieronder en kies waar je het bewaart. Je kunt de bewaarde PDF zo printen.", "saveHintPng": "<b>Zo bewaar je:</b> <b>druk lang</b> op de afbeelding hierboven en kies “Bewaar in Foto's”, of druk op de knop hieronder en kies “Afbeelding bewaren”.", "chooseSavePlace": "Kies waar te bewaren", "saveToPhotos": "Bewaar in Foto's", "download": "Downloaden", "toastPhotoAdded": "Foto toegevoegd aan vakje {n}", "toastSideMaking": "De {side} maken", "toastCopied": "{from} gekopieerd naar {to}", "toastBoardLang": "Taal van het bord op de {side} is nu “{name}”", "toastMakerLang": "Taal van de maker is nu “{name}”", "toastResetDone": "Alle vakjes op de {side} leeggemaakt", "toastChooseImageFile": "Kies een afbeeldingsbestand", "toastPhotoUnreadable": "Die foto kon niet worden gelezen", "toastCellAdded": "Toegevoegd aan vakje {n} op de {side}", "toastChoosePhoto": "Kies een foto", "toastEnterBigText": "Voer de grote tekst in", "toastCellCleared": "Vakje leeggemaakt", "toastMoved": "Verplaatst naar vakje {n}", "toastDownloadStarted": "Download gestart. Kun je die niet vinden, druk dan lang op de afbeelding.", "toastSavedShared": "Bewaard / gedeeld", "toastShareFailed": "Delen lukte niet, dus de download is gestart", "toastMakingImage": "Afbeelding maken…", "toastMakeFailed": "Het kon niet worden gemaakt. Probeer het opnieuw.", "toastMakingPdf": "PDF maken…", "toastPdfFailed": "De PDF kon niet worden gemaakt. Probeer het opnieuw."},
+id:{"langQ": "Bahasa apa?", "langHint": "Bahasa untuk {side}. Ketuk tombol di bawah untuk membuka menu 11 bahasa. Misalnya orang India memakainya di toko Jepang: pembuat = हिन्दी, papan = 日本語. Belakang bisa memakai pasangan lain.", "makerLang": "Bahasa pembuat", "boardLang": "Bahasa papan", "choose": "Pilih", "makerNote": "Saat memilih · teks kecil", "boardNote": "Untuk lawan bicara · teks besar", "introTitle": "Papan tunjuk,<br /><span class=\"hl\">sudah dibuat</span>. Gratis dan cepat dipakai.", "introBody": "Papan untuk berkomunikasi dengan <strong>menunjuk</strong> bersama orang tuli, yang sulit berbicara, atau yang tidak sebahasa dengan Anda. Pilih bahasa, ukuran dan jumlah kotak, lalu masukkan <strong>piktogram</strong> atau foto Anda sendiri. <strong>Depan dan belakang</strong> bisa berisi hal berbeda. Cetak untuk di kasir, atau simpan di ponsel dan tunjukkan layarnya.", "stepsAria": "Cara membuat", "step1": "Pilih bahasa", "step1sub": "Pembuat dan papan, dari 11 bahasa", "step2": "Ukuran dan kotak", "step2sub": "A3, A4, kartu pos, layar ponsel; 2–16 kotak", "step3": "Ketuk kotak", "step3sub": "Piktogram atau foto Anda sendiri", "step4": "Buat depan & belakang, simpan", "step4sub": "Gambar, PDF (2 halaman), cetak, bagikan", "sizeH": "Pilih ukuran", "sizeHint": "Sesuaikan dengan kertas yang akan dicetak, atau layar ponsel Anda. A3 untuk poster besar di dinding atau jendela.", "komaH": "Pilih jumlah kotak", "komaHint": "Lebih banyak kotak untuk lebih banyak yang ingin dikatakan; lebih sedikit agar tiap kotak tampil lebih besar.", "komaUnit": "kotak", "size_a3p": "A3 tegak", "size_a3l": "A3 mendatar", "size_a4p": "A4 tegak", "size_a4l": "A4 mendatar", "size_a5p": "A5 tegak", "size_hagaki": "Kartu pos", "size_card": "Kartu", "size_phone": "Layar ponsel", "front": "Depan", "back": "Belakang", "sideTabsAria": "Ganti depan dan belakang", "copySide": "Salin {from} ke {to}", "copyOverwrite": "{to} akan ditimpa. Tekan lagi.", "copyNote": "Belakang bisa dibuat terpisah. PDF berisi depan dan belakang sebagai 2 halaman, jadi bisa dicetak dua sisi.", "previewDone": "{side} selesai", "previewTap": " (ketuk kotak untuk memasukkan)", "fillCount": "{size} · {count} kotak · {side} terisi {filled}/{count}", "filled": "Terisi {filled}/{count}", "previewNote": "Ketuk kotak untuk memasukkan piktogram atau foto. Di komputer, Anda juga bisa menyeret foto ke kotak. Kotak kosong tercetak kosong, jadi setelah dicetak bisa ditulis tangan.", "tapToAdd": "Ketuk untuk memasukkan", "edit": "Ubah", "cellEmptyAria": "Kotak {n}. Ketuk untuk memasukkan.", "cellFilledAria": "Kotak {n}: {name}. Ketuk untuk mengubah.", "cellItem": "yang dimasukkan", "msgH": "Pesan di atas", "msgHint": "Kata-kata di bagian atas papan. Pilih saja, atau tulis ulang dengan bebas.", "titleLabel": "Judul", "msgLabel": "Pesan", "styleH": "Warna dan teks", "styleHint": "Sesuaikan dengan warna toko atau perusahaan Anda. Ada juga warna yang mudah dibaca saat dicetak hitam putih.", "colorLabel": "Warna", "textSizeLabel": "Ukuran teks kotak", "standard": "Standar", "larger": "Lebih besar", "color_blue": "Biru", "color_green": "Hijau", "color_orange": "Oranye", "color_purple": "Ungu", "color_pink": "Merah muda", "color_black": "Hitam putih", "resetSide": "Kosongkan semua kotak di {side}", "resetConfirm": "Benar-benar mengosongkan seluruh {side}? Tekan lagi.", "usageH": "Tips penggunaan", "usage1H": "Di toko, perusahaan atau loket", "usage1P": "Masukkan hal yang sering dibutuhkan, cetak, dan letakkan di dekat kasir atau resepsionis. Pelanggan cukup menunjuk. Ini membantu orang tuli, yang sulit berbicara, pengunjung dari negara lain, dan banyak orang lain. Coba bahasa berbeda di tiap sisi, seperti bahasa Jepang di depan dan bahasa Inggris di belakang.", "usage2H": "Di ponsel Anda sendiri", "usage2P": "Pilih “Layar ponsel” sebagai ukuran dan simpan gambarnya, lalu tunjukkan kapan saja. Memasukkan foto Anda sendiri, seperti wajah keluarga atau tempat yang ingin dituju, membuatnya lebih mudah dipahami.", "usage3H": "Buat ulang kapan saja", "usage3P": "Buat sebanyak yang Anda mau untuk musim dan acara. Simpan PDF dan Anda bisa mencetak papan yang sama lagi nanti.", "freeNote": "<b>Alat ini gratis.</b> Gunakan papan yang Anda buat di toko atau perusahaan apa adanya.", "exportAria": "Simpan dan bagikan", "saveImage": "Simpan gambar", "print": "Cetak", "share": "Bagikan", "close": "Tutup", "cancelKeep": "Batal (biarkan saja)", "langMenuMakerTitle": "Pilih bahasa pembuat", "langMenuBoardTitle": "Pilih bahasa papan", "langMenuMakerSub": "Bahasa yang Anda pakai saat memilih di {side}. Teks kecil di bawah tiap kotak juga menjadi bahasa ini. Ketuk untuk memutuskan.", "langMenuBoardSub": "Bahasa orang yang Anda tunjukkan {side}. Teks besar di papan menjadi bahasa ini. Ketuk untuk memutuskan.", "makerBtnAria": "Bahasa pembuat: sekarang {name}. Ketuk untuk memilih dari menu.", "boardBtnAria": "Bahasa papan: sekarang {name}. Ketuk untuk memilih dari menu.", "editorTitleAdd": "{side} · masukkan ke kotak {n}", "editorTitleChange": "{side} · ubah kotak {n}", "editorSub": "Ada {total} gambar sederhana, seperti tanda pintu darurat. Ketuk gambar yang Anda mau. Ia akan bertanya “Pakai yang ini?” — tekan ya saja.", "tabsAria": "Cara memasukkan", "catAria": "Kategori piktogram", "kinds": "{n} jenis", "iconCountCat": "{cat}: {n} jenis ({total} semuanya)", "iconCountSearch": "Hasil untuk “{q}”: {n} jenis ({total} semuanya)", "iconEmpty": "Tidak ditemukan. Coba kata lain.", "photoDropB": "Pilih foto dari album", "photoDropSpan": "Produk, menu, tempat, wajah orang —<br />foto apa pun yang ingin ditunjukkan apa adanya.<br />Foto tetap di perangkat ini.", "photoUse": "Pakai foto ini", "photoAlt": "Foto yang dipilih", "bigTextLabel": "Teks yang ditampilkan besar", "bigTextPh": "Mis. Tidak perlu kantong", "bigTextNote": "Kadang teks besar saja sudah menyampaikan, tanpa gambar.", "textUse": "Pakai teks ini", "movePrev": "← Pindahkan lebih awal", "clearCell": "Kosongkan", "moveNext": "Pindahkan lebih akhir →", "confirmPhoto": "Pakai foto ini?", "confirmText": "Pakai teks ini?", "confirmSub": "Ini masuk ke kotak {n} di {side}. Anda bisa mengubah kata-kata di bawah.", "fitLabel": "Cara foto ditampilkan", "fitCover": "Penuhi kotak", "fitContain": "Tampilkan seluruh foto", "confirmLabel": "Kata-kata di bawah kotak", "confirmLabelPh": "Mis. Toilet", "confirmSubLabel": "Teks kecil (boleh kosong)", "confirmSubPh": "Mis. トイレ", "printTitle": "Cara mencetak", "printSub": "Yang paling pasti adalah menyimpan PDF dulu, lalu mencetaknya. Hasilnya tepat pada ukuran yang dipilih. Jika Anda membuat belakang, depan dan belakang adalah 2 halaman, jadi cetak dua sisi menaruhnya di satu lembar.", "printStep1": "Tekan “Simpan PDF” di bawah", "printStep2": "Buka PDF yang disimpan", "printStep3": "Cetak apa adanya, di printer atau di toko serba ada", "printNote": "<b>Anda juga bisa mencetak langsung dari layar ini.</b> Pilih “Cetak” di menu peramban atau ponsel dan hanya papan yang tercetak. Atur ukuran kertas ke ukuran yang Anda pilih.", "savePdf": "Simpan PDF", "goBack": "Kembali", "downloadBtn": "Unduh", "saveAlt": "Papan tunjuk yang selesai", "imageDone": "Gambar {side} siap", "shareImageDone": "Gambar {side} untuk dibagikan siap", "pdfDone": "PDF siap", "pdf2Done": "PDF depan-belakang 2 halaman siap", "pdf2Note": "Halaman 1 adalah depan dan halaman 2 adalah belakang. Cetak dua sisi menaruhnya di satu lembar.", "emptyNote": "Kotak {side} masih kosong, jadi ini papan kosong. Cetak dan tulis tangan di atasnya.", "otherSideNote": "Ini gambar {side}. Untuk sisi lain, beralihlah ke {other} dan simpan lagi. PDF memberikan depan dan belakang sebagai 2 halaman.", "saveHintPdf": "<b>Cara menyimpan:</b> tekan tombol di bawah dan pilih tempat menyimpan. Anda bisa mencetak PDF yang disimpan apa adanya.", "saveHintPng": "<b>Cara menyimpan:</b> <b>tekan lama</b> gambar di atas dan pilih “Simpan ke Foto”, atau tekan tombol di bawah dan pilih “Simpan gambar”.", "chooseSavePlace": "Pilih tempat menyimpan", "saveToPhotos": "Simpan ke Foto", "download": "Unduh", "toastPhotoAdded": "Foto dimasukkan ke kotak {n}", "toastSideMaking": "Membuat {side}", "toastCopied": "{from} disalin ke {to}", "toastBoardLang": "Bahasa papan {side} sekarang “{name}”", "toastMakerLang": "Bahasa pembuat sekarang “{name}”", "toastResetDone": "Semua kotak di {side} dikosongkan", "toastChooseImageFile": "Pilih berkas gambar", "toastPhotoUnreadable": "Foto itu tidak bisa dibaca", "toastCellAdded": "Dimasukkan ke kotak {n} di {side}", "toastChoosePhoto": "Pilih foto", "toastEnterBigText": "Masukkan teks besar", "toastCellCleared": "Kotak dikosongkan", "toastMoved": "Dipindahkan ke kotak {n}", "toastDownloadStarted": "Unduhan dimulai. Jika tidak ketemu, coba tekan lama gambarnya.", "toastSavedShared": "Disimpan / dibagikan", "toastShareFailed": "Berbagi tidak berhasil, jadi unduhan dimulai", "toastMakingImage": "Membuat gambar…", "toastMakeFailed": "Tidak bisa dibuat. Coba lagi.", "toastMakingPdf": "Membuat PDF…", "toastPdfFailed": "PDF tidak bisa dibuat. Coba lagi."},
+th:{"langQ": "ภาษาอะไร?", "langHint": "ภาษาสำหรับ{side} แตะปุ่มด้านล่างเพื่อเปิดเมนู 11 ภาษา เช่น คนอินเดียใช้ในร้านญี่ปุ่น: ผู้ทำ = हिन्दी, บอร์ด = 日本語 ด้านหลังใช้คู่ต่างกันก็ได้", "makerLang": "ภาษาของผู้ทำ", "boardLang": "ภาษาของบอร์ด", "choose": "เลือก", "makerNote": "ตอนเลือก · ตัวอักษรเล็ก", "boardNote": "สำหรับคู่สนทนา · ตัวอักษรใหญ่", "introTitle": "บอร์ดชี้ภาพ<br /><span class=\"hl\">ทำเสร็จแล้ว</span> ฟรีและใช้ได้ทันที", "introBody": "บอร์ดสำหรับสื่อสารโดย<strong>ชี้</strong>กับคนหูหนวก คนพูดลำบาก หรือคนละภาษา เลือกภาษา ขนาด และจำนวนช่อง แล้วใส่<strong>ภาพสัญลักษณ์</strong>หรือรูปของคุณเอง <strong>ด้านหน้าและด้านหลัง</strong>ใส่เนื้อหาต่างกันได้ พิมพ์วางที่เคาน์เตอร์ หรือเก็บในโทรศัพท์แล้วแสดงหน้าจอ", "stepsAria": "วิธีทำ", "step1": "เลือกภาษา", "step1sub": "ผู้ทำและบอร์ด จาก 11 ภาษา", "step2": "ขนาดและช่อง", "step2sub": "A3, A4, โปสการ์ด, หน้าจอโทรศัพท์; 2–16 ช่อง", "step3": "แตะช่อง", "step3sub": "ภาพสัญลักษณ์หรือรูปของคุณเอง", "step4": "ทำหน้า-หลัง แล้วเก็บ", "step4sub": "รูปภาพ, PDF (2 หน้า), พิมพ์, แชร์", "sizeH": "เลือกขนาด", "sizeHint": "ให้ตรงกับกระดาษที่จะพิมพ์ หรือหน้าจอโทรศัพท์ A3 สำหรับโปสเตอร์ใหญ่ติดผนังหรือหน้าต่าง", "komaH": "เลือกจำนวนช่อง", "komaHint": "ช่องมากเมื่อมีเรื่องจะบอกมาก ช่องน้อยเพื่อให้แต่ละช่องใหญ่ขึ้น", "komaUnit": "ช่อง", "size_a3p": "A3 แนวตั้ง", "size_a3l": "A3 แนวนอน", "size_a4p": "A4 แนวตั้ง", "size_a4l": "A4 แนวนอน", "size_a5p": "A5 แนวตั้ง", "size_hagaki": "โปสการ์ด", "size_card": "การ์ด", "size_phone": "หน้าจอโทรศัพท์", "front": "ด้านหน้า", "back": "ด้านหลัง", "sideTabsAria": "สลับด้านหน้าและด้านหลัง", "copySide": "คัดลอก{from}ไป{to}", "copyOverwrite": "{to}จะถูกเขียนทับ กดอีกครั้ง", "copyNote": "ด้านหลังทำแยกได้ PDF มีด้านหน้าและด้านหลังเป็น 2 หน้า จึงพิมพ์สองด้านได้", "previewDone": "{side}เสร็จแล้ว", "previewTap": " (แตะช่องเพื่อใส่)", "fillCount": "{size} · {count} ช่อง · {side}ใส่แล้ว {filled}/{count}", "filled": "ใส่แล้ว {filled}/{count}", "previewNote": "แตะช่องเพื่อใส่ภาพสัญลักษณ์หรือรูปภาพ บนคอมพิวเตอร์ลากรูปไปใส่ช่องก็ได้ ช่องว่างพิมพ์ออกมาจะขาว จึงพิมพ์แล้วเขียนมือเพิ่มได้", "tapToAdd": "แตะเพื่อใส่", "edit": "แก้ไข", "cellEmptyAria": "ช่อง {n} แตะเพื่อใส่", "cellFilledAria": "ช่อง {n}: {name} แตะเพื่อเปลี่ยน", "cellItem": "สิ่งที่ใส่", "msgH": "ข้อความด้านบน", "msgHint": "คำที่อยู่ด้านบนของบอร์ด เลือกอย่างเดียวหรือเขียนใหม่เองก็ได้", "titleLabel": "ชื่อเรื่อง", "msgLabel": "ข้อความ", "styleH": "สีและตัวอักษร", "styleHint": "ให้เข้ากับสีร้านหรือบริษัท มีสีที่อ่านง่ายเมื่อพิมพ์ขาวดำด้วย", "colorLabel": "สี", "textSizeLabel": "ขนาดตัวอักษรในช่อง", "standard": "มาตรฐาน", "larger": "ใหญ่ขึ้น", "color_blue": "น้ำเงิน", "color_green": "เขียว", "color_orange": "ส้ม", "color_purple": "ม่วง", "color_pink": "ชมพู", "color_black": "ขาวดำ", "resetSide": "ลบช่องทั้งหมดใน{side}", "resetConfirm": "ลบ{side}ทั้งหมดจริงไหม? กดอีกครั้ง", "usageH": "เคล็ดลับการใช้", "usage1H": "ที่ร้าน บริษัท หรือเคาน์เตอร์", "usage1P": "ใส่เรื่องที่พบบ่อย พิมพ์ แล้ววางข้างแคชเชียร์หรือจุดต้อนรับ ลูกค้าแค่ชี้ก็สื่อสารได้ ใช้ได้กับคนหูหนวก คนพูดลำบาก ผู้มาเยือนจากต่างประเทศ และอีกหลายคน ลองภาษาต่างกันแต่ละด้าน เช่น ด้านหน้าภาษาญี่ปุ่น ด้านหลังภาษาอังกฤษ", "usage2H": "เก็บในโทรศัพท์ของคุณ", "usage2P": "เลือกขนาด “หน้าจอโทรศัพท์” และเก็บรูปภาพ แล้วแสดงได้ทุกเมื่อ ใส่รูปของคุณเอง เช่น หน้าครอบครัวหรือสถานที่อยากไป จะเข้าใจง่ายขึ้น", "usage3H": "ทำใหม่ได้ทุกเมื่อ", "usage3P": "ทำกี่แผ่นก็ได้ตามฤดูและงาน เก็บ PDF ไว้แล้วพิมพ์บอร์ดเดิมอีกได้ภายหลัง", "freeNote": "<b>เครื่องมือนี้ฟรี</b> ใช้บอร์ดที่ทำในร้านหรือบริษัทได้ตามนั้นเลย", "exportAria": "เก็บและแชร์", "saveImage": "เก็บรูปภาพ", "print": "พิมพ์", "share": "แชร์", "close": "ปิด", "cancelKeep": "ยกเลิก (คงเดิม)", "langMenuMakerTitle": "เลือกภาษาของผู้ทำ", "langMenuBoardTitle": "เลือกภาษาของบอร์ด", "langMenuMakerSub": "ภาษาที่คุณใช้ตอนเลือกใน{side} ตัวอักษรเล็กใต้ช่องก็เป็นภาษานี้ด้วย แตะเพื่อตัดสิน", "langMenuBoardSub": "ภาษาของคนที่คุณแสดง{side}ให้ดู ตัวอักษรใหญ่บนบอร์ดเป็นภาษานี้ แตะเพื่อตัดสิน", "makerBtnAria": "ภาษาของผู้ทำ: ตอนนี้ {name} แตะเพื่อเลือกจากเมนู", "boardBtnAria": "ภาษาของบอร์ด: ตอนนี้ {name} แตะเพื่อเลือกจากเมนู", "editorTitleAdd": "{side} · ใส่ในช่อง {n}", "editorTitleChange": "{side} · เปลี่ยนช่อง {n}", "editorSub": "มีภาพง่าย ๆ {total} แบบ เช่น ป้ายทางออกฉุกเฉิน แตะภาพที่ต้องการ มันจะถาม “ใช้ภาพนี้ไหม?” กดใช่ก็พอ", "tabsAria": "วิธีใส่", "catAria": "หมวดภาพสัญลักษณ์", "kinds": "{n} แบบ", "iconCountCat": "{cat}: {n} แบบ (รวม {total} แบบ)", "iconCountSearch": "ผลค้นหา “{q}”: {n} แบบ (รวม {total} แบบ)", "iconEmpty": "ไม่พบ ลองคำอื่น", "photoDropB": "เลือกรูปจากอัลบั้ม", "photoDropSpan": "สินค้า เมนู สถานที่ หน้าคน —<br />รูปใดที่อยากแสดงตามนั้นก็ใช้ได้<br />รูปอยู่เฉพาะในอุปกรณ์นี้", "photoUse": "ใส่รูปนี้", "photoAlt": "รูปที่เลือก", "bigTextLabel": "ตัวอักษรแสดงใหญ่", "bigTextPh": "เช่น ไม่ต้องการถุง", "bigTextNote": "บางครั้งแค่ตัวอักษรใหญ่ก็สื่อได้ ไม่มีภาพก็ได้", "textUse": "ใส่ตัวอักษรนี้", "movePrev": "← ย้ายไปก่อน", "clearCell": "ลบให้ว่าง", "moveNext": "ย้ายไปหลัง →", "confirmPhoto": "ใช้รูปนี้ไหม?", "confirmText": "ใช้ตัวอักษรนี้ไหม?", "confirmSub": "ใส่ในช่อง {n} ของ{side} คำด้านล่างเปลี่ยนได้", "fitLabel": "วิธีแสดงรูป", "fitCover": "แสดงเต็มช่อง", "fitContain": "แสดงทั้งรูป", "confirmLabel": "คำใต้ช่อง", "confirmLabelPh": "เช่น ห้องน้ำ", "confirmSubLabel": "ตัวอักษรเล็ก (ไม่มีก็ได้)", "confirmSubPh": "เช่น トイレ", "printTitle": "วิธีพิมพ์", "printSub": "ชัวร์ที่สุดคือเก็บ PDF ก่อนแล้วพิมพ์ จะออกมาตรงขนาดที่เลือก ถ้าทำด้านหลังด้วย ด้านหน้าและด้านหลังเป็น 2 หน้า การพิมพ์สองด้านจึงอยู่แผ่นเดียว", "printStep1": "กด “เก็บ PDF” ด้านล่าง", "printStep2": "เปิด PDF ที่เก็บไว้", "printStep3": "พิมพ์ตามนั้น ด้วยเครื่องพิมพ์หรือร้านสะดวกซื้อ", "printNote": "<b>พิมพ์ตรงจากหน้าจอนี้ก็ได้</b> เลือก “พิมพ์” ในเมนูเบราว์เซอร์หรือโทรศัพท์ แล้วจะมีเฉพาะบอร์ดที่พิมพ์ ตั้งขนาดกระดาษให้ตรงขนาดที่เลือก", "savePdf": "เก็บ PDF", "goBack": "กลับ", "downloadBtn": "ดาวน์โหลด", "saveAlt": "บอร์ดชี้ภาพที่เสร็จแล้ว", "imageDone": "รูป{side}พร้อมแล้ว", "shareImageDone": "รูป{side}สำหรับแชร์พร้อมแล้ว", "pdfDone": "PDF พร้อมแล้ว", "pdf2Done": "PDF ด้านหน้า-หลัง 2 หน้าพร้อมแล้ว", "pdf2Note": "หน้า 1 คือด้านหน้า หน้า 2 คือด้านหลัง พิมพ์สองด้านจะอยู่แผ่นเดียว", "emptyNote": "ช่องของ{side}ยังว่าง นี่จึงเป็นบอร์ดเปล่า พิมพ์แล้วเขียนมือลงไป", "otherSideNote": "นี่คือรูป{side} สำหรับอีกด้าน สลับไป{other}แล้วเก็บอีกครั้ง PDF ให้ด้านหน้าและด้านหลังเป็น 2 หน้า", "saveHintPdf": "<b>วิธีเก็บ:</b> กดปุ่มด้านล่างและเลือกที่เก็บ พิมพ์ PDF ที่เก็บไว้ตามนั้นได้", "saveHintPng": "<b>วิธีเก็บ:</b> <b>กดค้าง</b>รูปด้านบนแล้วเลือก “เก็บในรูปภาพ” หรือกดปุ่มด้านล่างแล้วเลือก “เก็บรูปภาพ”", "chooseSavePlace": "เลือกที่เก็บ", "saveToPhotos": "เก็บในรูปภาพ", "download": "ดาวน์โหลด", "toastPhotoAdded": "ใส่รูปในช่อง {n} แล้ว", "toastSideMaking": "กำลังทำ{side}", "toastCopied": "คัดลอก{from}ไป{to}แล้ว", "toastBoardLang": "ภาษาบอร์ดของ{side}เป็น “{name}” แล้ว", "toastMakerLang": "ภาษาของผู้ทำเป็น “{name}” แล้ว", "toastResetDone": "ลบช่องทั้งหมดของ{side}แล้ว", "toastChooseImageFile": "เลือกไฟล์รูปภาพ", "toastPhotoUnreadable": "อ่านรูปนั้นไม่ได้", "toastCellAdded": "ใส่ในช่อง {n} ของ{side}แล้ว", "toastChoosePhoto": "เลือกรูปภาพ", "toastEnterBigText": "ใส่ตัวอักษรใหญ่", "toastCellCleared": "ลบช่องให้ว่างแล้ว", "toastMoved": "ย้ายไปช่อง {n} แล้ว", "toastDownloadStarted": "เริ่มดาวน์โหลดแล้ว หาไม่พบลองกดค้างรูปภาพ", "toastSavedShared": "เก็บ / แชร์แล้ว", "toastShareFailed": "แชร์ไม่ได้ จึงเริ่มดาวน์โหลดแทน", "toastMakingImage": "กำลังทำรูปภาพ…", "toastMakeFailed": "ทำไม่ได้ ลองอีกครั้ง", "toastMakingPdf": "กำลังทำ PDF…", "toastPdfFailed": "ทำ PDF ไม่ได้ ลองอีกครั้ง"},
+ne:{"langQ": "कुन भाषा?", "langHint": "{side} का भाषाहरू। तलको बटन छोएपछि 11 भाषाको मेनु खुल्छ। जस्तै भारतको मान्छेले जापानको पसलमा प्रयोग गर्दा: बनाउने = हिन्दी, बोर्ड = 日本語। पछाडि अर्को जोडी पनि हुन सक्छ।", "makerLang": "बनाउनेको भाषा", "boardLang": "बोर्डको भाषा", "choose": "छान्नुहोस्", "makerNote": "छान्दा · साना अक्षर", "boardNote": "सामुन्नेको मान्छेका लागि · ठूला अक्षर", "introTitle": "इशारा बोर्ड,<br /><span class=\"hl\">बनिसक्यो</span>। निःशुल्क, तुरुन्तै प्रयोग गर्नुहोस्।", "introBody": "सुन्न नसक्ने, बोल्न गाह्रो हुने, वा भाषा नमिल्ने मान्छेसँग <strong>औँलाले देखाएर</strong> कुरा गर्ने बोर्ड हो। भाषाहरू, आकार र कोठाको संख्या छानेर <strong>पिक्टोग्राम</strong> वा आफ्नै फोटो हाल्नुहोस्। <strong>अगाडि र पछाडि</strong> फरक कुरा हुन सक्छ। छापेर काउन्टरमा राख्नुहोस्, वा फोनमा राखेर स्क्रिन देखाउनुहोस्।", "stepsAria": "बनाउने तरिका", "step1": "भाषाहरू छान्नुहोस्", "step1sub": "बनाउने र बोर्ड, 11 भाषाबाट", "step2": "आकार र कोठा", "step2sub": "A3, A4, पोस्टकार्ड, फोन स्क्रिन; 2–16 कोठा", "step3": "कोठा छुनुहोस्", "step3sub": "पिक्टोग्राम वा आफ्नै फोटो", "step4": "अगाडि-पछाडि बनाएर राख्नुहोस्", "step4sub": "तस्विर, PDF (2 पाना), छपाइ, साझा", "sizeH": "आकार छान्नुहोस्", "sizeHint": "छाप्ने कागज वा फोन स्क्रिन अनुसार छान्नुहोस्। A3 भित्ता वा झ्यालमा टाँस्ने ठूलो पोस्टरका लागि हो।", "komaH": "कोठाको संख्या छान्नुहोस्", "komaHint": "भन्नुपर्ने धेरै भए कोठा बढाउनुहोस्; हरेक ठूलो देखाउन घटाउनुहोस्।", "komaUnit": "कोठा", "size_a3p": "A3 ठाडो", "size_a3l": "A3 तेर्सो", "size_a4p": "A4 ठाडो", "size_a4l": "A4 तेर्सो", "size_a5p": "A5 ठाडो", "size_hagaki": "पोस्टकार्ड", "size_card": "कार्ड", "size_phone": "फोन स्क्रिन", "front": "अगाडि", "back": "पछाडि", "sideTabsAria": "अगाडि र पछाडि बदल्नुहोस्", "copySide": "{from}लाई {to}मा प्रतिलिपि गर्नुहोस्", "copyOverwrite": "{to} बदलिनेछ। फेरि थिच्नुहोस्।", "copyNote": "पछाडि छुट्टै बनाउन सकिन्छ। PDF मा अगाडि र पछाडि 2 पाना हुन्छन्, त्यसैले दुवैतिर छाप्न सकिन्छ।", "previewDone": "{side} तयार", "previewTap": " (हाल्न कोठा छुनुहोस्)", "fillCount": "{size} · {count} कोठा · {side} भरिएका {filled}/{count}", "filled": "भरिएका {filled}/{count}", "previewNote": "कोठा छोएर पिक्टोग्राम वा फोटो हाल्नुहोस्। कम्प्युटरमा फोटो कोठामा तानेर पनि हाल्न सकिन्छ। खाली कोठा छाप्दा खाली नै आउँछन्, त्यसैले छापेपछि हातले लेख्न पनि सकिन्छ।", "tapToAdd": "हाल्न छुनुहोस्", "edit": "बदल्नुहोस्", "cellEmptyAria": "कोठा {n}। हाल्न छुनुहोस्।", "cellFilledAria": "कोठा {n}: {name}। बदल्न छुनुहोस्।", "cellItem": "हालेको कुरा", "msgH": "माथिको सन्देश", "msgHint": "बोर्डको माथिका शब्दहरू। छान्नुहोस्, वा आफ्नै हिसाबले बदल्नुहोस्।", "titleLabel": "शीर्षक", "msgLabel": "सन्देश", "styleH": "रङ र अक्षर", "styleHint": "पसल वा कम्पनीको रङसँग मिलाउनुहोस्। कालो-सेतो छपाइमा पनि पढ्न मिल्ने रङ छ।", "colorLabel": "रङ", "textSizeLabel": "कोठाका अक्षरको आकार", "standard": "सामान्य", "larger": "ठूला", "color_blue": "निलो", "color_green": "हरियो", "color_orange": "सुन्तला", "color_purple": "बैजनी", "color_pink": "गुलाबी", "color_black": "कालो-सेतो", "resetSide": "{side}का सबै कोठा खाली गर्नुहोस्", "resetConfirm": "साँच्चै पूरै {side} खाली गर्ने? फेरि थिच्नुहोस्।", "usageH": "प्रयोगका सुझाव", "usage1H": "पसल, कम्पनी वा काउन्टरमा", "usage1P": "सामान्य आवश्यकताहरू हालेर छाप्नुहोस् र क्यास काउन्टर वा स्वागत डेस्कमा राख्नुहोस्। ग्राहकले औँलाले देखाए पुग्छ। यो बहिरा मान्छे, बोल्न गाह्रो हुने, अर्को देशबाट आएका र धेरै अरूका लागि काम लाग्छ। अगाडि जापानी र पछाडि अङ्ग्रेजी जस्ता फरक भाषा पनि प्रयास गर्नुहोस्।", "usage2H": "आफ्नै फोनमा राख्नुहोस्", "usage2P": "आकारमा “फोन स्क्रिन” छानेर तस्विर राख्नुहोस्, अनि जहिले पनि स्क्रिन देखाउनुहोस्। परिवारका अनुहार वा जान चाहेको ठाउँ जस्ता आफ्नै फोटो हाल्दा कुरा अझ स्पष्ट हुन्छ।", "usage3H": "जहिले पनि फेरि बनाउनुहोस्", "usage3P": "मौसम र कार्यक्रम अनुसार जति पनि बनाउनुहोस्। PDF राख्नुहोस् र पछि त्यही बोर्ड फेरि छाप्न सक्नुहुन्छ।", "freeNote": "<b>यो साधन निःशुल्क हो।</b> बनाएको बोर्ड पसल वा कम्पनीमा त्यस्तै प्रयोग गर्नुहोस्।", "exportAria": "राख्नुहोस् र साझा गर्नुहोस्", "saveImage": "तस्विर राख्नुहोस्", "print": "छाप्नुहोस्", "share": "साझा गर्नुहोस्", "close": "बन्द गर्नुहोस्", "cancelKeep": "रद्द गर्नुहोस् (यस्तै राख्नुहोस्)", "langMenuMakerTitle": "बनाउनेको भाषा छान्नुहोस्", "langMenuBoardTitle": "बोर्डको भाषा छान्नुहोस्", "langMenuMakerSub": "{side}मा छान्दा तपाईंको भाषा। कोठामुनिका साना अक्षर पनि यही भाषा हुनेछन्। छोएपछि तय हुन्छ।", "langMenuBoardSub": "जसलाई {side} देखाउनुहुन्छ उसको भाषा। बोर्डका ठूला अक्षर यही भाषा हुनेछन्। छोएपछि तय हुन्छ।", "makerBtnAria": "बनाउनेको भाषा: अहिले {name}। मेनुबाट छान्न छुनुहोस्।", "boardBtnAria": "बोर्डको भाषा: अहिले {name}। मेनुबाट छान्न छुनुहोस्।", "editorTitleAdd": "{side} · कोठा {n}मा हाल्नुहोस्", "editorTitleChange": "{side} · कोठा {n} बदल्नुहोस्", "editorSub": "आपतकालीन निकासको चिह्न जस्ता {total} सरल तस्विर छन्। चाहेको तस्विर छुनुहोस्। यसले सोध्छ “के यही लगाउने?” — हो थिच्नुहोस्।", "tabsAria": "हाल्ने तरिका", "catAria": "पिक्टोग्रामका वर्ग", "kinds": "{n} प्रकार", "iconCountCat": "{cat}: {n} प्रकार (जम्मा {total})", "iconCountSearch": "“{q}” का नतिजा: {n} प्रकार (जम्मा {total})", "iconEmpty": "भेटिएन। अर्को शब्द प्रयास गर्नुहोस्।", "photoDropB": "एल्बमबाट फोटो छान्नुहोस्", "photoDropSpan": "सामान, मेनु, ठाउँ, मान्छेका अनुहार —<br />जुन फोटो त्यस्तै देखाउन चाहनुहुन्छ।<br />फोटो यही डिभाइसमा रहन्छन्।", "photoUse": "यो फोटो हाल्नुहोस्", "photoAlt": "छानेको फोटो", "bigTextLabel": "ठूलो देखाउने अक्षर", "bigTextPh": "जस्तै: झोला चाहिँदैन", "bigTextNote": "कहिलेकाहीँ तस्विरबिना, ठूला अक्षरले मात्र पनि कुरा भन्छ।", "textUse": "यी अक्षर हाल्नुहोस्", "movePrev": "← पहिले सार्नुहोस्", "clearCell": "खाली गर्नुहोस्", "moveNext": "पछि सार्नुहोस् →", "confirmPhoto": "के यो फोटो लगाउने?", "confirmText": "के यी अक्षर लगाउने?", "confirmSub": "यो {side}को कोठा {n}मा जान्छ। तलका शब्द बदल्न सक्नुहुन्छ।", "fitLabel": "फोटो कसरी देखिने", "fitCover": "कोठा भरेर देखाउनुहोस्", "fitContain": "पूरै फोटो देखाउनुहोस्", "confirmLabel": "कोठामुनिका शब्द", "confirmLabelPh": "जस्तै: शौचालय", "confirmSubLabel": "साना अक्षर (नभए पनि ठीक)", "confirmSubPh": "जस्तै: トイレ", "printTitle": "छाप्ने तरिका", "printSub": "सबैभन्दा पक्का तरिका पहिले PDF राखेर छाप्नु हो। यो ठीक छानेको आकारमा निस्कन्छ। पछाडि पनि बनाएको भए अगाडि र पछाडि 2 पाना हुन्छन्, त्यसैले दुवैतिर छाप्दा एउटै कागजमा आउँछ।", "printStep1": "तल “PDF राख्नुहोस्” थिच्नुहोस्", "printStep2": "राखेको PDF खोल्नुहोस्", "printStep3": "प्रिन्टर वा सुविधा पसलमा त्यस्तै छाप्नुहोस्", "printNote": "<b>यो स्क्रिनबाट सिधै पनि छाप्न सक्नुहुन्छ।</b> ब्राउजर वा फोनको मेनुमा “छाप्नुहोस्” छान्दा बोर्ड मात्र छापिन्छ। कागजको आकार छानेको आकारमा राख्नुहोस्।", "savePdf": "PDF राख्नुहोस्", "goBack": "फर्कनुहोस्", "downloadBtn": "डाउनलोड", "saveAlt": "तयार इशारा बोर्ड", "imageDone": "{side}को तस्विर तयार छ", "shareImageDone": "साझा गर्न {side}को तस्विर तयार छ", "pdfDone": "PDF तयार छ", "pdf2Done": "अगाडि-पछाडि 2 पानाको PDF तयार छ", "pdf2Note": "पाना 1 अगाडि हो र पाना 2 पछाडि। दुवैतिर छाप्दा एउटै कागजमा आउँछ।", "emptyNote": "{side}का कोठा अझै खाली छन्, त्यसैले यो खाली बोर्ड हो। छापेर हातले लेख्नुहोस्।", "otherSideNote": "यो {side}को तस्विर हो। अर्कोतिरका लागि {other}मा गएर फेरि राख्नुहोस्। PDF ले अगाडि र पछाडि 2 पानामा दिन्छ।", "saveHintPdf": "<b>राख्ने तरिका:</b> तलको बटन थिचेर राख्ने ठाउँ छान्नुहोस्। राखेको PDF त्यस्तै छाप्न सक्नुहुन्छ।", "saveHintPng": "<b>राख्ने तरिका:</b> माथिको तस्विरलाई <b>लामो थिचेर</b> “फोटोमा राख्नुहोस्” छान्नुहोस्, वा तलको बटन थिचेर “तस्विर राख्नुहोस्” छान्नुहोस्।", "chooseSavePlace": "राख्ने ठाउँ छान्नुहोस्", "saveToPhotos": "फोटोमा राख्नुहोस्", "download": "डाउनलोड गर्नुहोस्", "toastPhotoAdded": "कोठा {n}मा फोटो हालियो", "toastSideMaking": "{side} बनाउँदै", "toastCopied": "{from}लाई {to}मा प्रतिलिपि गरियो", "toastBoardLang": "{side}को बोर्डको भाषा अब “{name}” हो", "toastMakerLang": "बनाउनेको भाषा अब “{name}” हो", "toastResetDone": "{side}का सबै कोठा खाली गरियो", "toastChooseImageFile": "तस्विरको फाइल छान्नुहोस्", "toastPhotoUnreadable": "त्यो फोटो पढ्न सकिएन", "toastCellAdded": "{side}को कोठा {n}मा हालियो", "toastChoosePhoto": "फोटो छान्नुहोस्", "toastEnterBigText": "ठूला अक्षर हाल्नुहोस्", "toastCellCleared": "कोठा खाली गरियो", "toastMoved": "कोठा {n}मा सारियो", "toastDownloadStarted": "डाउनलोड सुरु भयो। नभेटिए तस्विर लामो थिचेर हेर्नुहोस्।", "toastSavedShared": "राखियो / साझा गरियो", "toastShareFailed": "साझा भएन, त्यसैले डाउनलोड सुरु भयो", "toastMakingImage": "तस्विर बनाउँदै…", "toastMakeFailed": "बन्न सकेन। फेरि प्रयास गर्नुहोस्।", "toastMakingPdf": "PDF बनाउँदै…", "toastPdfFailed": "PDF बन्न सकेन। फेरि प्रयास गर्नुहोस्।"},
+};
+function t(key, vars){
+  var ui = UI_I18N[curSide().subLang] || UI_I18N.ja;
+  var str = ui[key] || UI_I18N.ja[key] || key;
+  if(vars) Object.keys(vars).forEach(function(k){
+    str = str.split("{" + k + "}").join(String(vars[k]));
+  });
+  return str;
+}
 function makerUI(){ return MAKER_UI[curSide().subLang] || MAKER_UI.ja; }
 function applyMakerUI(){
   var ui = makerUI();
+  document.documentElement.lang = curSide().subLang;
+  document.title = LANGS[curSide().subLang].title;
+  document.querySelectorAll("[data-i18n]").forEach(function(el){
+    el.textContent = t(el.getAttribute("data-i18n"));
+  });
+  document.querySelectorAll("[data-i18n-html]").forEach(function(el){
+    el.innerHTML = t(el.getAttribute("data-i18n-html"));
+  });
+  document.querySelectorAll("[data-i18n-aria]").forEach(function(el){
+    el.setAttribute("aria-label", t(el.getAttribute("data-i18n-aria")));
+  });
+  document.querySelectorAll("[data-i18n-ph]").forEach(function(el){
+    el.setAttribute("placeholder", t(el.getAttribute("data-i18n-ph")));
+  });
+  document.querySelectorAll("[data-i18n-alt]").forEach(function(el){
+    el.setAttribute("alt", t(el.getAttribute("data-i18n-alt")));
+  });
   document.querySelectorAll(".tabs button").forEach(function(b){
     var tab = b.getAttribute("data-tab");
     b.textContent = tab === "illust" ? ui.picto : tab === "photo" ? ui.photo : ui.text;
@@ -1665,6 +1800,11 @@ function applyMakerUI(){
   search.setAttribute("aria-label", ui.search);
   document.getElementById("confirmYes").textContent = ui.yes;
   document.getElementById("confirmNo").textContent = ui.no;
+  copyArmed = false; resetArmed = false;
+  document.getElementById("copySideBtn").classList.remove("armed");
+  document.getElementById("resetBtn").classList.remove("armed");
+  renderSizes(); renderKoma(); renderSwatches(); renderBoard();
+  if(typeof renderCats === "function"){ renderCats(); renderIconGrid(); }
 }
 /* Switching the board language re-words the title, the chosen preset
    message and any picture words left at their defaults; words typed
@@ -1697,7 +1837,7 @@ function setBoardLang(code){
     }
   });
   renderLangs(); renderPresets(); renderBoard(); renderIconGrid();
-  toast(sideName(state.side) + "のボードのことばを「" + LANGS[code].name + "」にしました");
+  toast(t("toastBoardLang", {side: sideName(state.side), name: LANGS[code].name}));
 }
 function setMakerLang(code){
   if(code === curSide().subLang || !LANGS[code]) return;
@@ -1709,8 +1849,8 @@ function setMakerLang(code){
       cell.sub = iconSub(ic, curSide().lang, code);
     }
   });
-  renderLangs(); renderBoard(); renderCats(); renderIconGrid();
-  toast("作る人のことばを「" + LANGS[code].name + "」にしました");
+  renderLangs();
+  toast(t("toastMakerLang", {name: LANGS[code].name}));
 }
 function renderPresets(){
   var g = document.getElementById("presetList"); g.innerHTML = "";
@@ -1729,13 +1869,13 @@ function renderPresets(){
 }
 function renderSwatches(){
   var g = document.getElementById("swatches"); g.innerHTML = "";
-  THEMES.forEach(function(t){
+  THEMES.forEach(function(th){
     var b = document.createElement("button");
     b.type = "button"; b.className = "swatch";
-    b.setAttribute("aria-pressed", String(t.id===state.themeId));
-    b.setAttribute("aria-label", "色：" + t.name);
-    b.innerHTML = '<span class="dot" style="background:'+t.accent+'"></span>' + esc(t.name);
-    b.addEventListener("click", function(){ state.themeId = t.id; renderSwatches(); renderBoard(); });
+    b.setAttribute("aria-pressed", String(th.id===state.themeId));
+    b.setAttribute("aria-label", t("colorLabel") + ": " + t("color_" + th.id));
+    b.innerHTML = '<span class="dot" style="background:'+th.accent+'"></span>' + esc(t("color_" + th.id));
+    b.addEventListener("click", function(){ state.themeId = th.id; renderSwatches(); renderBoard(); });
     g.appendChild(b);
   });
 }
@@ -1758,7 +1898,7 @@ document.getElementById("resetBtn").addEventListener("click", function(){
   var btn = this;
   if(!resetArmed){
     resetArmed = true; btn.classList.add("armed");
-    btn.textContent = sideName(state.side) + "を本当に全部空にしますか？ もう一度押してください";
+    btn.textContent = t("resetConfirm", {side: sideName(state.side)});
     resetTimer = setTimeout(function(){
       resetArmed = false; btn.classList.remove("armed"); renderSideTabs();
     }, 4000);
@@ -1767,7 +1907,7 @@ document.getElementById("resetBtn").addEventListener("click", function(){
   clearTimeout(resetTimer); resetArmed = false;
   btn.classList.remove("armed");
   for(var i=0;i<16;i++) curSide().cells[i] = null;
-  renderBoard(); toast(sideName(state.side) + "のコマを全部空にしました");
+  renderBoard(); toast(t("toastResetDone", {side: sideName(state.side)}));
 });
 </script>
 
@@ -1779,16 +1919,16 @@ var editor = { index:0, tab:"illust", iconId:null, photoSrc:null, photoImg:null,
 
 function loadPhotoFile(file, done){
   if(!file.type || file.type.indexOf("image/") !== 0){
-    toast("画像ファイルを選んでください"); return;
+    toast(t("toastChooseImageFile")); return;
   }
   var reader = new FileReader();
   reader.onload = function(){
     var img = new Image();
     img.onload = function(){ done(reader.result, img); };
-    img.onerror = function(){ toast("この写真は読み込めませんでした"); };
+    img.onerror = function(){ toast(t("toastPhotoUnreadable")); };
     img.src = reader.result;
   };
-  reader.onerror = function(){ toast("写真を読み込めませんでした"); };
+  reader.onerror = function(){ toast(t("toastPhotoUnreadable")); };
   reader.readAsDataURL(file);
 }
 
@@ -1817,7 +1957,7 @@ function renderCats(){
     b.type = "button"; b.className = "cat-btn";
     var catName = (CAT_I18N[c] && CAT_I18N[c][curSide().subLang]) || c;
     b.innerHTML = "<span>" + esc(catName) + "</span><small>" +
-      (catName !== c ? esc(c) + "・" : "") + catCount(c) + "種類</small>";
+      esc(t("kinds", {n: catCount(c)})) + "</small>";
     b.setAttribute("aria-pressed", String(c===editor.cat));
     b.addEventListener("click", function(){ editor.cat = c; renderCats(); renderIconGrid(); });
     row.appendChild(b);
@@ -1839,11 +1979,12 @@ function renderIconGrid(){
   if(editor.cat === "よく使う" && !q){
     list.sort(function(a, b){ return FREQUENT.indexOf(a.id) - FREQUENT.indexOf(b.id); });
   }
-  document.getElementById("iconCount").textContent =
-    (q ? "「" + q + "」で探した結果：" : editor.cat + "：") + list.length + "種類" +
-    "（全部で" + ICONS.length + "種類あります）";
+  var catLabel = (CAT_I18N[editor.cat] && CAT_I18N[editor.cat][curSide().subLang]) || editor.cat;
+  document.getElementById("iconCount").textContent = q
+    ? t("iconCountSearch", {q: q, n: list.length, total: ICONS.length})
+    : t("iconCountCat", {cat: catLabel, n: list.length, total: ICONS.length});
   if(list.length === 0){
-    grid.innerHTML = '<div class="icon-empty">見つかりませんでした。別の言葉で探してみてください。</div>';
+    grid.innerHTML = '<div class="icon-empty">' + esc(t("iconEmpty")) + '</div>';
     return;
   }
   list.forEach(function(ic){
@@ -1894,10 +2035,10 @@ function openEditor(idx){
   editor.index = idx;
   var cell = curSide().cells[idx];
   document.getElementById("editorTitle").textContent =
-    sideName(state.side) + "・" + (idx+1) + "番目のコマ" + (cell ? "を変える" : "に入れる");
+    t(cell ? "editorTitleChange" : "editorTitleAdd",
+      {side: sideName(state.side), n: idx+1});
   document.getElementById("editorSub").textContent =
-    "非常口のマークみたいなシンプルな絵が全部で" + ICONS.length +
-    "種類あります。入れたい絵をタップしてください。「これを入れますか？」と聞くので、「はい」を押すだけです。";
+    t("editorSub", {total: ICONS.length});
   editor.iconId = cell && cell.type==="illust" ? cell.iconId : null;
   editor.photoSrc = cell && cell.type==="photo" ? cell.src : null;
   editor.photoImg = cell && cell.type==="photo" ? cell.img : null;
@@ -1947,13 +2088,13 @@ function openConfirm(pending){
       label = cell.label || ""; sub = cell.sub || "";
     } else { label = iconLabel(ic, curSide().lang); sub = iconSub(ic, curSide().lang, curSide().subLang); }
   } else if(pending.type === "photo"){
-    title = "この写真を入れますか？";
-    preview = '<img src="' + pending.src + '" alt="選んだ写真" />';
+    title = t("confirmPhoto");
+    preview = '<img src="' + pending.src + '" alt="' + esc(t("photoAlt")) + '" />';
     if(cell && cell.type === "photo" && cell.src === pending.src){
       label = cell.label || ""; sub = cell.sub || "";
     }
   } else {
-    title = "この文字を入れますか？";
+    title = t("confirmText");
     preview = '<span class="big-text">' + esc(pending.bigText).replace(/\n/g, "<br>") + '</span>';
     if(cell && cell.type === "text"){ label = cell.label || ""; sub = cell.sub || ""; }
   }
@@ -1963,8 +2104,7 @@ function openConfirm(pending){
   }
   document.getElementById("confirmTitle").textContent = title;
   document.getElementById("confirmSub").textContent =
-    sideName(state.side) + "の" + (editor.index+1) +
-    "番目のコマに入れます。下の言葉は、このまま変えても大丈夫です。";
+    t("confirmSub", {side: sideName(state.side), n: editor.index+1});
   document.getElementById("confirmPreview").innerHTML = preview;
   document.getElementById("confirmFitField").hidden = pending.type !== "photo";
   setFit(editor.fit);
@@ -2005,27 +2145,27 @@ document.getElementById("confirmYes").addEventListener("click", function(){
   curSide().cells[editor.index] = cell;
   editor.draft = null;
   closeConfirm(false); closeEditor(); renderBoard();
-  toast(sideName(state.side) + "の" + (editor.index+1) + "番目のコマに入れました");
+  toast(t("toastCellAdded", {side: sideName(state.side), n: editor.index+1}));
 });
 document.getElementById("photoUseBtn").addEventListener("click", function(){
-  if(!editor.photoSrc){ toast("写真を選んでください"); return; }
+  if(!editor.photoSrc){ toast(t("toastChoosePhoto")); return; }
   openConfirm({type:"photo", src:editor.photoSrc, img:editor.photoImg});
 });
 document.getElementById("textUseBtn").addEventListener("click", function(){
   var big = document.getElementById("bigTextInput").value.trim();
-  if(!big){ toast("大きく見せる文字を入れてください"); return; }
+  if(!big){ toast(t("toastEnterBigText")); return; }
   openConfirm({type:"text", bigText:big});
 });
 document.getElementById("editorClear").addEventListener("click", function(){
   curSide().cells[editor.index] = null;
-  closeEditor(); renderBoard(); toast("コマを空にしました");
+  closeEditor(); renderBoard(); toast(t("toastCellCleared"));
 });
 function moveCell(dir){
   var i = editor.index, j = i + dir;
   if(j < 0 || j >= state.count) return;
   var tmp = curSide().cells[i]; curSide().cells[i] = curSide().cells[j]; curSide().cells[j] = tmp;
   renderBoard(); openEditor(j);
-  toast((j+1)+"番目のコマへ移動しました");
+  toast(t("toastMoved", {n: j+1}));
 }
 document.getElementById("movePrev").addEventListener("click", function(){ moveCell(-1); });
 document.getElementById("moveNext").addEventListener("click", function(){ moveCell(1); });
@@ -2035,6 +2175,7 @@ document.addEventListener("keydown", function(e){
     if(document.getElementById("confirmOverlay").classList.contains("open")){
       closeConfirm(true); return;
     }
+    closeLangMenu();
     closeEditor();
     document.getElementById("printOverlay").classList.remove("open");
     document.getElementById("saveOverlay").classList.remove("open");
@@ -2264,12 +2405,12 @@ function filledCount(sideIdx){
 function emptyNote(sideIdx){
   var i = sideIdx == null ? state.side : sideIdx;
   return sideFilled(i) === 0
-    ? sideName(i) + "のコマはまだ空なので、白紙のボードとして出しています。印刷して手書きで書き足せます。"
+    ? t("emptyNote", {side: sideName(i)})
     : "";
 }
 function fileName(ext, sideIdx){
   var sidePart = sideIdx == null ? "" : "_" + sideName(sideIdx);
-  return "指差しボード_" + curSize().name.replace(/\s+/g,"") + sidePart + "." + ext;
+  return LANGS[curSide().subLang].title.replace(/\s+/g,"") + "_" + curSize().id + sidePart + "." + ext;
 }
 function downloadBlob(blob, name){
   var url = URL.createObjectURL(blob);
@@ -2308,12 +2449,11 @@ function showSaveSheet(opts){
   document.getElementById("saveSub").textContent = opts.note || "";
   document.getElementById("savePreviewImg").src = opts.previewUrl;
   var shareable = canShareFile(opts.blob, opts.name);
-  document.getElementById("saveHint").innerHTML = opts.kind === "pdf"
-    ? "<b>保存のしかた：</b>下のボタンを押して、保存先を選んでください。保存したPDFをそのまま印刷できます。"
-    : "<b>保存のしかた：</b>上の画像を<b>長押し</b>して「写真に保存」を選ぶか、下のボタンを押して「画像を保存」を選んでください。";
+  document.getElementById("saveHint").innerHTML =
+    t(opts.kind === "pdf" ? "saveHintPdf" : "saveHintPng");
   document.getElementById("savePrimaryBtn").textContent = shareable
-    ? (opts.kind === "pdf" ? "保存先を選ぶ" : "写真に保存する")
-    : "ダウンロードする";
+    ? t(opts.kind === "pdf" ? "chooseSavePlace" : "saveToPhotos")
+    : t("download");
   document.getElementById("saveOverlay").classList.add("open");
   document.getElementById("saveClose").focus();
 }
@@ -2328,28 +2468,28 @@ document.getElementById("saveOverlay").addEventListener("click", function(e){
 document.getElementById("saveDownloadBtn").addEventListener("click", function(){
   if(!saveState.blob) return;
   downloadBlob(saveState.blob, saveState.name);
-  toast("ダウンロードを始めました。見つからないときは画像の長押しをお試しください");
+  toast(t("toastDownloadStarted"));
 });
 document.getElementById("savePrimaryBtn").addEventListener("click", function(){
   if(!saveState.blob) return;
   if(canShareFile(saveState.blob, saveState.name)){
     var file = new File([saveState.blob], saveState.name, {type:saveState.blob.type});
-    navigator.share({files:[file], title:"指差しボード"}).then(function(){
-      toast("保存・共有しました");
+    navigator.share({files:[file], title:LANGS[curSide().subLang].title}).then(function(){
+      toast(t("toastSavedShared"));
     }).catch(function(err){
       if(err && err.name === "AbortError") return;
       downloadBlob(saveState.blob, saveState.name);
-      toast("共有できなかったため、ダウンロードを始めました");
+      toast(t("toastShareFailed"));
     });
   } else {
     downloadBlob(saveState.blob, saveState.name);
-    toast("ダウンロードを始めました。見つからないときは画像の長押しをお試しください");
+    toast(t("toastDownloadStarted"));
   }
 });
 
 function makeImage(title){
   setBusy(true);
-  toast("画像を作っています…");
+  toast(t("toastMakingImage"));
   var sideIdx = state.side;
   return renderCanvas(sideIdx).then(function(canvas){
     return canvasToBlob(canvas, "image/png");
@@ -2358,15 +2498,15 @@ function makeImage(title){
     showSaveSheet({
       kind:"png", title:title, blob:blob, name:fileName("png", sideIdx),
       note:emptyNote(sideIdx) ||
-        (backUsed() ? "これは" + sideName(sideIdx) + "の画像です。もう片面は、" +
-          sideName(1-sideIdx) + "に切り替えてから保存してください。PDFなら表・裏が2ページで出ます。" : ""),
+        (backUsed() ? t("otherSideNote", {side: sideName(sideIdx),
+          other: sideName(1-sideIdx)}) : ""),
       previewUrl:URL.createObjectURL(blob)
     });
-  }).catch(function(){ toast("作れませんでした。もう一度お試しください"); })
+  }).catch(function(){ toast(t("toastMakeFailed")); })
   .then(function(){ setBusy(false); });
 }
 document.getElementById("btnPng").addEventListener("click", function(){
-  makeImage(sideName(state.side) + "の画像ができました");
+  makeImage(t("imageDone", {side: sideName(state.side)}));
 });
 
 /* minimal PDF, one JPEG page per side, exact paper size.
@@ -2418,31 +2558,29 @@ function buildPdfBlob(canvases){
 }
 function savePdf(){
   setBusy(true);
-  toast("PDFを作っています…");
+  toast(t("toastMakingPdf"));
   var jobs = backUsed() ? [renderCanvas(0), renderCanvas(1)] : [renderCanvas(0)];
   return Promise.all(jobs).then(function(canvases){
     var pdfBlob = buildPdfBlob(canvases);
     return canvasToBlob(canvases[0], "image/jpeg", 0.85).then(function(previewBlob){
       showSaveSheet({
         kind:"pdf",
-        title: canvases.length > 1 ? "表・裏2ページのPDFができました" : "PDFができました",
+        title: canvases.length > 1 ? t("pdf2Done") : t("pdfDone"),
         blob:pdfBlob, name:fileName("pdf"),
-        note: canvases.length > 1
-          ? "1ページ目が表、2ページ目が裏です。プリンターの両面印刷で1枚にできます。"
-          : emptyNote(0),
+        note: canvases.length > 1 ? t("pdf2Note") : emptyNote(0),
         previewUrl:URL.createObjectURL(previewBlob)
       });
       return true;
     });
   }).catch(function(){
-    toast("PDFを作れませんでした。もう一度お試しください");
+    toast(t("toastPdfFailed"));
     return false;
   }).then(function(ok){ setBusy(false); return ok; });
 }
 document.getElementById("btnPdf").addEventListener("click", savePdf);
 
 document.getElementById("btnShare").addEventListener("click", function(){
-  makeImage("共有する" + sideName(state.side) + "の画像ができました");
+  makeImage(t("shareImageDone", {side: sideName(state.side)}));
 });
 
 /* print help */
