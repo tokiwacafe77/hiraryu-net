@@ -2314,13 +2314,18 @@ function renderIconGrid(){
   var q = (document.getElementById("iconSearch").value || "").trim();
   var grid = document.getElementById("iconGrid"); grid.innerHTML = "";
   var list = ICONS.filter(function(ic){
-    if(editor.cat === "よく使う" && FREQUENT.indexOf(ic.id) === -1) return false;
-    if(editor.cat === "公式" && !ic.official) return false;
-    if(editor.cat !== "すべて" && editor.cat !== "よく使う" && editor.cat !== "公式" && ic.cat !== editor.cat) return false;
+    if(!q){
+      if(editor.cat === "よく使う" && FREQUENT.indexOf(ic.id) === -1) return false;
+      if(editor.cat === "公式" && !ic.official) return false;
+      if(editor.cat !== "すべて" && editor.cat !== "よく使う" && editor.cat !== "公式" && ic.cat !== editor.cat) return false;
+    }
     if(q){
-      var words = ic.label + ic.sub + ic.cat + (ic.kw || "") +
-        Object.keys(LANGS).map(function(c){ return iconLabel(ic, c); }).join("");
-      if(words.toLowerCase().indexOf(q.toLowerCase()) === -1) return false;
+      var words = (ic.label + ic.sub + ic.cat + (ic.kw || "") +
+        Object.keys(LANGS).map(function(c){ return iconLabel(ic, c); }).join("")).toLowerCase();
+      var tokens = q.toLowerCase().split(/[\s　]+/).filter(Boolean);
+      for(var ti = 0; ti < tokens.length; ti++){
+        if(words.indexOf(tokens[ti]) === -1) return false;
+      }
     }
     return true;
   });
